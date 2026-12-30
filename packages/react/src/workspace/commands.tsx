@@ -16,9 +16,9 @@ import { paletteEnglish, type CommandPaletteLabels } from "./labels.js";
 export interface Command {
   /** Unique in the palette, and the same between renders. */
   id: string;
-  /** What the command does, such as "Print report". Search reads it. */
+  /** What the command does, such as "Print report". The local search reads it. */
   label: string;
-  /** Other words that find it, separated by spaces. */
+  /** Other words that find it in the local search, separated by spaces. */
   keywords?: string;
   /** Runs once the palette starts to close. Focus stays where it is put here. */
   run: () => void;
@@ -28,6 +28,19 @@ export type CommandPaletteProps = Visibility &
   Ownership<string, "query", "defaultQuery"> & {
     /** Everything the palette can run, in the order it shows them. */
     commands: readonly Command[];
+    /**
+     * Match every word of the query against each label and its keywords. Set to false to show commands in the
+     * order your search returned them, even if their labels contain none of the words.
+     * @default true
+     */
+    filter?: boolean;
+    /**
+     * Keep the field editable while results load. The palette blocks all commands and delays the loading message.
+     * Set pending and clear commands in the same render as a new query. When refreshing the same query,
+     * you can keep showing the old list.
+     * @default false
+     */
+    pending?: boolean;
     /** The heading of the dialog, which also names its button and list. Defaults to `labels.title`. */
     title?: string;
     /**
@@ -52,7 +65,7 @@ const isShortcut = (event: KeyboardEvent) =>
   (event.metaKey || event.ctrlKey) &&
   !event.altKey &&
   !event.shiftKey &&
-  (event.key.toLowerCase() === "k" || (event.code === "KeyK" && !/^[a-z]$/i.test(event.key)));
+  (event.key.toLowerCase() === "k" || (event.code === "KeyK" && event.key.length === 1 && !/^[a-z]$/i.test(event.key)));
 const writable = "input,textarea,select,[contenteditable],[role=textbox],[role=dialog]";
 /** Toggle the palette. The browser must not get a second press or a repeat, because it may have its own use for it. */
 function useShortcut(enabled: boolean, open: boolean, toggle: () => void) {
@@ -63,7 +76,7 @@ function useShortcut(enabled: boolean, open: boolean, toggle: () => void) {
   useEffect(() => {
     if (!enabled) return;
     function handle(event: KeyboardEvent) {
-      if (event.defaultPrevented || event.isComposing || !isShortcut(event)) return;
+      if (event.defaultPrevented || event.isComposing || event.keyCode === 229 || !isShortcut(event)) return;
       // The open palette has focus in its own field and dialog.
       if (!latest.current.open && event.target instanceof Element && event.target.closest(writable)) return;
       event.preventDefault();
@@ -82,8 +95,45 @@ function ShortcutHint() {
     </Kbd>
   );
 }
+function matching(commands: readonly Command[], term: string) {
+  const words = term.trim().toLowerCase().split(/\s+/);
+  return commands.filter((c) => {
+    const text = (c.label + " " + (c.keywords ?? "")).toLowerCase();
+    return words.every((word) => text.includes(word));
+  });
+}
+
+/** A short search should never interrupt the typing echo of a screen reader. */
+function Loading({ label }: { label: string }) {
+  const [show, set] = useState(false);
+  useEffect(() => {
+    const timer = setTimeout(() => set(true), 250);
+    return () => clearTimeout(timer);
+  }, []);
+  return show ? label : null;
+}
+
+/** Remember even the implicit first highlight. Enter must not switch targets during a refresh. */
+function useHighlight(rows: readonly Command[], term: string, open: boolean, pending: boolean) {
+  // Undefined waits for the first result of a new query. Null means the active ID disappeared.
+  const [cursor, move] = useState<{ term: string; id: string | null | undefined }>();
+  const kept = cursor?.term === term ? cursor.id : undefined;
+  const id = kept === undefined ? rows[0]?.id : kept;
+  const index = open && !pending && id != null ? rows.findIndex((row) => row.id === id) : -1;
+  const next = pending ? kept : (rows[index]?.id ?? (kept === undefined ? undefined : null));
+  if (open && (cursor?.term !== term || kept !== next)) move({ term, id: next });
+  if (!open && cursor) move(undefined);
+  function step(down: boolean) {
+    const target = down ? (index + 1) % rows.length : index <= 0 ? rows.length - 1 : index - 1;
+    move({ term, id: rows[target]?.id });
+  }
+  return { index, step };
+}
+
 export function CommandPalette({
   commands,
+  filter = true,
+  pending = false,
   opened,
   defaultOpened,
   onOpenedChange,
@@ -101,30 +151,37 @@ export function CommandPalette({
   const title = heading ?? labels.title;
   const [open, set] = useControllable(opened, defaultOpened ?? false, onOpenedChange);
   const [term, search] = useControllable(query, defaultQuery ?? "", onQueryChange);
-  const [cursor, move] = useState<string>();
+  const rows = filter ? matching(commands, term) : commands;
+  const { index, step } = useHighlight(rows, term, open, pending);
+  // A refresh can put a different command under the pointer before the reader releases it.
+  const pressed = useRef<string | undefined>(undefined);
+  useIsomorphicEffect(() => {
+    pressed.current = undefined;
+  }, [open, pending, term]);
   // A command decides where focus goes after it. Mantine would take it back to the button a moment later.
   const [ran, mark] = useState(false);
   const opener = useRef<Element | null>(null);
+  // Keep the closing dialog still. Reopening can cancel its exit animation and the reset callback with it.
+  const session = useRef<"idle" | "open" | "closing">("idle");
+  function finishExit() {
+    if (session.current !== "closing") return;
+    session.current = "idle";
+    if (query === undefined) search("");
+  }
   useIsomorphicEffect(() => {
-    if (!open) return;
-    opener.current = document.activeElement;
+    if (!open) {
+      if (session.current === "open") session.current = "closing";
+      return;
+    }
+    if (session.current === "closing") finishExit();
+    else if (session.current === "idle") opener.current = document.activeElement;
+    session.current = "open";
     mark(false);
   }, [open]);
   const id = useId();
-  const words = term.trim().toLowerCase().split(/\s+/);
-  const rows = commands.filter((c) => {
-    const text = (c.label + " " + (c.keywords ?? "")).toLowerCase();
-    return words.every((word) => text.includes(word));
-  });
-  const index = rows.length
-    ? Math.max(
-        0,
-        rows.findIndex((row) => row.id === cursor),
-      )
-    : -1;
   useEffect(() => {
-    if (open) document.getElementById(id + "-" + index)?.scrollIntoView({ block: "nearest" });
-  }, [id, index, open]);
+    if (index >= 0) document.getElementById(id + "-" + index)?.scrollIntoView({ block: "nearest" });
+  }, [id, index]);
   function close() {
     set(false);
     onClose?.();
@@ -137,11 +194,14 @@ export function CommandPalette({
   }
   useShortcut(shortcut, open, () => (open ? dismiss() : set(true)));
   function choose(c: Command) {
-    if (!open) return;
+    if (!open || pending) return;
     // Leave the field before the command runs, so a dialog that it opens can return focus to where the reader was.
-    if (opener.current instanceof HTMLElement && opener.current !== document.body)
-      opener.current.focus({ preventScroll: true });
-    else if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+    const target = opener.current;
+    if (target instanceof HTMLElement && target.isConnected && target !== document.body)
+      target.focus({ preventScroll: true });
+    // A disabled or detached opener cannot accept focus.
+    if (document.activeElement !== target && document.activeElement instanceof HTMLElement)
+      document.activeElement.blur();
     ignoreRepeats();
     mark(true);
     close();
@@ -158,10 +218,7 @@ export function CommandPalette({
         onClose?.();
       }}
       returnFocus={!ran}
-      onExitTransitionEnd={() => {
-        move(undefined);
-        if (query === undefined) search("");
-      }}
+      onExitTransitionEnd={finishExit}
       renderTrigger={(props) => {
         const button = { ...props, ...(shortcut && { "aria-keyshortcuts": "Meta+K Control+K" }) };
         if (renderTrigger) return renderTrigger(button);
@@ -186,24 +243,20 @@ export function CommandPalette({
         aria-autocomplete="list"
         aria-controls={id}
         aria-activedescendant={index >= 0 ? id + "-" + index : undefined}
-        onChange={(e) => {
-          search(e.currentTarget.value);
-          move(undefined);
-        }}
+        onChange={(e) => search(e.currentTarget.value)}
         onKeyDown={(e) => {
-          if (e.nativeEvent.isComposing || e.keyCode === 229 || !rows.length) return;
+          if (e.nativeEvent.isComposing || e.keyCode === 229) return;
+          if (e.key === "Enter") e.preventDefault();
+          if (!open || pending || !rows.length) return;
           if (e.key === "ArrowDown" || e.key === "ArrowUp") {
             e.preventDefault();
-            move(rows[(index + (e.key === "ArrowDown" ? 1 : -1) + rows.length) % rows.length]?.id);
+            step(e.key === "ArrowDown");
           }
-          if (e.key === "Enter") {
-            e.preventDefault();
-            const row = rows[index];
-            if (row && !e.repeat) choose(row);
-          }
+          const row = rows[index];
+          if (e.key === "Enter" && row && !e.repeat) choose(row);
         }}
       />
-      <div className="aq-commands" hidden={!rows.length} role="listbox" id={id} aria-label={title}>
+      <div className="aq-commands" aria-busy={pending} hidden={!rows.length} role="listbox" id={id} aria-label={title}>
         {rows.map((cmd, i) => (
           <div
             role="option"
@@ -211,13 +264,20 @@ export function CommandPalette({
             id={id + "-" + i}
             aria-selected={index === i}
             onMouseDown={(e) => e.preventDefault()}
-            onClick={() => choose(cmd)}
+            aria-disabled={pending}
+            onPointerDown={() => {
+              pressed.current = pending ? undefined : cmd.id;
+            }}
+            onClick={(e) => {
+              // Assistive technology can click without a pointer press.
+              if (!e.detail || pressed.current === cmd.id) choose(cmd);
+            }}
           >
             {cmd.label}
           </div>
         ))}
       </div>
-      <output>{!rows.length && labels.noMatches}</output>
+      <output>{pending ? open && <Loading label={labels.loading} /> : !rows.length && labels.noMatches}</output>
     </Modal>
   );
 }

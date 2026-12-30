@@ -228,6 +228,7 @@ CompleteLabels
   colorInput.saturation: string
   colorInput.swatches: string
   colorInput.title: string
+  commandPalette.loading: string
   commandPalette.noMatches: string
   commandPalette.search: string
   commandPalette.title: string

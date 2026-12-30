@@ -1,4 +1,4 @@
-import { beforeEach, expect, test, vi } from "vitest";
+import { beforeEach, expect, onTestFinished, test, vi } from "vitest";
 import { commands, page, userEvent } from "vitest/browser";
 
 import "../src/workspace/styles.css";
@@ -124,4 +124,32 @@ test("only the option that Enter runs looks active", async () => {
   };
   expect(look(hovered)).toEqual(look(other));
   expect(look(first)).not.toEqual(look(other));
+});
+
+test("a composition keeps the shortcut and Escape", async () => {
+  const onClose = vi.fn();
+  await render(palette({ defaultOpened: true, onClose }));
+  await expect.element(page.getByRole("combobox")).toHaveFocus();
+  for (const init of [{ isComposing: true }, { keyCode: 229 }]) {
+    expect(press({ key: "Escape", ctrlKey: false, ...init })).toBe(false);
+    expect(press({ key: "k", code: "KeyK", ...init })).toBe(false);
+  }
+  expect(press({ key: "Process", code: "KeyK" })).toBe(false);
+  expect(onClose).not.toHaveBeenCalled();
+});
+
+test("reopening before exit finishes resets the local query once", async () => {
+  await commands.motion("no-preference");
+  onTestFinished(() => commands.motion("reduce"));
+  const onQueryChange = vi.fn();
+  const show = (opened: boolean) => palette({ opened, defaultQuery: "print", onQueryChange });
+  const { rerender } = await render(show(true));
+  const field = page.getByRole("combobox");
+  await expect.element(field).toHaveFocus();
+  await expect.element(field).toHaveValue("print");
+  await rerender(show(false));
+  await rerender(show(true));
+  expect(field.element()).toHaveValue("");
+  await field.fill("search");
+  expect(onQueryChange.mock.calls).toEqual([[""], ["search"]]);
 });

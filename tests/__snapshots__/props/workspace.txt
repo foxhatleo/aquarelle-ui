@@ -19,6 +19,7 @@ Command
   run: () => void
 
 CommandPaletteLabels
+  loading?: string
   noMatches?: string
   search?: string
   title?: string
@@ -27,11 +28,13 @@ CommandPaletteProps
   commands: readonly Command[]
   defaultOpened?: boolean
   defaultQuery?: string
+  filter?: boolean
   labels?: CommandPaletteLabels
   onClose?: (() => void)
   onOpenedChange?: ((opened: boolean) => void)
   onQueryChange?: ((query: string) => void)
   opened?: boolean
+  pending?: boolean
   query?: string
   ref?: Ref<HTMLDivElement>
   renderTrigger?: ((props: { onClick: (event?: MouseEvent<HTMLElement, MouseEvent> | undefined) => void; "aria-haspopup": "dialog"; "aria-expanded": boolean; }) => ReactNode)

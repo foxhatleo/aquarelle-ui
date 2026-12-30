@@ -115,7 +115,7 @@ const plain: CompleteLabels = {
   tableOfContents: { label: "Sections" },
   readingProgress: { label: "Read so far" },
   appShell: { navigation: "Places", skip: "To the content" },
-  commandPalette: { title: "Orders", search: "Find an order", noMatches: "No such order" },
+  commandPalette: { title: "Orders", search: "Find an order", noMatches: "No such order", loading: "Looking" },
   splitView: {
     value: (percent) => percent + " in 100",
   },

@@ -399,6 +399,7 @@ export const screens: Record<string, State[]> = {
       labels.commandPalette.search,
       labels.close,
     ),
+    state(<CommandPalette defaultOpened pending commands={[]} />, labels.commandPalette.loading),
     state(<CommandPalette defaultOpened defaultQuery="9" commands={[]} />, labels.commandPalette.noMatches),
   ],
   AppShell: [state(<AppShell sidebar={pier}>{pier}</AppShell>, labels.appShell.navigation, labels.appShell.skip)],

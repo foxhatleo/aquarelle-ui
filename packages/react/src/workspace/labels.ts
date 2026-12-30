@@ -25,15 +25,21 @@ export interface CommandPaletteLabels {
    */
   search?: string;
   /**
-   * Shown when no command has the words typed.
+   * Shown when the search has finished without results. Supply recovery instructions here if it failed.
    * @default "No matching commands"
    */
   noMatches?: string;
+  /**
+   * Shown and announced when the search takes more than a quarter of a second.
+   * @default "Loading commands"
+   */
+  loading?: string;
 }
 export const paletteEnglish: CompleteLabels["commandPalette"] = {
   title: "Commands",
   search: "Find a command",
   noMatches: "No matching commands",
+  loading: "Loading commands",
 };
 export interface SplitViewLabels {
   /**

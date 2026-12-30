@@ -118,6 +118,22 @@ Frame an application. Import `AppShell`, `PageHeader`, `SplitView` and `CommandP
 - A narrow SplitView stacks its panes. To show one at a time, set `compactPane` and move focus into the pane that appears.
 - Set `shortcut` on one CommandPalette only.
 
+### Search for a command
+
+By default, CommandPalette checks every word you type against the label and `keywords` of each command. To search
+other content, control `query` with `onQueryChange` and pass `filter={false}`. The palette shows every command in the
+order you supply. The [field notes example](../apps/storybook/src/components/command-palette-ranked.tsx) searches
+the text of each note, so typing “estuary” can turn up “Open Station 4”.
+
+Set `pending` as soon as the query changes and pass an empty list until the new results arrive. The field stays
+editable. A slower search announces `labels.loading` once. The example uses `useLatestQuery` from
+`@aquarelle-ui/react/data` to ignore late answers. If a request fails, clear `pending`, keep the list empty and set
+`labels.noMatches` to explain how to retry, all in the same render. Restore the usual message on the next search.
+
+When refreshing the same query, you can keep showing the previous commands. They are disabled while pending. Keep
+each command’s `id` stable so the highlight follows it if the order changes. If it disappears, Enter waits until you
+choose another command with the arrow keys, change the query or reopen the palette.
+
 ## Data and forms
 
 ### Station records
