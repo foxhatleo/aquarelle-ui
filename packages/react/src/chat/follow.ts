@@ -28,89 +28,135 @@ function placeIn(region: HTMLElement, body: HTMLElement): Place | null {
   return row && id ? { id, offset: row.getBoundingClientRect().top - top } : null;
 }
 
-function returnTo(place: Place, region: HTMLElement, body: HTMLElement) {
+function anchorTop(place: Place, region: HTMLElement, body: HTMLElement) {
   const row = Array.from(body.children).find((node) => node.getAttribute("data-key") === place.id);
-  if (row) region.scrollTop += row.getBoundingClientRect().top - region.getBoundingClientRect().top - place.offset;
+  return (
+    region.scrollTop + (row ? row.getBoundingClientRect().top - region.getBoundingClientRect().top - place.offset : 0)
+  );
 }
 
-/** Keep a scrolling transcript at its end, or hold the place of a reader who has scrolled away from it. */
-export function useFollow(messages: readonly Message[], waiting: boolean) {
-  const last = useRef(0);
+interface Position {
+  last: number;
+  following: boolean;
+  anchor?: Place | null;
+  first?: string | undefined;
+  question: string | undefined;
+  waiting: boolean;
+}
+
+function observe(
+  region: HTMLElement,
+  body: HTMLElement,
+  reader: Position,
+  reserve: ((region: HTMLElement, body: HTMLElement) => void) | undefined,
+  track: () => void,
+) {
+  function measure() {
+    if (!region.clientHeight) return;
+    // If everything fits, scrolling back to the end may not have generated an event.
+    if (!reserve && !reader.following && region.scrollHeight <= region.clientHeight) track();
+    if (!reserve && reader.following) {
+      showEnd(region, body);
+      reader.last = region.scrollTop;
+    } else if (reader.anchor || reserve) {
+      // Compute the target before writing scrollTop. A simultaneous collapse can clamp the write
+      // until the wrapper is tall enough to hold the reader's place.
+      if (reader.anchor) reader.last = anchorTop(reader.anchor, region, body);
+      reserve?.(region, body);
+      region.scrollTop = reader.last;
+    }
+  }
+  // A scroll event can still be queued when a pause starts. At the end a collapse may have clamped us.
+  if (reserve && !reader.anchor && !atEnd(region)) track();
+  measure();
+  const observer = new ResizeObserver(measure);
+  observer.observe(body);
+  observer.observe(region);
+  return () => {
+    observer.disconnect();
+    // A reader can scroll before their scroll event arrives. Reconcile while the spacer still exists.
+    if (reserve && region.clientHeight) track();
+    body.parentElement!.style.minBlockSize = "";
+  };
+}
+
+/** Whether the reader wants to follow is independent of a temporary pause imposed by the application. */
+export function useFollow(messages: readonly Message[], waiting: boolean, paused = false) {
+  const newest = messages.at(-1);
   const viewport = useRef<HTMLElement>(null);
   const content = useRef<HTMLDivElement>(null);
-  const follow = useRef(true);
-  // While the reader is away from the end, the message that was last when they left it.
-  const [away, setAway] = useState<{ last: Message | undefined } | null>(null);
-  const anchor = useRef<Place | null>(null);
-  const first = messages[0]?.id;
-  const newest = messages.at(-1);
   const question = messages.findLast(({ author }) => author === "user")?.id;
-  const handled = useRef({ question, waiting });
+  const position = useRef<Position>({ last: 0, following: true, question, waiting });
+  const [away, setAway] = useState<{ last: Message | undefined } | null>(null);
+  const [gap, setGap] = useState(false);
+
+  // Reserve the visible bottom on a wrapper. The grid inside must keep its natural height so its rows do
+  // not stretch and the jump button only counts actual messages below the viewport.
+  function reserve(region: HTMLElement, body: HTMLElement) {
+    const bottom = position.current.last + region.clientHeight;
+    body.parentElement!.style.minBlockSize = bottom + "px";
+    setGap(body.offsetHeight - bottom >= 3);
+  }
   function stay() {
-    follow.current = true;
-    anchor.current = null;
+    position.current.following = true;
+    position.current.anchor = null;
     setAway(null);
   }
   function leave() {
-    follow.current = false;
+    position.current.following = false;
     setAway((before) => before ?? { last: newest });
   }
   function resume() {
-    const region = viewport.current;
-    stay();
-    if (!region) return;
-    region.scrollTop = region.scrollHeight;
-    last.current = region.scrollTop;
-  }
-  useIsomorphicEffect(() => {
     const region = viewport.current,
       body = content.current;
+    stay();
     if (!region || !body) return;
-    function measure() {
-      if (!region || !body) return;
-      if (follow.current) {
-        showEnd(region, body);
-        last.current = region.scrollTop;
-      } else if (anchor.current) returnTo(anchor.current, region, body);
-    }
-    // Another conversation can be too short to scroll, so no scroll event will say that the reader is at its end.
-    if (region.scrollHeight <= region.clientHeight) stay();
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(body);
-    observer.observe(region);
-    return () => observer.disconnect();
-  }, [first]);
-  // Shorter content pulls the view back to its new end. Remember that place, or its scroll event would pass for a reader
-  // who scrolls up, once more of a reply has arrived below.
-  useIsomorphicEffect(() => {
-    const region = viewport.current;
-    if (region && follow.current && atEnd(region)) last.current = region.scrollTop;
-  });
-  // Whoever asks wants to see the answer. A repeated question keeps its ID, so a new wait counts as well. Compare with
-  // the last request, because effects also run when a hidden conversation returns.
-  useIsomorphicEffect(() => {
-    const before = handled.current;
-    handled.current = { question, waiting };
-    if ((question && question !== before.question) || (waiting && !before.waiting)) resume();
-  }, [question, waiting]);
+    // An explicit jump reaches the real end once, then the next resize obeys the pause again.
+    body.parentElement!.style.minBlockSize = "";
+    region.scrollTop = region.scrollHeight;
+    position.current.last = region.scrollTop;
+    if (paused) reserve(region, body);
+  }
   function track() {
     const region = viewport.current,
-      body = content.current;
-    if (!region || !body) return;
-    if (atEnd(region)) stay();
-    else if (region.scrollTop < last.current) leave();
-    last.current = region.scrollTop;
-    anchor.current = follow.current ? null : placeIn(region, body);
+      body = content.current,
+      reader = position.current;
+    if (!region || !body || (paused && region.scrollTop === reader.last)) return;
+    // Small steps up through reserved space can each be within the end tolerance.
+    if ((!paused || region.scrollTop > reader.last) && atEnd(region)) stay();
+    else if (region.scrollTop < reader.last) leave();
+    reader.last = region.scrollTop;
+    if (paused) reserve(region, body);
+    reader.anchor = reader.following ? null : placeIn(region, body);
   }
+  const first = messages[0]?.id;
+  useIsomorphicEffect(() => {
+    const region = viewport.current,
+      body = content.current,
+      reader = position.current;
+    if (!region || !body) return;
+    // Prepending history retains the old first message. A replacement starts at its own end, even when paused.
+    if (!messages.some((m) => m.id === reader.first || m.id === reader.anchor?.id)) resume();
+    reader.first = first;
+    return observe(region, body, reader, paused ? reserve : undefined, track);
+  }, [first, paused]);
+  // A shorter reply can reach its new end and then grow before the next scroll event arrives.
+  useIsomorphicEffect(() => {
+    const region = viewport.current,
+      reader = position.current;
+    if (!paused && region && reader.following && atEnd(region)) reader.last = region.scrollTop;
+    // A retry can keep the question ID. Count the start of a new wait as well, including across Activity reveals.
+    if (!paused && ((question && question !== reader.question) || (waiting && !reader.waiting))) resume();
+    reader.question = question;
+    reader.waiting = waiting;
+  });
   return {
     viewport,
     content,
-    away: away !== null,
-    /** Whether a reply has arrived or grown since the reader left. */
-    more: away !== null && newest !== away.last && newest?.author === "assistant",
     leave,
     resume,
     track,
+    away: paused ? gap : away !== null,
+    more: away !== null && newest !== away.last && newest?.author === "assistant",
   };
 }

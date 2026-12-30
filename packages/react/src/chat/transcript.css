@@ -2,7 +2,7 @@
   .aq-chat,
   .aq-history,
   .aq-compose,
-  .aq-transcript > div,
+  .aq-turns,
   .aq-turn {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -33,7 +33,7 @@
     padding-inline-start: var(--aq-space-2xs);
   }
   /* Lines have fractional heights, and scrolling ends on a whole pixel. Keep the edge of the last row out of that gap. */
-  .aq-transcript > div {
+  .aq-turns {
     padding-block-end: 1px;
   }
   /* Reserve the height with the first question, so that the composer moves once and then stays. */
