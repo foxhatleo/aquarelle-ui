@@ -248,6 +248,17 @@ async function checkServedChoices(page) {
   assert.equal(await requests(), 1);
 }
 
+async function checkFileButton(page) {
+  const button = page.getByRole("button", { name: "Import file" });
+  await button.focus();
+  for (const count of [1, 2]) {
+    const [picker] = await Promise.all([page.waitForEvent("filechooser"), page.keyboard.press("Space")]);
+    await picker.setFiles(join(import.meta.dirname, "../fixtures/shared/screen.tsx"));
+    await expect(button).toBeFocused();
+    assert.equal(await page.evaluate(() => performance.getEntriesByName("screen.tsx").length), count);
+  }
+}
+
 async function checkScheme(browser, url, scheme, next) {
   const context = await browser.newContext({
     colorScheme: scheme,
@@ -286,6 +297,7 @@ async function checkScheme(browser, url, scheme, next) {
   await archive.focus();
   await page.keyboard.press("Enter");
   await expect(page.getByRole("dialog", { name: "Archive entry" })).toBeVisible();
+  await checkFileButton(page);
   await page.keyboard.press("Escape");
   await expect(archive).toBeFocused();
   await page.evaluate(() => performance.clearMarks("completed-turn"));

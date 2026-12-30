@@ -1,6 +1,7 @@
 "use client";
 import {
   Button,
+  FileButton,
   Stepper,
   Pagination,
   Checkbox,
@@ -82,7 +83,11 @@ export function Screen() {
         <Stepper.Step label="Ready">Record checked</Stepper.Step>
       </Stepper>
       <Modal title="Archive entry" renderTrigger={(props) => <Button {...props}>Open archive</Button>}>
-        Archived
+        <FileButton
+          accept=".tsx"
+          renderTrigger={(props) => <Button {...props}>Import file</Button>}
+          onPick={(file) => performance.mark(file.name)}
+        />
       </Modal>
       <Chat
         renderPart={renderPart}
