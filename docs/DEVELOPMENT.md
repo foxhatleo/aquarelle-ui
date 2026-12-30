@@ -373,16 +373,16 @@ highlighter gets into the button app.
 
 | Measure            | JS size | JS limit | CSS size | CSS limit |
 | ------------------ | ------- | -------- | -------- | --------- |
-| Button app         | 94,080  | 110,000  | 35,840   | 36,500    |
-| Added by Aquarelle | 11,839  | 12,000   | 7,463    | 7,500     |
-| Larger fixture     | 170,657 | 172,000  | 45,639   | 46,400    |
+| Button app         | 94,084  | 110,000  | 35,845   | 36,500    |
+| Added by Aquarelle | 11,843  | 12,000   | 7,468    | 7,500     |
+| Larger fixture     | 171,312 | 172,000  | 45,684   | 46,400    |
 
 Files that load on demand do not count here. The highlighter for code has limits of its own.
 
 | On demand                   | JS size | JS limit |
 | --------------------------- | ------- | -------- |
 | Highlighter, once           | 40,117  | 44,000   |
-| Largest language, with Ruby | 189,334 | 200,000  |
+| Largest language, with Ruby | 189,338 | 200,000  |
 
 The Ruby grammar can contain twelve other languages, and brings them along. Most languages are below 17,000 bytes. The
 check prints them all.
@@ -391,16 +391,16 @@ The fixture then adds each optional entry to the button app in turn, with all it
 
 | Entry          | JS size | JS limit | CSS size | CSS limit |
 | -------------- | ------- | -------- | -------- | --------- |
-| `chat`         | 21,734  | 22,000   | 1,993    | 2,000     |
-| `code`         | 8,624   | 14,000   | 624      | 700       |
-| `data`         | 12,710  | 17,000   | 708      | 900       |
-| `editorial`    | 3,118   | 5,000    | 517      | 600       |
-| `feedback`     | 21,202  | 32,000   | 572      | 800       |
-| `forms`        | 22,067  | 25,000   | 850      | 900       |
+| `chat`         | 21,976  | 22,000   | 1,987    | 2,000     |
+| `code`         | 8,622   | 14,000   | 625      | 700       |
+| `data`         | 12,708  | 17,000   | 710      | 900       |
+| `editorial`    | 3,117   | 5,000    | 517      | 600       |
+| `feedback`     | 21,275  | 32,000   | 585      | 800       |
+| `forms`        | 22,062  | 25,000   | 862      | 900       |
 | Dates in it    |         |          | 867      | 1,000     |
-| `motion`       | 851     | 5,000    | 510      | 750       |
-| `workspace`    | 24,554  | 35,000   | 731      | 1,000     |
-| `features.css` |         |          | 6,989    | 7,300     |
+| `motion`       | 850     | 5,000    | 510      | 750       |
+| `workspace`    | 24,913  | 35,000   | 744      | 1,000     |
+| `features.css` |         |          | 7,022    | 7,300     |
 
 The JS sizes count what a page loads at first. The calendar of DateField and DateRange comes in a file of its own when a
 reader reaches for it. That is 20,278 bytes with a limit of 22,000, most of it for placing the panel. An application that
