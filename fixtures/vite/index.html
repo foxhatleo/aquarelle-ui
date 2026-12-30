@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Field notes</title>
+    <!-- The first paint uses the saved or system scheme. docs/INTEGRATION.md explains both. -->
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      (() => {
+        let c = "auto";
+        try {
+          const s = window.localStorage.getItem("aquarelle-appearance");
+          if (/^(light|dark|auto)$/.test(s)) c = s;
+        } catch {}
+        if (c === "auto") c = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.setAttribute("data-mantine-color-scheme", c);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/main.tsx"></script>
+  </body>
+</html>

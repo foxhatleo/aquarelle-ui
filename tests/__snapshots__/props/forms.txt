@@ -1,0 +1,198 @@
+AsyncChoiceProps
+  debounce?: number
+  defaultChoices?: readonly Choice[]
+  defaultQuery?: string
+  defaultValue?: string | null
+  description?: ReactNode
+  disabled?: boolean
+  error?: string
+  getChoiceLabel?: ((value: string) => string | undefined)
+  id?: string
+  label: string
+  labels?: ChoiceLabels
+  limit?: number
+  load: (query: string, signal: AbortSignal) => Promise<readonly Choice[]>
+  name?: string
+  onChange?: ((choice: string | null) => void)
+  onQueryChange?: ((query: string) => void)
+  query?: string
+  ref?: Ref<HTMLDivElement>
+  required?: boolean
+  sourceKey?: string
+  value?: string | null
+
+Choice
+  label: string
+  value: string
+
+ChoiceLabels
+  clear?: string
+  count?: ((shown: number, total: number) => string)
+  failure?: string
+  loading?: string
+  more?: string
+  noMatches?: string
+  required?: string
+  retry?: string
+  search?: string
+  selected?: ((name: string) => string)
+  unavailable?: string
+
+DateFieldLabels
+  calendar?: string
+  empty?: string
+  nextMonth?: string
+  noSuchDay?: string
+  previousMonth?: string
+  tooEarly?: ((date: string) => string)
+  tooLate?: ((date: string) => string)
+
+DateFieldProps
+  defaultValue?: string
+  description?: ReactNode
+  disabled?: boolean
+  error?: string
+  id?: string
+  label: string
+  labels?: DateFieldLabels
+  max?: string
+  min?: string
+  name?: string
+  onChange?: ((day: string) => void)
+  ref?: Ref<HTMLDivElement>
+  required?: boolean
+  value?: string
+
+DateLabels
+  chooseEnd?: string
+  chooseStart?: string
+  empty?: string
+  end?: string
+  start?: string
+
+DateRangeProps
+  defaultValue?: Dates
+  description?: ReactNode
+  disabled?: boolean
+  error?: string
+  errorField?: "end" | "start"
+  id?: string
+  label: string
+  labels?: (DateFieldLabels & DateLabels)
+  max?: string
+  min?: string
+  name?: string
+  onChange?: ((range: Dates) => void)
+  ref?: Ref<HTMLDivElement>
+  required?: boolean
+  value?: Dates
+
+Dates
+  end: string
+  start: string
+
+ErrorSummaryProps
+  errors: readonly FieldError[]
+  ref?: Ref<HTMLElement>
+  title?: ReactNode
+
+FieldError
+  id: string
+  message: string
+
+FormSectionProps
+  children: ReactNode
+  description?: ReactNode
+  order?: 2 | 3 | 4 | 5 | 6
+  ref?: Ref<HTMLFieldSetElement>
+  title: ReactNode
+
+SaveBarProps
+  disabled?: boolean
+  labels?: SaveLabels
+  pending?: boolean
+  ref?: Ref<HTMLDivElement>
+  status?: ReactNode
+  statusTone?: "danger" | "info" | "neutral" | "success" | "warning"
+
+SaveLabels
+  reset?: string
+  save?: string
+
+SummaryLabels
+  title?: string
+
+Upload
+  (file: File, options: { signal: AbortSignal; report: (percent: number) => void; }) => Promise<void>
+
+UploadActions
+  items: readonly UploadItem[]
+  onAdd: (files: File[], refuse?: ((file: File) => string | undefined) | undefined) => void
+  onCancel: (id: string) => void
+  onRemove?: ((id: string) => void)
+  onReset: () => void
+  onRetry: (id: string) => void
+
+UploadItem
+  error?: unknown
+  file: File
+  id: string
+  progress: number
+  status: UploadStatus
+  validationError?: string
+
+UploadLabels
+  add?: string
+  cancel?: string
+  cancelFile?: ((name: string, cancel: string) => string)
+  cancelled?: string
+  complete?: string
+  drop?: string
+  failed?: string
+  fileStatus?: ((name: string, text: string) => string)
+  filesChanged?: ((count: number, failed: number) => string)
+  queued?: string
+  remove?: string
+  removeFile?: ((name: string, remove: string) => string)
+  reset?: string
+  retry?: string
+  retryFile?: ((name: string, retry: string) => string)
+  uploading?: string
+  wrongType?: string
+
+UploadQueueProps
+  accept?: string
+  concurrency?: number
+  describeError?: DescribeError
+  description?: ReactNode
+  disabled?: boolean
+  error?: string
+  id?: string
+  items?: readonly UploadItem[]
+  label: string
+  labels?: UploadLabels
+  onAdd?: ((files: File[], refuse?: ((file: File) => string | undefined) | undefined) => void)
+  onCancel?: ((id: string) => void)
+  onItemsChange?: ((items: readonly UploadItem[]) => void)
+  onRemove?: ((id: string) => void)
+  onReset?: (() => void)
+  onRetry?: ((id: string) => void)
+  ref?: Ref<HTMLDivElement>
+  required?: boolean
+  upload?: Upload
+  validate?: ValidateFile
+
+UploadStatus
+  "cancelled" | "complete" | "failed" | "queued" | "uploading"
+
+useUploads
+  (upload: Upload, validate?: ValidateFile | undefined, { concurrency }?: Limits | undefined): UploadActions & { onRemove: (id: string) => void; }
+
+DescribeError (not exported)
+  (error: unknown, file: File) => string | { message: string; retryable: boolean; } | undefined
+
+ValidateFile (not exported)
+  (file: File) => string | undefined
+
+Limits (not exported)
+  concurrency?: number

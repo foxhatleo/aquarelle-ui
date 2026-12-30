@@ -1,0 +1,75 @@
+@layer aquarelle {
+  .aq-skip-link {
+    position: fixed;
+    z-index: var(--aq-z-skip);
+    inset-inline-start: var(--aq-space-md);
+    inset-block-start: var(--aq-space-sm);
+    background: var(--aq-surface-raised);
+    color: var(--aq-accent);
+    padding: var(--aq-space-sm) var(--aq-space-md);
+    border-radius: var(--aq-radius-control);
+    box-shadow: var(--aq-shadow-md);
+    max-inline-size: calc(100vw - 2rem);
+    overflow-wrap: anywhere;
+  }
+  /* It has a fixed position, so it takes no room and catches no press while nothing of it shows. */
+  .aq-skip-link:not(:focus) {
+    clip-path: inset(50%);
+  }
+  .aq-scroll-region > div {
+    inline-size: fit-content;
+    min-inline-size: 100%;
+  }
+  .aq-scroll-region {
+    overflow-x: auto;
+    max-inline-size: 100%;
+    min-inline-size: 0;
+    overscroll-behavior-inline: contain;
+    /* An inherited "anywhere" would let columns shrink to one letter before the region scrolls. */
+    overflow-wrap: break-word;
+  }
+  /* The component fades the edge where more content waits. A mask also cuts focus rings, and focus moves a control only
+     as far as the edge, so it goes while the keyboard is inside. Paper shows everything. */
+  @media screen and (forced-colors: none) {
+    .aq-scroll-region:not(:focus-visible, :has(:focus-visible)) {
+      mask-image: var(--aq-edges);
+    }
+  }
+  .aq-status {
+    display: inline-flex;
+    gap: var(--aq-space-2xs);
+    padding: var(--aq-space-2xs) var(--aq-space-xs);
+    border-radius: var(--aq-radius-control);
+    font-size: var(--aq-type-sm);
+    line-height: var(--aq-leading-compact);
+    font-weight: var(--aq-weight-label);
+    inline-size: fit-content;
+    max-inline-size: 100%;
+    overflow-wrap: break-word;
+    /* The component sets the three colors. The edge tells a status from a light button under an accent with a similar
+       hue. */
+    border: 1px solid var(--aq-status-border);
+    background: var(--aq-status-bg);
+    color: var(--aq-status-text);
+  }
+  .aq-empty {
+    display: grid;
+    justify-items: center;
+    gap: var(--aq-space-sm);
+    text-align: center;
+    overflow-wrap: anywhere;
+    padding: var(--aq-space-lg);
+    background: var(--aq-surface);
+    border-radius: var(--aq-radius-panel);
+  }
+  /* In sans, the fourth step looks as large as a serif title of the third. */
+  .aq-empty-title {
+    font: var(--aq-weight-strong) var(--aq-h4-size)/var(--aq-h4-leading) var(--aq-font-sans);
+    margin: 0;
+    color: var(--aq-text);
+  }
+  .aq-empty > div {
+    max-inline-size: var(--aq-measure-form);
+    color: var(--aq-text-muted);
+  }
+}

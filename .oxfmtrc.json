@@ -1,0 +1,12 @@
+{
+  "printWidth": 120,
+  "sortImports": { "sortSideEffects": false },
+  "ignorePatterns": [
+    "**/dist/**",
+    "**/.next/**",
+    "**/storybook-static/**",
+    "pnpm-lock.yaml",
+    ".cache/**",
+    "test-results/**"
+  ]
+}

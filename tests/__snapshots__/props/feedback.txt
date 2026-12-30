@@ -1,0 +1,55 @@
+ConfirmDialogLabels
+  cancel?: string
+  complete?: string
+  error?: string
+  hide?: string
+  pending?: string
+  resume?: string
+  slow?: string
+
+ConfirmDialogProps
+  children: ReactNode
+  confirmLabel: string
+  defaultOpened?: boolean
+  errorMessage?: ((error: unknown) => ReactNode) | ReactNode
+  labels?: ConfirmDialogLabels
+  onClose?: (() => void)
+  onConfirm: (signal: AbortSignal) => void | Promise<void>
+  onError?: ((error: unknown) => void)
+  onOpenedChange?: ((opened: boolean) => void)
+  opened?: boolean
+  ref?: Ref<HTMLDivElement>
+  renderTrigger?: ((props: { onClick: (event?: MouseEvent<HTMLElement, MouseEvent> | undefined) => void; "aria-haspopup": "dialog"; "aria-expanded": boolean; }) => ReactNode)
+  title: ReactNode
+  tone?: "danger" | "neutral"
+
+Notice
+  action?.label: string
+  action?.run: () => void
+  id: string
+  message: ReactNode
+  timeout?: number
+  tone: "danger" | "info" | "neutral" | "success" | "warning"
+
+NotificationHandle
+  dismiss: (id: string) => void
+  push: (notice: Notice) => void
+
+NotificationQueueLabels
+  dismiss?: ((message: string | undefined) => string)
+  empty?: string
+  label?: string
+  tones?.danger?: string
+  tones?.info?: string
+  tones?.success?: string
+  tones?.warning?: string
+
+NotificationQueueProps
+  defaultItems?: readonly Notice[]
+  handleRef?: Ref<NotificationHandle>
+  items?: readonly Notice[]
+  label?: string
+  labels?: NotificationQueueLabels
+  onDismiss?: ((id: string) => void)
+  placement?: "bottom-end" | "inline" | "top-end"
+  ref?: Ref<HTMLOListElement>

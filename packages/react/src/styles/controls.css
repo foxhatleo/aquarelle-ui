@@ -1,0 +1,324 @@
+@layer aquarelle {
+  /* The segments of a date take the focus in Safari, so the field itself only matches :focus-within. */
+  .aq-focus:focus-visible,
+  .aq-input:has(input:focus-visible),
+  .aq-input:is([type^="date"], [type="time"], [type="month"], [type="week"]):focus-within,
+  .aq-switch-input:focus-visible + .aq-switch-track,
+  .aq-skip-link:focus {
+    outline: var(--aq-focus-width) solid var(--aq-focus);
+    outline-offset: var(--aq-focus-offset);
+  }
+  .aq-dialog,
+  .aq-options-panel,
+  .aq-menu {
+    background-color: var(--aq-surface-raised);
+    color: var(--aq-text);
+  }
+  .aq-input-wrapper[data-variant="default"]:not([data-error], [data-success], [data-disabled]) {
+    --input-bd: var(--aq-border-control);
+  }
+  .aq-input-wrapper[data-variant="default"][data-disabled] .aq-input {
+    border-color: var(--aq-border-control);
+  }
+  /* A locked value reads like the text around it. The focus ring stays, because the value can be selected and copied. */
+  .aq-input-wrapper[data-variant="default"].aq-read-only:not([data-error], [data-success], [data-disabled]) {
+    --input-bd: var(--aq-border);
+  }
+  .aq-input-wrapper[data-variant="default"].aq-read-only:not([data-disabled]) {
+    --input-bg: var(--aq-surface);
+  }
+  .aq-read-only[data-pointer] {
+    --input-cursor: default;
+  }
+  .aq-read-only [data-combobox-chevron] {
+    display: none;
+  }
+  /* The edge, the icon and the message carry the error. A red placeholder would look like a wrong value. */
+  .aq-input-wrapper[data-error],
+  .aq-input-wrapper[data-error] .aq-placeholder {
+    --input-color: var(--aq-text);
+    --input-placeholder-color: var(--aq-text-placeholder);
+  }
+  /* The fill already says that the field is off. Fading it as well makes the value unreadable. */
+  .aq-input:is(:disabled, [data-disabled]),
+  .aq-input:has(input:disabled) {
+    --input-placeholder-color: var(--aq-text-disabled);
+    opacity: 1;
+    color: var(--aq-text-muted);
+  }
+  /* A red accent draws focus in nearly the error color, so an invalid field also has an edge twice as thick. */
+  .aq-input-wrapper[data-error]:not([data-variant="unstyled"], [data-disabled]) > .aq-input {
+    box-shadow: inset 0 0 0 1px var(--aq-danger);
+  }
+  /* The theme sets the place of the cross. */
+  .aq-dialog-header {
+    align-items: flex-start;
+    min-height: 0;
+    padding-block-end: var(--aq-space-xs);
+  }
+  /* The last element in a dialog. It stays in view while the rest scrolls and fades out above it. The automatic margin
+     moves it to the bottom of a panel that is a flex column. */
+  .aq-dialog-footer {
+    --aq-dialog-padding: var(--mb-padding, var(--mantine-spacing-md));
+    position: sticky;
+    inset-block-end: 0;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--aq-space-xs);
+    margin: auto calc(-1 * var(--aq-dialog-padding)) calc(-1 * var(--aq-dialog-padding));
+    padding: var(--aq-space-sm) var(--aq-dialog-padding) var(--aq-dialog-padding);
+    background: linear-gradient(transparent, var(--aq-surface-raised) var(--aq-space-sm));
+  }
+  .aq-dialog-title {
+    font: var(--aq-weight-strong) var(--aq-h3-size)/var(--aq-h3-leading) var(--aq-font-serif);
+    letter-spacing: var(--aq-h3-tracking);
+    overflow-wrap: anywhere;
+  }
+  .aq-title {
+    /* The theme sets these two by the level. Others inherit. */
+    letter-spacing: var(--aq-title-tracking);
+    color: var(--aq-title-color);
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+  /* Chromium drops the whole rule for a list inside :lang(). */
+  .aq-title:is(:lang(zh), :lang(ja), :lang(ko)) {
+    line-height: var(--aq-leading-body);
+    font-synthesis-style: none;
+  }
+  /* Tight letters touch in dense scripts and overlap where a script joins them. */
+  :is(.aq-title, .aq-dialog-title, :is(.aq-title, .aq-dialog-title) [lang]):is(
+    :lang(zh),
+    :lang(ja),
+    :lang(ko),
+    :lang(ar),
+    :lang(fa),
+    :lang(ur)
+  ) {
+    letter-spacing: normal;
+  }
+  /* Hyphenates words of 18 letters or more, such as German compounds, in the language of the page. Older versions
+     of Safari have no such limit and would hyphenate ordinary words, so they keep breaking long ones without a hyphen. */
+  @supports (hyphenate-limit-chars: 18 6 6) {
+    .aq-hyphenate {
+      hyphens: auto;
+      hyphenate-limit-chars: 18 6 6;
+    }
+    .aq-hyphenate :is(code, kbd, samp) {
+      hyphens: manual;
+    }
+  }
+  .aq-primary:active:not(:disabled, [data-disabled], [data-loading]) {
+    background-color: var(--aq-accent-fill-pressed);
+  }
+  .aq-input {
+    caret-color: var(--aq-accent);
+  }
+  .aq-menu-search:focus-visible {
+    border-radius: var(--popover-radius, var(--aq-radius-control));
+  }
+  .aq-input::selection {
+    background: var(--aq-selection-bg);
+    color: var(--aq-selection-text);
+  }
+  .aq-button {
+    /* Links need explicit centering when wrapping makes the button height intrinsic. */
+    display: inline-flex;
+    align-items: center;
+    justify-content: var(--button-justify, center);
+    height: auto;
+    min-block-size: var(--button-height);
+    max-inline-size: 100%;
+    padding-block: 0.2em;
+    line-height: var(--aq-leading-compact);
+    /* Unlike hidden, clip keeps the longest word as the minimum width in a row. */
+    overflow: clip;
+  }
+  .aq-button-inner {
+    /* A label of one letter still makes a button that is as wide as it is high. */
+    min-inline-size: 1em;
+    inline-size: 100%;
+    height: auto;
+  }
+  .aq-button-label {
+    white-space: normal;
+    overflow-wrap: break-word;
+    height: auto;
+    text-box-trim: none;
+  }
+  /* Opt in for a subtle button in a column or row of text. It takes the room of its words and nothing more, so they meet
+     the text edge and keep the distance of any other line. The box is two ems high around one line and reaches into the
+     space around the words on every side. The ring stays inside, because the edge of the page may be right beside it. */
+  .aq-button.aq-flush {
+    --aq-flush-x: calc(var(--aq-control-padding-sm) / 2);
+    --aq-flush-y: calc(1em - 0.5lh);
+    --button-justify: flex-start;
+    text-align: start;
+    min-block-size: 0;
+    margin: calc(-1 * var(--aq-flush-y)) calc(-1 * var(--aq-flush-x));
+    padding: calc(var(--aq-flush-y) - 1px) calc(var(--aq-flush-x) - 1px);
+  }
+  /* A Stack would stretch the box to its own width. */
+  .aq-button.aq-flush:not([data-block]) {
+    inline-size: fit-content;
+  }
+  .aq-flush:focus-visible {
+    outline-offset: -2px;
+  }
+  /* An icon button is a little higher than a line, but adds nothing to it. */
+  .aq-action.aq-flush {
+    --aq-control-xs: var(--aq-control-fixed-xs);
+    --aq-control-sm: var(--aq-control-fixed-sm);
+    margin-block: -0.125rem;
+  }
+  /* The group is as wide as its buttons until they no longer fit. Then they wrap and fill each row. */
+  .aq-button-group[data-orientation="horizontal"] {
+    flex-wrap: wrap;
+    row-gap: var(--aq-space-2xs);
+    inline-size: fit-content;
+    max-inline-size: 100%;
+  }
+  .aq-button-group[data-orientation="horizontal"] > .aq-button {
+    flex-grow: 1;
+  }
+  .aq-button-group[data-orientation="horizontal"]:has(> [data-block]) {
+    inline-size: 100%;
+  }
+  /* A full-width button is 100% wide by default, so each one would take its own row. */
+  .aq-button-group[data-orientation="horizontal"] > .aq-button[data-block] {
+    flex: 1 1 0;
+    inline-size: auto;
+    min-inline-size: fit-content;
+  }
+  /* A group that can wrap would shrink before the text beside it. A narrow screen has no room to prevent that. */
+  @media (min-width: 48em) {
+    .aq-button-group-auto[data-orientation="horizontal"]:not(:has(> [data-block])) {
+      flex-shrink: 0;
+    }
+  }
+  /* An icon of 1em gets 16px in the small buttons, 18 and 20 in the next two and 23 in the largest. */
+  .aq-close:not(.aq-pill *),
+  .aq-action {
+    font-size: max(1rem, var(--ai-size) / 4 + 0.5625rem);
+  }
+  /* A cross is a subtle neutral ActionIcon, also where Mantine draws it. */
+  .aq-close:not(.aq-pill *) {
+    --ai-size: var(--cb-size);
+    --cb-icon-size: 1em;
+    border: 1px solid transparent;
+    &:is(:disabled, [data-disabled]) {
+      opacity: 1;
+      background: var(--mantine-color-disabled);
+      color: var(--mantine-color-disabled-color);
+    }
+  }
+  .aq-anchor {
+    text-underline-offset: 0.18em;
+    text-decoration-thickness: from-font;
+  }
+  .aq-switch-input:enabled:not(:checked) + .aq-switch-track {
+    --switch-bg: var(--aq-surface);
+    --switch-text-color: var(--aq-text);
+    --switch-thumb-bg: var(--aq-text-muted);
+  }
+  .aq-switch-input:not(:checked) + .aq-switch-track {
+    box-shadow: inset 0 0 0 1px var(--aq-border-control);
+  }
+  .aq-switch-input:enabled:checked + .aq-switch-track {
+    --switch-thumb-bg: var(--aq-on-accent);
+    --switch-text-color: var(--aq-on-accent);
+  }
+  /* On and off keep different fills, so a locked setting does not depend on the side of its thumb alone. */
+  .aq-switch-input:is(:disabled, [data-disabled]) + * > .aq-switch-thumb {
+    --switch-thumb-bg: var(--aq-text-disabled);
+  }
+  .aq-switch-input:is(:disabled, [data-disabled]):checked + .aq-switch-track {
+    --switch-bg: var(--aq-text-disabled);
+    --switch-text-color: var(--aq-surface);
+  }
+  .aq-switch-input:is(:disabled, [data-disabled]):checked + * > .aq-switch-thumb {
+    --switch-thumb-bg: var(--aq-surface);
+  }
+  .aq-eyebrow {
+    font: var(--aq-weight-label) var(--aq-type-xs)/var(--aq-leading-compact) var(--aq-font-sans);
+    letter-spacing: 0.105em;
+    text-transform: uppercase;
+    color: var(--aq-accent);
+  }
+  .aq-identifier,
+  .aq-key,
+  .aq-code {
+    font-family: var(--aq-font-mono);
+    /* A hyphen at the end of a line would look like part of the string. */
+    hyphens: manual;
+  }
+  /* Resolve the value independently. Changing the field direction also moves
+     logical padding, which can put the value under a leading or trailing icon. */
+  :is(input, textarea).aq-identifier {
+    unicode-bidi: plaintext;
+  }
+  .aq-identifier::placeholder {
+    font-family: var(--aq-font-sans);
+  }
+  .aq-key,
+  .aq-code {
+    direction: ltr;
+    unicode-bidi: isolate;
+    color: var(--aq-text);
+    background-color: var(--aq-code-bg);
+  }
+  /* Mono letters look larger, so they are 13px beside words of 14px. The boxes of two lines stay apart. */
+  .aq-code:not([data-block]) {
+    padding-block: 1px;
+    font-size: 0.93em;
+  }
+  .aq-heading-cell {
+    font-weight: var(--aq-weight-strong);
+  }
+  /* The same quotation as in an article. */
+  .aq-quote {
+    font: 400 1.25em/var(--aq-leading-relaxed) var(--aq-font-serif);
+    background: transparent;
+  }
+  /* A mark on the corner needs the padding of Mantine to stay clear of the words. */
+  .aq-quote-plain {
+    padding: 0;
+    padding-inline-start: var(--aq-space-md);
+  }
+  .aq-cite {
+    font: normal var(--aq-type-sm)/var(--aq-leading-body) var(--aq-font-sans);
+    margin-block-start: var(--aq-space-xs);
+    opacity: 1;
+    color: var(--aq-text-muted);
+  }
+  .aq-tab {
+    --tab-hover-color: var(--aq-surface-hover);
+    min-height: var(--aq-control-sm);
+    font-weight: 500;
+  }
+  .aq-tab[data-active] {
+    font-weight: var(--aq-weight-strong);
+  }
+  /* Short actions stay easy to hit. Popovers and hover cards share the other class and fit their content. */
+  .aq-menu-list {
+    min-inline-size: 11rem;
+  }
+  /* Concentric with the panel, which holds them at a distance of 4px. */
+  .aq-menu-item,
+  .aq-option {
+    border-radius: max(0px, var(--popover-radius, var(--aq-radius-control)) - 4px);
+  }
+  .aq-menu-item {
+    min-height: var(--aq-control-sm);
+  }
+  /* The disabled color is already quiet. Fading it too makes the label unreadable. */
+  .aq-menu-item[data-disabled] {
+    opacity: 1;
+  }
+  .aq-menu-item:focus-visible,
+  .aq-tab:focus-visible {
+    outline-offset: -3px;
+  }
+}

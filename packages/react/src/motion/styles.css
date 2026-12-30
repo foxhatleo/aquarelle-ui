@@ -1,0 +1,127 @@
+@layer aquarelle {
+  .aq-reveal {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    opacity: 0;
+    /* Clip here, not on the row: a partly open row is shorter than the space the panel takes. */
+    overflow: clip;
+    min-inline-size: 0;
+  }
+  .aq-reveal > div {
+    min-block-size: 0;
+    min-inline-size: 0;
+    overflow-wrap: break-word;
+  }
+  .aq-reveal[data-visible="true"] {
+    overflow: visible;
+    grid-template-rows: 1fr;
+    visibility: visible;
+    opacity: 1;
+  }
+  /* The margins of the button stay inside. */
+  .aq-disclosure {
+    display: flow-root;
+  }
+  /* As a block, so that the line of a larger text around it adds no space. */
+  .aq-disclosure > button {
+    display: flex;
+  }
+  /* The width of the mark and the space after it, so that the panel starts below the label. */
+  .aq-disclosure > div {
+    padding-inline-start: calc(14px + var(--aq-space-xs));
+  }
+  /* The gap sits inside the row, so it opens and closes with the panel. */
+  .aq-disclosure > div > .aq-reveal > div::before {
+    content: "";
+    display: block;
+    block-size: var(--aq-space-sm);
+  }
+  .aq-disclosure > button[aria-expanded="true"] svg {
+    transform: rotate(90deg);
+  }
+  /* The base stylesheet sets this sign from the nearest dir attribute. */
+  .aq-disclosure > button[aria-expanded="false"] svg {
+    transform: rotate(calc(90deg - 90deg * var(--aq-inline-sign, 1)));
+  }
+  /* Focus rings and shadows extend past the panel, so clip its height only while it opens. */
+  @keyframes aq-reveal-clip {
+    from,
+    to {
+      overflow-y: clip;
+    }
+  }
+  @keyframes aq-reveal-item {
+    from {
+      opacity: 0;
+      transform: translateY(0.45rem);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .aq-reveal:not([data-effect="instant"]) {
+      --aq-time: var(--aq-motion-standard);
+      --aq-fade: var(--aq-time);
+      transition:
+        opacity var(--aq-fade) var(--aq-motion-ease),
+        grid-template-rows var(--aq-time) var(--aq-motion-ease),
+        transform var(--aq-time) var(--aq-motion-ease),
+        visibility 0s var(--aq-time);
+    }
+    .aq-reveal[data-visible="true"]:not([data-effect="instant"]) {
+      transition-delay: 0s;
+    }
+    .aq-reveal[data-visible="true"]:not([data-effect="instant"], [data-effect="fade"]) {
+      animation: aq-reveal-clip var(--aq-time);
+    }
+    .aq-reveal[data-visible="false"][data-effect="slide"] {
+      transform: translateY(-0.5rem);
+    }
+    .aq-reveal[data-visible="false"][data-effect="scale"] {
+      transform: scale(0.97);
+    }
+    /* Fade does not move, so it keeps its size and clips nothing until it has disappeared. */
+    .aq-reveal[data-effect="fade"] {
+      transition-property: opacity, visibility, grid-template-rows, overflow;
+      transition-duration: var(--aq-fade), 0s, 0s, 0s;
+      transition-delay: 0s, var(--aq-motion-standard), var(--aq-motion-standard), var(--aq-motion-standard);
+      transition-behavior: allow-discrete;
+    }
+    /* The entries fade by themselves. Fading the panel as well would hide the first ones. */
+    .aq-reveal[data-stagger][data-visible="true"] {
+      --aq-fade: 0s;
+    }
+    /* An animation leaves the transitions of the entries alone. A nested panel keeps its own animation. */
+    .aq-reveal[data-stagger] > div > :not(:is(ol, ul):only-child, .aq-reveal),
+    .aq-reveal[data-stagger] > div > :is(ol, ul):only-child > li {
+      animation: aq-reveal-item var(--aq-motion-standard) var(--aq-motion-ease) calc(var(--aq-step) * 25ms) backwards;
+    }
+    /* Count from each parent, so the same rules serve direct entries and the items of a list. */
+    .aq-reveal[data-stagger] * {
+      --aq-step: 7;
+    }
+    .aq-reveal[data-stagger] :nth-child(1) {
+      --aq-step: 0;
+    }
+    .aq-reveal[data-stagger] :nth-child(2) {
+      --aq-step: 1;
+    }
+    .aq-reveal[data-stagger] :nth-child(3) {
+      --aq-step: 2;
+    }
+    .aq-reveal[data-stagger] :nth-child(4) {
+      --aq-step: 3;
+    }
+    .aq-reveal[data-stagger] :nth-child(5) {
+      --aq-step: 4;
+    }
+    .aq-reveal[data-stagger] :nth-child(6) {
+      --aq-step: 5;
+    }
+    .aq-reveal[data-stagger] :nth-child(7) {
+      --aq-step: 6;
+    }
+    .aq-disclosure button[aria-expanded] svg {
+      transition: transform var(--aq-motion-standard) var(--aq-motion-ease);
+    }
+  }
+}

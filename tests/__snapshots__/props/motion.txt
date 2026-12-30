@@ -1,0 +1,19 @@
+DisclosureProps
+  children: ReactNode
+  defaultExpanded?: boolean
+  effect?: Effect
+  expanded?: boolean
+  label: ReactNode
+  onExpandedChange?: ((next: boolean) => void)
+  ref?: Ref<HTMLDivElement>
+  stagger?: boolean
+
+Effect
+  "expand" | "fade" | "instant" | "scale" | "slide"
+
+RevealProps
+  children: ReactNode
+  effect?: Effect
+  ref?: Ref<HTMLDivElement>
+  stagger?: boolean
+  visible: boolean

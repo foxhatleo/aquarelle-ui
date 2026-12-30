@@ -1,0 +1,47 @@
+{
+  "name": "@aquarelle-ui/fonts",
+  "version": "0.1.0",
+  "description": "Optional self-hosted variable typefaces for Aquarelle",
+  "license": "MIT AND OFL-1.1",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/foxhatleo/aquarelle-ui.git",
+    "directory": "packages/fonts"
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    "./styles.css": {
+      "types": "./dist/styles.css.d.ts",
+      "default": "./dist/styles.css"
+    },
+    "./sans.css": {
+      "types": "./dist/styles.css.d.ts",
+      "default": "./dist/sans.css"
+    },
+    "./serif.css": {
+      "types": "./dist/styles.css.d.ts",
+      "default": "./dist/serif.css"
+    },
+    "./mono.css": {
+      "types": "./dist/styles.css.d.ts",
+      "default": "./dist/mono.css"
+    },
+    "./files/*": "./dist/files/*",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@fontsource-variable/geist": "5.3.1",
+    "@fontsource-variable/geist-mono": "5.3.1",
+    "@fontsource-variable/newsreader": "5.3.1"
+  }
+}

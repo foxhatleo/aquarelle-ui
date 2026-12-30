@@ -1,0 +1,119 @@
+/* Mantine writes a duration and a curve into most of its styles. Here they follow the motion tokens. The theme sets the
+   times that are props, so a duration is missing below where a prop decides it. A Progress and a RingProgress bring their
+   curve along. */
+@layer aquarelle {
+  /* Lists of choices are left out. The pointer crosses many items on its way, and each would leave a trail. */
+  .aq-button,
+  .aq-action,
+  .aq-tab,
+  .aq-page,
+  .aq-nav-link,
+  .aq-accordion-control,
+  .mantine-Accordion-item {
+    transition:
+      background-color var(--aq-motion-fast) var(--aq-motion-ease),
+      color var(--aq-motion-fast) var(--aq-motion-ease);
+  }
+  .aq-input,
+  .aq-choice,
+  .aq-choice-icon,
+  .aq-choice-indicator,
+  .aq-switch-track,
+  .aq-button-inner,
+  .mantine-ActionIcon-icon,
+  .aq-choice-indicator > *,
+  .aq-switch-track > *,
+  .aq-step-icon,
+  .aq-button::before,
+  .aq-step-line,
+  .aq-slider-thumb,
+  .mantine-ScrollArea-scrollbar,
+  .mantine-ScrollArea-thumb,
+  .mantine-ScrollArea-corner,
+  .mantine-Rating-symbolGroup,
+  .aq-dialog-header {
+    transition-duration: var(--aq-motion-fast);
+    transition-timing-function: var(--aq-motion-ease);
+  }
+  /* How far a panel still is from its place beside its target, from 1 to 0. */
+  @property --aq-away {
+    syntax: "<number>";
+    inherits: false;
+    initial-value: 0;
+  }
+  .aq-menu {
+    translate: 0 calc(-6px * var(--aq-away));
+  }
+  .aq-menu[data-position^="top"] {
+    translate: 0 calc(6px * var(--aq-away));
+  }
+  .aq-menu[data-position^="left"] {
+    translate: calc(6px * var(--aq-away));
+  }
+  .aq-menu[data-position^="right"] {
+    translate: calc(-6px * var(--aq-away));
+  }
+  /* The arrow of a link turns while its panel opens. */
+  .aq-nav-link-section {
+    transition-duration: var(--aq-motion-standard);
+  }
+  .aq-nav-link-section,
+  .mantine-Accordion-chevron,
+  .mantine-Spoiler-content,
+  .aq-segment-mark {
+    transition-timing-function: var(--aq-motion-ease);
+  }
+  /* Progress of unknown length. The component says where its piece comes from and goes to, and shows one that stands still
+     on paper. A ring turns its dash instead. */
+  @media screen {
+    .aq-waiting {
+      animation: aq-waiting 1.5s linear infinite;
+    }
+  }
+  @keyframes aq-waiting {
+    from {
+      clip-path: var(--aq-from);
+    }
+    to {
+      clip-path: var(--aq-to);
+      stroke-dashoffset: 0;
+    }
+  }
+  /* Mantine writes its times into the style of these parts, so only an important rule can replace them. It removes a part
+     30ms after the fast time or later, so none is cut short. With less motion it starts no transition on them. */
+  @media (prefers-reduced-motion: no-preference) {
+    .mantine-Button-loader,
+    .mantine-ActionIcon-loader,
+    .mantine-Stepper-stepCompletedIcon {
+      transition-duration: var(--aq-motion-fast) !important;
+      transition-timing-function: var(--aq-motion-ease) !important;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    /* Mantine names every part of a component this way, so a new part needs no line of its own. */
+    [class*="mantine-"],
+    [class*="mantine-"]::before,
+    [class*="mantine-"]::after {
+      transition: none;
+    }
+    /* A panel beside its target only fades. */
+    .aq-menu:not(.aq-options-panel) {
+      animation: aq-fade var(--aq-motion-standard) var(--aq-motion-ease);
+    }
+    @keyframes aq-fade {
+      from {
+        opacity: 0;
+      }
+    }
+    /* The piece pulses in its place. */
+    @keyframes aq-waiting {
+      50% {
+        opacity: 0.4;
+      }
+    }
+    /* The Loader keeps turning, because nothing else on it says that work goes on. */
+    .aq-skeleton[data-visible]::after {
+      animation: none;
+    }
+  }
+}

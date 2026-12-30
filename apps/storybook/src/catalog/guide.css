@@ -1,0 +1,210 @@
+body.sb-show-main,
+body.sb-show-preparing-docs {
+  background: var(--aq-bg);
+}
+.aq-guide {
+  font: 400 var(--aq-type-sm)/var(--aq-leading-body) var(--aq-font-sans);
+  color: var(--aq-text);
+  max-inline-size: 53rem;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+.aq-guide > header h1,
+.aq-guide > h2,
+.aq-guide > section > h2 {
+  font-family: var(--aq-font-serif);
+  font-weight: var(--mantine-heading-font-weight);
+  letter-spacing: var(--aq-h2-tracking);
+  line-height: var(--aq-h2-leading);
+  margin-block: var(--aq-space-xl) var(--aq-space-sm);
+  font-size: var(--aq-h2-size);
+}
+.aq-guide > header h1 {
+  font-size: var(--aq-h1-size);
+  line-height: var(--aq-h1-leading);
+  letter-spacing: var(--aq-h1-tracking);
+  margin-block: var(--aq-space-sm) var(--aq-space-xs);
+}
+/* What the page says is set like an article. Examples, links and the tables of props are interface text. */
+.aq-guide > header p,
+.aq-guide > p,
+.guide-demo > p,
+.guide-pair p,
+.guide-alternatives,
+.guide-parts > details > p,
+.reference > p,
+.reference details > p {
+  max-inline-size: var(--aq-reading-measure);
+  font-size: var(--aq-reading-size);
+  line-height: var(--aq-reading-leading);
+  margin-block: var(--aq-space-md);
+}
+.aq-guide > header p {
+  margin-block: 0 var(--aq-space-lg);
+}
+.aq-guide > h2 + p {
+  margin-block-start: 0;
+}
+.aq-guide > p > code,
+.aq-guide > header p > code,
+.guide-demo > p > code,
+.guide-pair code,
+.guide-alternatives code,
+.guide-parts > details > p > code,
+.reference p > code,
+.guide-strip figcaption > code {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font: 0.875em/var(--aq-leading-compact) var(--aq-font-mono);
+  background: var(--aq-code-bg);
+  padding: 0.15em 0.27em;
+  border-radius: var(--aq-radius-xs);
+  color: var(--aq-text);
+}
+.aq-guide :is(.guide-links, p, .guide-alternatives > li, details, .reference code) > a {
+  color: var(--aq-accent);
+  font-weight: 550;
+  text-underline-offset: 0.2em;
+}
+.guide-demo {
+  border-radius: var(--aq-radius-panel);
+  border: 1px solid var(--aq-border);
+  background: var(--aq-surface-raised);
+}
+.guide-preview {
+  position: relative;
+  padding: var(--aq-space-md);
+  min-width: 0;
+  isolation: isolate;
+}
+.guide-demo > p {
+  margin: 0;
+  padding: 0 var(--aq-space-md) var(--aq-space-md);
+}
+.guide-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+  gap: var(--aq-space-sm);
+  margin-block: var(--aq-space-md);
+}
+.guide-pair > div {
+  padding: var(--aq-space-md);
+  background: var(--aq-surface);
+  border-radius: var(--aq-radius-control);
+}
+.guide-pair p {
+  margin: var(--aq-space-xs) 0 0;
+}
+.guide-alternatives {
+  display: grid;
+  gap: var(--aq-space-xs);
+  margin-block-start: var(--aq-space-xs);
+  padding-inline-start: var(--aq-space-lg);
+}
+.aq-guide > h3,
+.guide-gallery > h3 {
+  margin-block: var(--aq-space-md) 0;
+  font-size: var(--aq-reading-size);
+  font-weight: 600;
+}
+.guide-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--aq-space-md) var(--aq-space-lg);
+  margin-block: var(--aq-space-md);
+}
+.guide-strip > figure {
+  display: grid;
+  gap: var(--aq-space-xs);
+  justify-items: start;
+  margin: 0;
+}
+.guide-strip figcaption {
+  font-size: var(--aq-type-sm);
+}
+.guide-links {
+  display: flex;
+  gap: var(--aq-space-xs) var(--aq-space-lg);
+  flex-wrap: wrap;
+  font-size: var(--aq-type-sm);
+}
+.guide-demo .guide-links {
+  border-top: 1px solid var(--aq-border);
+  padding: var(--aq-space-sm) var(--aq-space-md);
+}
+.aq-guide .example {
+  margin: 0;
+}
+.reference input {
+  font: inherit;
+  color: inherit;
+  background: var(--aq-surface-raised);
+  border: 1px solid var(--aq-border-control);
+  padding: var(--aq-space-xs) var(--aq-space-sm);
+  border-radius: var(--aq-radius-sm);
+  width: 100%;
+  margin-block-end: var(--aq-space-md);
+}
+.reference details,
+.guide-parts > details {
+  border-top: 1px solid var(--aq-border);
+}
+.guide-parts > details > .reference {
+  margin-block-start: var(--aq-space-md);
+}
+.aq-guide summary {
+  cursor: pointer;
+  font-weight: 550;
+  padding-block: var(--aq-space-sm);
+  color: var(--aq-accent);
+}
+.reference summary span,
+.reference th span {
+  font: 400 var(--aq-type-xs)/var(--aq-leading-body) var(--aq-font-sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--aq-text-muted);
+  margin-inline-start: var(--aq-space-xs);
+}
+.reference table {
+  table-layout: fixed;
+  border-collapse: collapse;
+  width: 100%;
+  font-size: var(--aq-type-sm);
+}
+.reference td,
+.reference th {
+  padding: var(--aq-space-sm) var(--aq-space-2xs);
+  border-top: 1px solid var(--aq-border);
+  text-align: start;
+  vertical-align: top;
+}
+.reference :is(th, td) > code {
+  font-family: var(--aq-font-mono);
+  unicode-bidi: isolate;
+  direction: ltr;
+}
+.reference th:first-child {
+  width: 30%;
+}
+.reference th {
+  font-weight: 600;
+}
+.reference .values {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--aq-space-2xs);
+}
+.reference td p {
+  margin: var(--aq-space-2xs) 0 0;
+  color: var(--aq-text-muted);
+}
+.reference th span {
+  display: block;
+  margin: var(--aq-space-2xs) 0;
+}
+.aq-guide :is(a, input, summary):focus-visible {
+  outline: 2px solid var(--aq-focus);
+  outline-offset: 2px;
+}

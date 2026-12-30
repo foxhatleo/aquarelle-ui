@@ -1,0 +1,167 @@
+@layer aquarelle {
+  .aq-nav-link {
+    border-radius: var(--aq-radius-control);
+  }
+  /* The fill of a chosen link is close to the hovered one, so its label is heavier too. A router sets these attributes on
+     the link by itself, so no prop tells which one it is. */
+  .aq-nav-link:is([data-active], [aria-current]:not([aria-current="false"])) .aq-nav-link-label {
+    font-weight: var(--aq-weight-strong);
+  }
+  /* Mantine fills an active link and the current page, but not another current place, such as a folder or a step. */
+  .aq-nav-link[aria-current]:not([aria-current="page"], [aria-current="false"], [data-active]) {
+    background: var(--nl-bg);
+    color: var(--nl-color);
+  }
+  /* Mantine turns the arrow for left-to-right only. An open parent turns its section, which adds up to down.
+     Vite rewrites :dir() to a list of languages, so match the attribute. */
+  :where([dir="rtl"]) .aq-nav-link-chevron {
+    transform: rotate(90deg);
+  }
+  :where([dir="rtl"]) .aq-nav-link-section[data-rotate]:has(> .aq-nav-link-chevron) {
+    transform: rotate(-90deg);
+  }
+  /* Mantine sets a line height of one, so links in wrapped rows would touch. */
+  .aq-crumb {
+    min-inline-size: 0;
+    line-height: var(--aq-leading-body);
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
+  .aq-crumbs {
+    row-gap: var(--aq-space-xs);
+  }
+  /* Page numbers are words until someone points at them. The current one looks like the current NavLink. */
+  .aq-page {
+    border: 0;
+  }
+  .aq-page:not([data-active]) {
+    background: none;
+  }
+  .aq-page[data-active] {
+    font-weight: var(--aq-weight-strong);
+  }
+  /* Every number is as wide as the longest one in its heavier weight. The font size sets this, because the width of a
+     digit changes with the weight. */
+  .aq-page:where([data-with-padding]),
+  .aq-page-dots {
+    min-inline-size: var(--aq-page-width);
+    padding: 0 0.125em;
+    font-size: var(--pagination-control-fz);
+  }
+  .aq-page-dots {
+    color: var(--aq-text-muted);
+  }
+  /* The disabled color is already quiet, so nothing fades. */
+  .aq-page:is(:disabled, [data-disabled]) {
+    opacity: 1;
+    color: var(--aq-text-disabled);
+  }
+  /* The arrows, which have no padding, stand a little apart from the numbers. */
+  .aq-page:not([data-with-padding]) {
+    margin-inline: 3px;
+  }
+  .aq-step-icon {
+    font-size: var(--aq-step-fz);
+    font-weight: var(--aq-weight-strong);
+    /* An icon of the application is as large as the tick. */
+    & svg {
+      max-inline-size: calc(var(--stepper-icon-size) * 0.6);
+    }
+  }
+  .aq-step-body {
+    /* Mantine takes the space beside the circle from this. */
+    --mantine-spacing-sm: var(--aq-space-xs);
+    font-size: var(--stepper-fz);
+    line-height: var(--aq-leading-compact);
+  }
+  .aq-step-label,
+  .aq-step-description {
+    font-weight: 400;
+    line-height: inherit;
+  }
+  .aq-step-description {
+    font-size: max(var(--aq-type-xs), 0.85em);
+  }
+  /* The weight marks the current step without color. */
+  [data-progress] > * > .aq-step-label {
+    font-weight: var(--aq-weight-strong);
+  }
+  .aq-step-button:disabled .aq-step-label {
+    color: var(--aq-text-disabled);
+  }
+  /* The first line of the label, the circle and the line between circles share a center, however long the words are. */
+  .aq-steps,
+  .aq-step-button:not([data-label-position="bottom"]) {
+    align-items: flex-start;
+    & > .aq-step-body {
+      padding-block-start: calc((var(--stepper-icon-size) - 1lh) / 2);
+    }
+  }
+  .aq-steps > .aq-step-line {
+    margin-block-start: calc(var(--stepper-icon-size) / 2);
+  }
+  /* Mantine allows four circles, which is too narrow for words below a small one. */
+  .aq-steps > [data-label-position="bottom"] {
+    max-inline-size: 10.5rem;
+  }
+  /* A size container has no width of its own and disappears in a Group or a dialog that fits its content. So the
+     screen decides for Pagination and Stepper. A pane that is a container still counts pages. */
+  .aq-pages {
+    container-type: normal;
+  }
+  @media (max-width: 30em) {
+    .aq-page-items {
+      display: none;
+    }
+    .aq-page-items + .aq-page-label {
+      display: flex;
+    }
+    .aq-steps {
+      flex-direction: column;
+      /* One width for all steps also lines up icons above or after their labels. */
+      align-items: stretch;
+      gap: var(--aq-space-sm);
+    }
+    .aq-step-line {
+      display: none;
+    }
+  }
+  /* The line or the pill of the current tab is a part of its own, which TabsList can move from the tab before. It is
+     exactly on its tab at all other times, also without JavaScript. */
+  .aq-tab[data-variant="default"] {
+    border-width: 0;
+  }
+  .aq-tab[data-active]:not([data-variant="outline"])::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border: solid var(--tabs-color);
+    border-width: var(--tab-border-width);
+    border-radius: inherit;
+  }
+  /* Below the other tabs, so that the pill never covers their labels on its way. TabsList keeps it above the page. */
+  .aq-tab[data-active][data-variant="pills"] {
+    z-index: -1;
+    background: none;
+    &::after {
+      background: var(--tabs-color);
+    }
+  }
+  /* The label changes its color as fast as the pill moves, so it stays readable until the pill is there. */
+  .aq-tab[data-variant="pills"] {
+    transition-duration: var(--aq-motion-fast), var(--aq-motion-standard);
+  }
+  /* Long labels wrap at half the width. Without the fixed share a long panel would squeeze them. */
+  .aq-vertical-tabs {
+    flex: none;
+    max-inline-size: 50%;
+  }
+  .aq-vertical-tab-label {
+    min-inline-size: 0;
+    line-height: var(--aq-leading-compact);
+    white-space: normal;
+    overflow-wrap: break-word;
+    text-align: start;
+  }
+}

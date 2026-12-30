@@ -1,0 +1,95 @@
+{
+  "name": "@aquarelle-ui/react",
+  "version": "0.1.0",
+  "description": "Accessible React components and an opinionated Mantine theme",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/foxhatleo/aquarelle-ui.git",
+    "directory": "packages/react"
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": {
+      "types": "./dist/styles.css.d.ts",
+      "default": "./dist/styles.css"
+    },
+    "./theme.css": {
+      "types": "./dist/styles.css.d.ts",
+      "default": "./dist/theme.css"
+    },
+    "./ssr": {
+      "types": "./dist/ssr.d.ts",
+      "default": "./dist/ssr.js"
+    },
+    "./motion": {
+      "types": "./dist/motion/index.d.ts",
+      "default": "./dist/motion/index.js"
+    },
+    "./features.css": {
+      "types": "./dist/styles.css.d.ts",
+      "default": "./dist/features.css"
+    },
+    "./feedback": {
+      "types": "./dist/feedback/index.d.ts",
+      "default": "./dist/feedback/index.js"
+    },
+    "./code": {
+      "types": "./dist/code/index.d.ts",
+      "default": "./dist/code/index.js"
+    },
+    "./chat": {
+      "types": "./dist/chat/index.d.ts",
+      "default": "./dist/chat/index.js"
+    },
+    "./workspace": {
+      "types": "./dist/workspace/index.d.ts",
+      "default": "./dist/workspace/index.js"
+    },
+    "./data": {
+      "types": "./dist/data/index.d.ts",
+      "default": "./dist/data/index.js"
+    },
+    "./forms": {
+      "types": "./dist/forms/index.d.ts",
+      "default": "./dist/forms/index.js"
+    },
+    "./editorial": {
+      "types": "./dist/editorial/index.d.ts",
+      "default": "./dist/editorial/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@aquarelle-ui/tokens": "workspace:^",
+    "@mantine/core": "9.9.1",
+    "@mantine/hooks": "9.9.1",
+    "@shikijs/engine-javascript": "4.8.2",
+    "@shikijs/langs": "4.8.2",
+    "@shikijs/primitive": "4.8.2",
+    "get-nonce": "1.0.1"
+  },
+  "devDependencies": {
+    "@phosphor-icons/core": "2.1.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "peerDependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  }
+}

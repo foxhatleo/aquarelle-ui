@@ -1,0 +1,195 @@
+/* A fingertip hides what it touches, so nothing that answers a tap is smaller than the medium control height. */
+@layer aquarelle {
+  @media (pointer: coarse) {
+    :root,
+    :host,
+    /* Twice, because the stylesheet of the tokens sets the heights of such a region again and may load later. */
+    .aq-theme.aq-theme {
+      --aq-control-compact-xs: var(--aq-control-md);
+      --aq-control-xs: var(--aq-control-md);
+      --aq-control-sm: var(--aq-control-md);
+      /* Small words and narrow sides look lost in a tall button. */
+      --aq-control-padding-xs: var(--aq-control-padding-sm);
+      --aq-compact-sides: var(--aq-control-padding-sm);
+    }
+    /* An open submenu holds the other items back from a mouse on its way. A finger lands on them directly. */
+    [data-floating-ui-safe-polygon] {
+      pointer-events: auto !important;
+    }
+    /* Mantine sizes these by themselves. An icon button in a line of text stays as high as the line. */
+    .aq-button[data-size^="compact-"],
+    .aq-action:not(.aq-flush),
+    .aq-page,
+    .aq-nav-link,
+    /* A vertical step also holds the line to the next one. Its larger height stays. */
+    .aq-step-button:not(.aq-step),
+    .aq-step:last-of-type,
+    .aq-option,
+    .aq-chip {
+      min-block-size: var(--aq-control-md);
+    }
+    .aq-action:not(.aq-flush),
+    .aq-page,
+    .aq-button,
+    .aq-segment-label {
+      min-inline-size: var(--aq-control-md);
+    }
+    /* A field that holds chosen values is a div. The words in a text area stay at the top. */
+    div.aq-input,
+    .aq-option,
+    .aq-segment-label {
+      align-content: center;
+    }
+    .aq-button:is([data-size="xs"], [data-size^="compact-"]) {
+      font-size: var(--aq-type-sm);
+    }
+    /* The box stays small and answers taps around it. It keeps its own height in the column, so that two of them 16px
+       apart share no space. */
+    .aq-button.aq-flush {
+      min-block-size: 0;
+      min-inline-size: 0;
+      margin-block: 0;
+    }
+    /* The veil of a loading button would show outside it. */
+    .aq-flush.aq-flush:not([data-loading]) {
+      overflow: visible;
+    }
+    /* A button inside a field leaves room for the edge of the field. */
+    .aq-input-wrapper .aq-action {
+      min-inline-size: calc(var(--aq-control-md) - 2px);
+      min-block-size: calc(var(--aq-control-md) - 2px);
+    }
+    /* These keep their size and answer taps around them. */
+    .aq-burger,
+    .aq-choice-row > label,
+    .aq-choice {
+      position: relative;
+    }
+    :is(
+      .aq-close:not(.aq-pill *),
+      .aq-burger,
+      .aq-choice,
+      .aq-choice-row > label,
+      .aq-slider-thumb,
+      .aq-slider-rail,
+      .aq-color-slider,
+      .aq-more
+    )::before,
+    .aq-flush::after,
+    .aq-segment-label::after {
+      content: "";
+      position: absolute;
+      inset: min(0px, (100% - var(--aq-control-md)) / 2);
+    }
+    /* Beside an arrow the area grows over the text only, so that a tap on the arrow opens the list. */
+    [data-combined-clear-section] .aq-clear::before {
+      inset-inline: calc(100% - var(--aq-control-md)) 0;
+    }
+    /* The area ends at the edge of the alert, which cuts off what leaves it. */
+    .aq-alert .aq-alert-close::before {
+      inset-inline: calc(-0.75rem - 1px) calc(-0.25rem - 1px);
+    }
+    .aq-crumbs {
+      row-gap: 0;
+    }
+    .aq-crumb {
+      padding-block: calc((var(--aq-control-md) - 1lh) / 2);
+    }
+    .aq-segment-label {
+      min-block-size: calc(var(--aq-control-md) - 0.5rem);
+    }
+    /* Each option answers 4px around it, and the track is as wide at its edge. */
+    .aq-segments {
+      row-gap: 0.5rem;
+    }
+    /* Give the mark and the words of a choice the full height, less the space that a list has anyway. */
+    .aq-choice-row:has(.aq-choice-text:not(:empty)) {
+      --aq-choice-space: calc((var(--aq-control-md) - 1lh) / 2);
+      margin-block: calc(-1 * var(--aq-space-2xs));
+    }
+    .aq-choice-row > * {
+      padding-block: var(--aq-choice-space, 0px);
+    }
+    .aq-choice-text > :first-child {
+      margin-block: calc(-1 * var(--aq-choice-space));
+      padding-block: var(--aq-choice-space);
+    }
+    .aq-switch-input {
+      inset: 0;
+    }
+    /* The title bar stays in front of the first row. */
+    header.aq-dialog + * {
+      padding-block-start: var(--aq-space-2xs);
+    }
+    .aq-color-slider {
+      margin-block: calc((var(--aq-control-md) - 0.875rem) / 2);
+    }
+    /* The space of one slider would otherwise overlap that of the next. */
+    :has(> .aq-color-slider) {
+      display: grid;
+      & + * {
+        align-self: center;
+      }
+    }
+    /* Many stars share the width. They cannot wrap, because Mantine finds the star below a finger by its distance from
+       the start. A rating that only shows a value has no inputs. */
+    .aq-rating:has(input) {
+      margin-inline: calc((var(--rating-size) - var(--aq-control-md)) / 2);
+      max-inline-size: 100%;
+      & > * {
+        inline-size: var(--aq-control-md);
+      }
+      & .aq-rating-label {
+        display: grid;
+        place-items: center;
+        inline-size: 100%;
+        block-size: var(--aq-control-md);
+      }
+    }
+    .aq-pill {
+      --pill-height-xs: var(--pill-height-lg);
+      --pill-height-sm: var(--pill-height-lg);
+      --pill-height-md: var(--pill-height-lg);
+    }
+    /* Two buttons above each other are half as tall, so put them side by side. A field below 10rem has no room for that
+       beside its number. The large factor turns the width into a choice between the two sizes. */
+    .aq-input-wrapper:has(.aq-step-control) {
+      --input-right-section-size: clamp(
+        var(--input-right-section-width),
+        999 * (100% - 10rem),
+        2 * var(--aq-control-md)
+      );
+    }
+    .aq-step-controls {
+      flex-flow: row-reverse wrap;
+      max-inline-size: none;
+    }
+    .aq-step-control {
+      flex: 1 1 2.5rem;
+      block-size: auto;
+    }
+    /* Safari zooms in on a field with smaller text. */
+    .aq-input {
+      font-size: max(16px, var(--input-fz, 1rem));
+    }
+    .aq-option {
+      font-size: max(16px, var(--combobox-option-fz, 1rem));
+    }
+  }
+  @media (pointer: coarse) and (max-width: 30em) {
+    /* Four buttons fill the row, so the page count goes above them. */
+    .aq-pages > :has(> .aq-page + .aq-page + .aq-page-items + .aq-page-label) {
+      justify-content: center;
+      & > .aq-page-label {
+        order: -1;
+        flex-basis: 100%;
+      }
+    }
+  }
+  /* Six cells fit the narrowest phone without becoming narrower than they are high. */
+  @media (pointer: coarse) and (max-width: 22.5em) {
+    .aq-cells:has(> :nth-child(6)) {
+      gap: min(var(--group-gap), var(--aq-space-2xs));
+    }
+  }
+}

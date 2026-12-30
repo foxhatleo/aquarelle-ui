@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="166" height="36" viewBox="0 0 166 36">
+<path fill="#0967b9" d="M14 1C9 9 2 13 2 21a12 12 0 0 0 24 0C26 13 19 8 14 1Z"/>
+<path fill="#83c9da" d="M14 8C10 16 3 18 3 24c5 11 19 11 22-1C20 23 16 18 14 8Z"/>
+<path fill="#fff9ed" d="m15 12 1.8 6.2L22 20l-5.2 1.8L15 28l-1.8-6.2L8 20l5.2-1.8Z"/>
+<text x="34" y="26" fill="#221f26" font-family="Georgia,serif" font-size="26" letter-spacing="-.8">Aquarelle</text>
+</svg>

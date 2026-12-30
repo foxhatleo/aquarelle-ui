@@ -1,0 +1,45 @@
+{
+  "name": "aquarelle-workspace",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "lint": "oxlint --deny-warnings .",
+    "typecheck": "tsc --noEmit && pnpm --filter aquarelle-storybook typecheck",
+    "verify:static": "pnpm format:check && pnpm lint && pnpm typecheck && node scripts/check-workspace.mjs",
+    "test:unit": "vitest run --project unit",
+    "test:components": "vitest run --project 'components*'",
+    "verify": "pnpm build && pnpm verify:static && pnpm test:unit && pnpm test:components && pnpm build:stories && pnpm test:stories && pnpm test:browser && pnpm test:package && pnpm release:check",
+    "build": "node scripts/build.mjs",
+    "test:visual": "node scripts/visual.mjs",
+    "test:package": "node scripts/test-package.mjs",
+    "storybook": "pnpm build && pnpm --filter aquarelle-storybook dev",
+    "build:stories": "pnpm --filter aquarelle-storybook build",
+    "test:stories": "node scripts/test-stories.mjs",
+    "test:browser": "playwright test",
+    "release:check": "node scripts/check-release.mjs",
+    "release:publish": "pnpm build && node scripts/publish.mjs"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "0.18.6",
+    "@axe-core/playwright": "4.14.1",
+    "@changesets/cli": "3.2.0",
+    "@playwright/test": "1.66.1",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitest/browser-playwright": "5.1.2",
+    "oxfmt": "0.84.0",
+    "oxlint": "1.99.0",
+    "playwright": "1.66.1",
+    "publint": "0.3.25",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
+  },
+  "engines": {
+    "node": "^24.15.0 || ^26.0.0"
+  },
+  "packageManager": "pnpm@12.30.1"
+}

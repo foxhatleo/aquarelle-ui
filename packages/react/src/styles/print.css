@@ -1,0 +1,108 @@
+/* Paper does not scroll, so wide content wraps instead. Some values are important because examples and renderers set the
+   screen value inline. */
+@layer aquarelle {
+  @media print {
+    .aq-scroll-region {
+      overflow: visible;
+      block-size: auto !important;
+      max-block-size: none !important;
+    }
+    .aq-scroll-region > div {
+      inline-size: auto;
+      min-inline-size: 0;
+    }
+    .aq-scroll-region :is(pre, code) {
+      inline-size: auto;
+      min-inline-size: 0;
+      white-space: pre-wrap !important;
+      overflow-wrap: anywhere;
+    }
+    .aq-scroll-region > div > table {
+      min-inline-size: 0 !important;
+      font-size: max(0.8em, 0.8rem);
+      overflow-wrap: anywhere;
+    }
+    .aq-scroll-region > div > table :is(th, td) {
+      min-inline-size: 0 !important;
+      padding-inline: calc(var(--aq-space-2xs) / 2);
+      white-space: normal !important;
+    }
+    .aq-scroll-region > div > table thead th {
+      overflow-wrap: break-word;
+    }
+    /* A column whose values may break anywhere can lose the last digit of a time to a wordy one beside it. Two floats
+       without height take no space from the text. Each is a minimum width, and together they make short columns ask for
+       more. Beyond nine columns that would push the table off a portrait page. */
+    .aq-scroll-region > div > table:not(:has(tr > :nth-child(10))) :is(th, td) {
+      &::before,
+      &::after {
+        content: "";
+        float: left;
+        inline-size: 5ch;
+      }
+    }
+    /* Without backgrounds a browser paints the overlay white, over the whole page. Print the page and then its dialogs. */
+    :is(.mantine-Modal-overlay, .mantine-Drawer-overlay) {
+      display: none;
+    }
+    :is(.mantine-Modal-inner, .mantine-Drawer-inner) {
+      position: static;
+      padding: var(--aq-space-md) 0 0;
+    }
+    section.aq-dialog {
+      flex: 1 1 auto;
+      block-size: auto;
+      max-block-size: none;
+      max-inline-size: 100%;
+      margin: 0;
+      overflow: visible;
+      box-shadow: none;
+      border: 1px solid var(--aq-border);
+    }
+    .aq-dialog-header,
+    .aq-dialog-footer {
+      position: static;
+    }
+    /* Browsers leave fills out. Here the fill is the information, or the words on it are as pale as the paper. */
+    :is(
+      .aq-color-preview,
+      .aq-color-swatch,
+      .aq-choice,
+      .aq-choice-icon,
+      .aq-choice-indicator,
+      .aq-switch-track,
+      .aq-chip,
+      .aq-badge,
+      .aq-status,
+      .aq-indicator,
+      .aq-bullet,
+      .mantine-Avatar-placeholder,
+      .aq-meter,
+      .aq-slider,
+      .aq-segments,
+      .aq-tab,
+      .aq-page,
+      .aq-nav-link,
+      .aq-alert[data-variant="filled"],
+      .aq-step-icon,
+      [aria-pressed="true"]
+    ) {
+      print-color-adjust: exact;
+    }
+    /* An action does nothing on paper, so it gets dark words and an edge instead of a large fill. Mantine writes no
+       variant when a button uses the default one. */
+    :is(.aq-button, .aq-action):is(:not([data-variant]), [data-variant="filled"]):not(
+        [aria-pressed="true"],
+        :disabled,
+        [data-disabled]
+      ) {
+      border: 1px solid;
+      background: none;
+      color: var(--aq-text);
+    }
+    /* An open dialog locks the page to the height of the screen. */
+    body[data-scroll-locked] {
+      overflow: visible !important;
+    }
+  }
+}

@@ -1,0 +1,33 @@
+CalloutProps
+  children: ReactNode
+  ref?: Ref<HTMLDivElement>
+  title: ReactNode
+  tone?: "danger" | "info" | "neutral" | "success" | "warning"
+
+FigureProps
+  caption: ReactNode
+  children: ReactNode
+  credit?: ReactNode
+  ref?: Ref<HTMLElement>
+
+ReadingProgressLabels
+  label?: string
+
+ReadingProgressProps
+  articleId: string
+  defaultValue?: number
+  label?: string
+  onChange?: ((percent: number) => void)
+  ref?: Ref<HTMLProgressElement>
+  value?: number
+
+TableOfContentsLabels
+  label?: string
+
+TableOfContentsProps
+  active?: string | null
+  defaultActive?: string | null
+  items: readonly { id: string; label: string; }[]
+  label?: string
+  onActiveChange?: ((id: string | null) => void)
+  ref?: Ref<HTMLElement>

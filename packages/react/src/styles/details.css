@@ -1,0 +1,450 @@
+@layer aquarelle {
+  .aq-option[data-combobox-selected]:not([data-combobox-disabled]) {
+    outline: 1px solid var(--aq-accent);
+    outline-offset: -1px;
+  }
+  .aq-option[data-checked] {
+    font-weight: var(--aq-weight-strong);
+  }
+  .aq-option[data-checked] > svg {
+    opacity: 1;
+  }
+  /* Mantine resolves start/end to physical insets. Mirror the offset and its translation together. */
+  :where([dir="rtl"]) {
+    --aq-inline-sign: -1;
+    --aq-inline-start: right;
+  }
+  :where([dir="ltr"]) {
+    --aq-inline-sign: 1;
+    --aq-inline-start: left;
+  }
+  .aq-indicator {
+    inset-inline: var(--indicator-left, auto) var(--indicator-right, auto);
+    transform: translate(calc(var(--aq-inline-sign, 1) * var(--indicator-translate-x)), var(--indicator-translate-y));
+  }
+  .aq-indicator-host[data-inline] {
+    inline-size: fit-content;
+  }
+  .aq-badge {
+    --badge-fz-md: 0.75rem;
+    font-weight: var(--aq-weight-strong);
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  /* A table can scroll, so its columns make room for the whole label. An explicit width still wins. */
+  :is(td, th) .aq-badge:not([data-block], [data-circle]) {
+    flex-shrink: 0;
+    inline-size: max-content;
+    max-inline-size: 100%;
+  }
+  .aq-control-group[data-orientation="horizontal"] > .aq-group-value {
+    /* The segment must follow the adjacent control size even when no size is supplied. */
+    height: auto;
+    align-self: stretch;
+  }
+  .aq-tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  .aq-control-group[data-orientation="horizontal"] > .aq-primary + .aq-primary {
+    border-inline-start-color: color-mix(in srgb, var(--aq-on-accent) 35%, transparent);
+  }
+  /* A sign has no direction of its own, so in Arabic or Hebrew text it would move behind its number. */
+  .aq-slider-mark-label,
+  .aq-slider-value,
+  .aq-number {
+    unicode-bidi: plaintext;
+  }
+  .aq-number {
+    text-align: var(--aq-inline-start, left);
+  }
+  /* Mantine hides the thumb of a disabled slider. */
+  .aq-slider-thumb {
+    display: flex;
+    border-color: var(--slider-color);
+    background: var(--aq-surface-raised);
+  }
+  /* The thumb and the track answer a little around them. A touch screen makes this larger. */
+  :is(.aq-slider-thumb, .aq-slider-rail)::before {
+    content: "";
+    position: absolute;
+    inset: min(0px, (100% - 1.5rem) / 2);
+  }
+  /* A disabled fieldset disables its content, but not the controls in its legend. Mantine grays both, so give the slider
+     there its color back through the values that Mantine reads. */
+  .aq-slider-thumb:is([data-disabled], fieldset:disabled > :not(legend:first-of-type) *) {
+    border-color: var(--aq-text-disabled);
+    background: var(--aq-surface);
+  }
+  :is(.aq-slider-rail, .aq-slider-track):not([data-disabled], fieldset:disabled > :not(legend:first-of-type) *) {
+    --mantine-color-disabled-color: var(--slider-color);
+    --slider-track-disabled-bg: var(--slider-color);
+    cursor: var(--mantine-cursor-type);
+  }
+  .aq-slider:not([data-orientation="vertical"]) .aq-slider-value {
+    top: auto;
+    bottom: calc(100% + var(--aq-space-sm));
+  }
+  .aq-slider-value {
+    font-size: var(--aq-type-sm);
+    padding-inline: var(--aq-space-xs);
+    background: var(--aq-text);
+    color: var(--aq-bg);
+  }
+  .aq-segments {
+    max-inline-size: 100%;
+  }
+  .aq-segments:not([data-orientation="vertical"]) {
+    flex-wrap: wrap;
+  }
+  /* A table can scroll, so its columns make room for one row. */
+  :is(td, th) .aq-segments {
+    inline-size: max-content;
+  }
+  :is(td, th) .aq-segments[data-full-width] {
+    min-inline-size: 100%;
+  }
+  /* An option takes the next row before its label wraps, and wraps only when it is wider than the control. */
+  .aq-segment {
+    min-inline-size: fit-content;
+  }
+  .aq-segment-label {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  /* The mark is close to its track, so give it an edge. Its shadow stays, which a border drawn as one would replace.
+     The label draws the mark in server markup. */
+  .aq-segments:has(:enabled) .aq-segment-mark,
+  :enabled + .aq-segment-label[data-active]::before {
+    outline: 1px solid var(--sc-color, var(--aq-border-control));
+    outline-offset: -1px;
+  }
+  /* Mantine also grays the words in the legend of a disabled fieldset, where controls keep working. Its rule for the
+     pointer is important, so change the value behind it. */
+  :enabled + .aq-segment-label {
+    --mantine-color-disabled-color: var(--aq-neutral);
+    cursor: var(--mantine-cursor-type);
+    &[data-read-only] {
+      cursor: default;
+    }
+    /* Mantine writes the chosen option in its fixed white in dark. */
+    &[data-active] {
+      --mantine-color-disabled-color: var(--sc-label-color, var(--aq-text));
+      color: var(--mantine-color-disabled-color);
+    }
+  }
+  /* The words decide the height of a choice, and its mark stands in the middle of their first line. */
+  .aq-choice-row {
+    font-size: var(--label-fz);
+    line-height: var(--aq-leading-body);
+  }
+  .aq-choice-row > * {
+    min-block-size: 1lh;
+  }
+  .aq-choice-text {
+    line-height: inherit;
+  }
+  .aq-choice-box {
+    margin-block-start: var(--aq-choice-top);
+  }
+  /* The same holds for the words beside a checkbox, radio or switch. */
+  .aq-choice-row:has(input:enabled) .aq-choice-text {
+    --label-cursor: var(--mantine-cursor-type);
+    --mantine-color-disabled-color: currentColor;
+  }
+  /* As high as the first line of the words, so any icon is level with it. Icons keep about 1.5px free inside their box.
+     That space lies in the padding of the alert at the start and adds to the margin at the end. */
+  .aq-alert-icon {
+    inline-size: auto;
+    block-size: 1lh;
+    margin-block-start: 0;
+    margin-inline: -0.09375rem var(--aq-space-xs);
+    font-size: var(--aq-type-sm);
+    line-height: inherit;
+  }
+  .aq-alert-icon > svg {
+    max-inline-size: 1em;
+    font-size: 1.25rem;
+  }
+  .aq-alert-icon > svg:not([width]) {
+    inline-size: 1em;
+  }
+  /* The cross is about as far from the edge as the words. */
+  .aq-alert-row:has(> .aq-alert-close) {
+    margin-inline-end: -0.5rem;
+  }
+  /* The margin keeps the height of one line. */
+  .aq-alert-close {
+    inline-size: var(--aq-control-fixed-sm);
+    block-size: var(--aq-control-fixed-sm);
+    margin-block: -0.25rem;
+    /* The fill of the alert shows through, whatever its tone. */
+    &:hover {
+      background: color-mix(in srgb, currentColor 10%, transparent);
+    }
+  }
+  .aq-alert:not([data-variant="filled"]) .aq-alert-close {
+    color: var(--aq-neutral);
+  }
+  .aq-panel {
+    padding-block-start: var(--aq-space-md);
+  }
+  .aq-panel-above {
+    padding-block-end: var(--aq-space-md);
+  }
+  .aq-vertical-panel {
+    padding-inline-start: var(--aq-space-md);
+  }
+  /* The vertical step button contains the connector. Keep the ring on the marker. */
+  .aq-step:focus-visible {
+    outline: none;
+  }
+  .aq-step:focus-visible .aq-step-icon {
+    outline: var(--aq-focus-width) solid var(--aq-focus);
+    outline-offset: -4px;
+  }
+  /* The space inside a box is the same on all sides: 16px in a panel, 12px in a small or floating surface, and 4px in a
+     list of options, which have a padding of their own. Mantine sets the last one. */
+  .aq-paper {
+    padding: var(--aq-space-md);
+  }
+  /* The legend lies on the edge. Half of it and 8px below it make the same space. */
+  .aq-paper > legend {
+    margin-block-end: calc(-1 * var(--aq-space-xs));
+  }
+  :where(.aq-menu:not([data-menu-dropdown], .aq-options-panel)),
+  .aq-choice-card,
+  .aq-alert {
+    padding: var(--aq-space-sm);
+  }
+  .aq-choice-card {
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+    background: var(--aq-surface-raised);
+  }
+  .aq-choice-card[data-checked][data-with-border] {
+    border-color: var(--aq-accent);
+  }
+  /* One long word must not push the page sideways. In a table it widens its column, because the table can scroll. */
+  :is(
+    .aq-field,
+    .aq-field-label,
+    .aq-field-note,
+    .aq-choice-text,
+    .aq-alert-body,
+    .aq-menu-list,
+    .aq-option,
+    .aq-step-button
+  ):not(:is(td, th) *) {
+    overflow-wrap: anywhere;
+  }
+  .aq-field-label {
+    display: block;
+    width: fit-content;
+    line-height: var(--aq-leading-compact);
+    margin-block-end: var(--aq-space-xs);
+  }
+  .aq-field-label:has(+ .aq-field-help) {
+    margin-block-end: var(--aq-space-2xs);
+  }
+  .aq-field-note {
+    font-size: max(var(--aq-type-sm), var(--input-error-size, 0px), var(--input-description-size, 0px));
+    line-height: var(--aq-leading-body);
+  }
+  /* Leave room for the outside focus ring on either side of a field or a group of choices. */
+  .aq-field > .aq-field-note:has(+ :not(.aq-field-label, .aq-field-note)) {
+    margin-block-end: var(--aq-space-xs);
+  }
+  .aq-field > :not(.aq-field-label, .aq-field-note) + .aq-field-note {
+    margin-block-start: var(--aq-space-xs);
+  }
+  .aq-field-required {
+    color: var(--aq-text-muted);
+  }
+  /* Nothing to fill in here. */
+  .aq-field:has(
+      > .aq-input-wrapper > .aq-input:is(:disabled, [data-disabled]),
+      > .aq-input-wrapper > .aq-input input:disabled
+    )
+    > .aq-field-label {
+    color: var(--aq-text-muted);
+    & > .aq-field-required {
+      display: none;
+    }
+  }
+  /* These rings lie on the accent. */
+  .aq-control-group > .aq-primary:focus-visible:not([data-disabled]),
+  .aq-pill-tab[data-active]:focus-visible,
+  .aq-step:focus-visible .aq-step-icon[data-completed] {
+    outline-color: var(--aq-on-accent);
+  }
+  .aq-control-group > .aq-primary:focus-visible,
+  .aq-menu-search:focus-visible {
+    outline-offset: -4px;
+  }
+  /* The empty part is pale, so that the filled part stands out. The line shows where it ends. */
+  .aq-slider-track:not([data-inverted])::before,
+  .aq-slider-bar[data-inverted] {
+    box-shadow: inset 0 0 0 1px var(--aq-border-control);
+  }
+  /* Center a label below its mark, but keep it inside the slider. The space on both sides grows equally from a head start
+     on one side, which puts the middle at the mark. That side gives way first, so a long label stops at the end. */
+  .aq-slider:not([data-orientation="vertical"]) {
+    & .aq-slider-stop {
+      inset-inline: 0;
+      display: flex;
+      &::before,
+      &::after {
+        content: "";
+        flex: 1 1 max(0%, 2 * var(--mark-offset) - 100%);
+        margin-inline-start: calc(-1 * var(--slider-size));
+      }
+      &::after {
+        flex-basis: max(0%, 100% - 2 * var(--mark-offset));
+        margin-inline: 0 calc(-1 * var(--slider-size));
+      }
+    }
+    & .aq-slider-mark {
+      position: absolute;
+      inset-inline-start: calc(var(--mark-offset) - var(--slider-size) / 2);
+    }
+    & .aq-slider-mark-label {
+      margin-block-start: calc(var(--slider-size) + var(--aq-space-2xs));
+      transform: none;
+    }
+    &:has(.aq-slider-mark-label) {
+      margin-block-end: 1.75rem;
+    }
+  }
+  /* Mantine edges a mark with the color of the track, where a light one disappears. */
+  .aq-slider-mark:not([data-filled]) {
+    border-color: var(--aq-border-control);
+  }
+  .aq-slider-mark:is([data-disabled], fieldset:disabled > :not(legend:first-of-type) *):not([data-filled]) {
+    border-color: var(--aq-text-disabled);
+  }
+  .aq-rating-star:not([data-filled]) {
+    stroke: var(--aq-border-control);
+    fill: var(--aq-surface);
+  }
+  input:focus-visible + :is(.aq-rating-label, .aq-chip) {
+    outline-color: var(--aq-focus);
+  }
+  input:focus-visible + .aq-rating-label {
+    z-index: 1;
+  }
+  /* Mantine fills the swatch of an empty field with white, as if that were chosen. Cross it out instead. */
+  .aq-input-wrapper:has(> .aq-input[value=""]) .aq-color-preview {
+    border: 1px solid var(--aq-border-control);
+    background: linear-gradient(
+      to top right,
+      transparent calc(50% - 0.5px),
+      var(--aq-border-control) 0 calc(50% + 0.5px),
+      transparent 0
+    );
+    & > * {
+      display: none;
+    }
+  }
+  /* Table and DataTable share these rules. DataTable has taller rows, which hold a checkbox. */
+  .aq-table {
+    font-size: var(--aq-type-sm);
+  }
+  /* On the group, so an application can color a row of it. Cells that stick to the top need their own. */
+  .aq-table > thead,
+  .aq-table > thead[data-sticky] .aq-heading-cell {
+    background: var(--aq-surface);
+  }
+  .aq-table-caption {
+    color: var(--aq-text);
+    font-weight: var(--aq-weight-strong);
+    text-align: start;
+  }
+  /* Mantine knows only a chip that is disabled itself. A fieldset disables its content, but not a chip in its legend. */
+  :where(:disabled) + .aq-chip {
+    --chip-icon-color: currentColor;
+    border-color: transparent;
+    background: var(--mantine-color-disabled);
+    color: var(--mantine-color-disabled-color);
+    cursor: not-allowed;
+  }
+  .aq-chip:not([data-checked], :disabled + *),
+  .aq-avatar {
+    background-color: var(--aq-surface);
+    color: var(--aq-text);
+    box-shadow: inset 0 0 0 1px var(--aq-border-control);
+  }
+  .aq-option[data-combobox-selected]:not([data-combobox-disabled]),
+  .aq-pill,
+  .aq-step-icon[data-progress],
+  .aq-choice-card[data-checked][data-with-border] {
+    color: var(--aq-on-accent-subtle);
+    background-color: var(--aq-accent-subtle);
+  }
+  .aq-input:has(input:disabled) .aq-pill {
+    color: inherit;
+    background: none;
+    box-shadow: inset 0 0 0 1px var(--aq-border);
+  }
+  /* Menus and popovers are as wide as their content, but never wider than the page. */
+  .aq-menu {
+    max-inline-size: calc(100vw - var(--aq-space-md));
+  }
+  .aq-menu,
+  .aq-options-panel {
+    box-shadow: var(--aq-shadow-md);
+  }
+  /* Mantine fills a finished step with white, which glares on a dark page. */
+  .aq-bullet[data-active]:not([data-with-child]) {
+    background-color: var(--aq-bg);
+  }
+  /* An icon gets nearly the whole bullet. Mantine leaves it the space inside a ring that has the color of its fill. */
+  .aq-bullet[data-with-child] {
+    border-width: 1px;
+  }
+  /* The line of an item goes on to the next bullet, so both take the same length. */
+  .aq-timeline > * + * {
+    margin-block-start: 1.25rem;
+  }
+  .aq-timeline > ::before {
+    bottom: -1.25rem;
+  }
+  /* The middle of the first line is level with that of the bullet. An item holds this margin, instead of moving itself. */
+  .aq-timeline > * > :not(.aq-bullet) {
+    margin-block-start: calc((var(--tl-bullet-size) - 1lh) / 2);
+  }
+  .aq-timeline:not([data-opposite]) > * {
+    display: flow-root;
+  }
+  .mantine-Timeline-itemTitle {
+    line-height: inherit;
+    &:has(+ :empty) {
+      margin: 0;
+    }
+  }
+  /* The component holds these values, so that only pages with a spoiler load them. Mantine writes its own height into
+     the style, so only an important rule can replace it. */
+  .aq-more[aria-expanded="false"] + * {
+    max-height: var(--aq-cut) !important;
+  }
+  /* The mask puts the text above the control, which would cover its touch area. */
+  .aq-more {
+    z-index: 1;
+  }
+  /* The control is there only while something is hidden or can be hidden again. A mask also dims focus, so the fade goes
+     while focus is inside. */
+  @media screen and (forced-colors: none) {
+    .aq-more + * {
+      mask: var(--aq-fade);
+      transition-property: var(--aq-moves);
+    }
+    .aq-more[aria-expanded="false"] + :not(:focus-within) {
+      mask-size: 100% 100%;
+    }
+  }
+  /* Mantine writes a `color` of the step or the stepper to the style of the step, and to nothing else that a rule can
+     read. */
+  [style*="--step-color"] .aq-step-icon[data-progress] {
+    background: color-mix(in srgb, var(--step-color) 15%, var(--aq-surface-raised));
+    color: var(--aq-text);
+  }
+}

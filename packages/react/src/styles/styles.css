@@ -1,0 +1,15 @@
+@layer mantine, aquarelle;
+@import "@mantine/core/styles.layer.css";
+@import "@aquarelle-ui/tokens/foundations.css";
+/* The build replaces the Mantine sheet with the files behind the public API. It inlines these parts in this order,
+   after the imports above. A rule before an import cancels it. Rules with equal weight depend on the order too. */
+@import "./text.css";
+@import "./controls.css";
+@import "./patterns.css";
+@import "./details.css";
+@import "./navigation.css";
+@import "./hover.css";
+@import "./touch.css";
+@import "./contrast.css";
+@import "./print.css";
+@import "./motion.css";

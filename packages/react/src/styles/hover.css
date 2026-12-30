@@ -1,0 +1,63 @@
+@layer aquarelle {
+  /* Everything that answers the pointer without a color of its own uses one fill. Mantine reads fixed steps for most of
+     these, which are close to the page in light and to a card in dark. The theme gives them this class. Chosen and
+     disabled controls keep their look, but an open section and a chosen option of a list answer like the others. */
+  .aq-hover:not(
+    :is([data-active], [data-checked]):not(.aq-accordion-control, .aq-option),
+    [aria-current]:not([aria-current="false"]),
+    [data-combobox-selected],
+    [data-combobox-disabled],
+    :disabled,
+    :disabled + .aq-chip,
+    [data-disabled]
+  ) {
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--aq-surface-hover);
+      }
+    }
+    @media (hover: none) {
+      &:active {
+        background-color: var(--aq-surface-hover);
+      }
+    }
+  }
+  /* The track of a segmented control already has a fill, so only the words answer. */
+  :enabled + .aq-segment-label:not([data-active], [data-read-only]) {
+    @media (hover: hover) {
+      &:hover {
+        --mantine-color-disabled-color: var(--aq-text);
+        color: var(--aq-text);
+      }
+    }
+    @media (hover: none) {
+      &:active {
+        --mantine-color-disabled-color: var(--aq-text);
+        color: var(--aq-text);
+      }
+    }
+  }
+  /* A step that has reached its limit is disabled, but Mantine still fills it. */
+  .aq-step-control:disabled {
+    background-color: transparent;
+  }
+  /* These items have rounded corners, which their button does not follow. */
+  .aq-accordion-rounded {
+    border-radius: var(--accordion-radius);
+  }
+  /* A menu opened with the pointer keeps focus on its first item. Only one of the two may look chosen. Arrow keys in a
+     search mark the item that Enter runs, which has no focus ring, so it wins until the pointer moves again. The item
+     that opened a submenu keeps its mark, and the submenu still answers the pointer. */
+  .aq-menu:has(.aq-menu-item:hover:not([data-disabled])) .aq-menu-item:not(:hover, [data-menu-active]),
+  .aq-menu:has([data-menu-active])
+    .aq-menu-item:hover:not([data-menu-active], [data-menu-dropdown] [data-menu-dropdown] *) {
+    background-color: transparent;
+  }
+  :is(.aq-button, .aq-action)[data-variant="default"]:active:not(:disabled, [data-disabled], [data-loading]) {
+    background-color: var(--aq-surface-pressed);
+  }
+  /* Mantine leaves the pointer cursor on the thumb and the labels of a disabled slider. */
+  .aq-slider-track:is([data-disabled], fieldset:disabled > :not(legend:first-of-type) *) * {
+    cursor: not-allowed;
+  }
+}

@@ -1,0 +1,201 @@
+ChatActions
+  onEdit?: ((messageId: string, text: string) => void)
+  onRegenerate?: ((messageId: string, settings?: Readonly<Record<string, string | number | boolean>> | undefined) => void)
+  onRestore?: (() => void)
+  onRetry: () => void
+  onSend: (prompt: string, settings?: Readonly<Record<string, string | number | boolean>> | undefined, attachments?: readonly ChatAttachment[] | undefined) => boolean | Promise<boolean>
+  onStop: () => void
+  onToolDecision?: ((approvalId: string, approved: boolean) => void)
+  session: ChatSession
+
+ChatAttachment
+  href?: string
+  id: string
+  mediaType?: string
+  name: string
+  type: "file"
+
+ChatLabels
+  approve?: string
+  approveTool?: ((name: string, approve: string) => string)
+  approved?: string
+  assistant?: string
+  attachments?: string
+  awaiting?: string
+  busy?: string
+  cancel?: string
+  complete?: string
+  copied?: string
+  copy?: string
+  copyFailed?: string
+  deny?: string
+  denyTool?: ((name: string, deny: string) => string)
+  edit?: string
+  editReplaces?: string
+  empty?: string
+  failed?: string | ((error: unknown) => string)
+  interrupted?: string
+  latest?: string
+  newContent?: string
+  newTab?: string
+  placeholder?: string
+  prompt?: string
+  reasoning?: string
+  regenerate?: string
+  removeFile?: ((name: string) => string)
+  restore?: string
+  retry?: string
+  send?: string
+  sending?: string
+  stop?: string
+  stopped?: string
+  streaming?: string
+  submitting?: string
+  tools?.awaiting?: string
+  tools?.denied?: string
+  tools?.failed?: string
+  tools?.pending?: string
+  tools?.stopped?: string
+  tools?.success?: string
+  transcript?: string
+  unanswered?: string
+  user?: string
+  wrongType?: ((names: string) => string)
+
+ChatMessageProps
+  labels?: ChatLabels
+  message: Message
+  onToolDecision?: ((approvalId: string, approved: boolean) => void)
+  ref?: Ref<HTMLElement>
+  renderMeta?: ((message: Message) => ReactNode)
+  renderPart?: RenderPart
+  showAuthor?: boolean
+
+ChatPart
+  | { type: "text"; text: string; }
+  | { type: "code"; source: string; language?: string; filename?: string; }
+  | { type: "citation"; title: string; href: string; }
+  | { type: "reasoning"; text: string; }
+  | { type: "file"; name: string; mediaType?: string; href?: string; id?: string; }
+  | { type: "tool"; id?: string; name: string; status: "denied" | "failed" | "pending" | "stopped" | "success"; detail?: string; input?: unknown; output?: unknown; approvalId?: string; }
+  | { type: "tool"; id: string; name: string; status: "awaiting"; approvalId: string; detail?: string; input?: unknown; output?: unknown; }
+  | { type: `data-${string}`; data: unknown; id?: string; }
+
+ChatProps
+  accept?: string
+  attachments?: readonly ChatAttachment[]
+  controls?: ReactNode
+  defaultAttachments?: readonly ChatAttachment[]
+  defaultDraft?: string
+  defaultMessages?: readonly Message[]
+  draft?: string
+  generateId?: (() => string)
+  labels?: ChatLabels
+  layout?: "fill" | "inline"
+  onAttach?: ((files: File[]) => void)
+  onAttachmentsChange?: ((attachments: readonly ChatAttachment[]) => void)
+  onDraftChange?: ((value: string) => void)
+  onEdit?: ((messageId: string, text: string) => void)
+  onError?: ((error: unknown, request: StreamRequest) => void)
+  onRegenerate?: ((messageId: string, settings?: Readonly<Record<string, string | number | boolean>> | undefined) => void)
+  onRestore?: (() => void)
+  onRetry?: (() => void)
+  onSend?: ((prompt: string, settings?: Readonly<Record<string, string | number | boolean>> | undefined, attachments?: readonly ChatAttachment[] | undefined) => boolean | Promise<boolean>)
+  onStop?: (() => void)
+  onToolDecision?: ((approvalId: string, approved: boolean) => void)
+  ref?: Ref<HTMLElement>
+  renderMeta?: ((message: Message) => ReactNode)
+  renderPart?: RenderPart
+  session?: ChatSession
+  settings?: Readonly<Record<string, string | number | boolean>>
+  showAuthor?: boolean
+  stream?: ChatStream
+  submitKey?: "enter" | "mod+enter"
+  suggestions?: readonly string[]
+
+ChatSession
+  error?: unknown
+  messages: readonly Message[]
+  status: ChatStatus
+
+ChatSettings
+  { readonly [x: string]: string | number | boolean; }
+
+ChatStatus
+  "awaiting" | "complete" | "failed" | "idle" | "sending" | "stopped" | "streaming"
+
+ChatStream
+  (request: StreamRequest) => AsyncIterable<string | ChatPart>
+
+ComposerProps
+  accept?: string
+  attachments?: readonly ChatAttachment[]
+  controls?: ReactNode
+  defaultAttachments?: readonly ChatAttachment[]
+  defaultDraft?: string
+  draft?: string
+  error?: unknown
+  labels?: ChatLabels
+  onAttach?: ((files: File[]) => void)
+  onAttachmentsChange?: ((attachments: readonly ChatAttachment[]) => void)
+  onDraftChange?: ((value: string) => void)
+  onRetry: () => void
+  onSend: (prompt: string, settings?: Readonly<Record<string, string | number | boolean>> | undefined, attachments?: readonly ChatAttachment[] | undefined) => boolean | Promise<boolean>
+  onStop: () => void
+  ref?: Ref<HTMLDivElement>
+  settings?: Readonly<Record<string, string | number | boolean>>
+  status: ChatStatus
+  submitKey?: "enter" | "mod+enter"
+  suggestions?: readonly string[]
+
+FilePart
+  href?: string
+  id?: string
+  mediaType?: string
+  name: string
+  type: "file"
+
+Message
+  author: "assistant" | "user"
+  id: string
+  interrupted?: boolean
+  parts: readonly ChatPart[]
+  settings?: Readonly<Record<string, string | number | boolean>>
+
+RenderPart
+  (part: ChatPart, message: Message) => ReactNode
+
+StreamReason
+  "approval" | "edit" | "regenerate" | "retry" | "send"
+
+StreamRequest
+  approvals?: readonly { approvalId: string; id: string; name: string; input?: unknown; approved: boolean; }[]
+  attachments?: readonly ChatAttachment[]
+  idempotencyKey: string
+  messages: readonly Message[]
+  prompt: string
+  reason: StreamReason
+  settings?: Readonly<Record<string, string | number | boolean>>
+  signal: AbortSignal
+
+TranscriptProps
+  error?: unknown
+  labels?: ChatLabels
+  messages: readonly Message[]
+  onEdit?: ((messageId: string, text: string) => void)
+  onRegenerate?: ((messageId: string) => void)
+  onRestore?: (() => void)
+  onRetry?: (() => void)
+  onToolDecision?: ((approvalId: string, approved: boolean) => void)
+  ref?: Ref<HTMLDivElement>
+  renderMeta?: ((message: Message) => ReactNode)
+  renderPart?: RenderPart
+  showAuthor?: boolean
+  status?: ChatStatus
+
+useChatSession
+  (stream: ChatStream, initial?: readonly Message[] | undefined, options?: SessionOptions | undefined): Required<Omit<ChatActions, "onRestore">> & { onRestore: (() => void) | undefined; setMessages: (messages: readonly Message[]) => void; }
+
+SessionOptions (not exported)
+  generateId?: (() => string)
+  onError?: ((error: unknown, request: StreamRequest) => void)

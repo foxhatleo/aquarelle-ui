@@ -1,0 +1,193 @@
+@layer aquarelle {
+  .aq-shell {
+    container: aq-shell / inline-size;
+    overflow-wrap: break-word;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--aq-space-md);
+  }
+  .aq-rail {
+    border-inline-end: 1px solid var(--aq-border);
+    padding-inline-end: var(--aq-space-md);
+    /* Links decide the width up to a limit, unless the application sets one. */
+    inline-size: var(--aq-rail-size, auto);
+    max-inline-size: var(--aq-rail-size, 12rem);
+  }
+  .aq-mobile-menu {
+    display: none;
+    /* In a row of the page it stands at the end. */
+    margin-inline-start: auto;
+  }
+  .aq-shell > div > .aq-mobile-menu {
+    margin-block-end: var(--aq-space-sm);
+  }
+  .aq-shell[data-full-page] {
+    gap: 0;
+  }
+  .aq-shell[data-full-page] > .aq-rail {
+    padding: 0;
+    max-inline-size: var(--aq-rail-size, 14rem);
+  }
+  /* The links stay in view while the page scrolls, and scroll by themselves when they do not fit. */
+  .aq-shell[data-full-page] > .aq-rail > div {
+    position: sticky;
+    inset-block-start: 0;
+    max-block-size: 100dvh;
+    overflow-y: auto;
+    padding: var(--aq-space-lg) var(--aq-space-md);
+  }
+  /* This holds the Navigation button of a narrow page as well as the content, so both share the inset. */
+  .aq-shell[data-full-page] > .aq-rail ~ div {
+    min-block-size: 100dvh;
+    padding: var(--aq-space-lg);
+  }
+  /* Focus lands here to mark a place in the page. A ring around a whole pane would look like a control. */
+  .aq-shell-main:focus,
+  .aq-split:focus {
+    outline: none;
+  }
+  .aq-page-head {
+    display: flex;
+    gap: var(--aq-space-sm);
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    overflow-wrap: break-word;
+  }
+  .aq-page-head > :first-child {
+    min-inline-size: 0;
+  }
+  .aq-caption {
+    color: var(--aq-text-muted);
+    font-size: var(--aq-type-sm);
+  }
+  .aq-split {
+    --aq-split-divider: var(--aq-control-md);
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    overflow-wrap: break-word;
+    container-type: inline-size;
+  }
+  .aq-split > div {
+    min-inline-size: 0;
+  }
+  .aq-split > [role="separator"] {
+    display: grid;
+    justify-items: center;
+    min-block-size: var(--aq-split-divider);
+    cursor: col-resize;
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  /* Only the line changes width. The pointer target and both panes stay put. */
+  .aq-split > [role="separator"]::after {
+    content: "";
+    border-inline-start: 1px solid var(--aq-border);
+  }
+  .aq-split > [role="separator"]:is(:hover, :active, :focus-visible, [data-placing])::after {
+    border-inline-start: var(--aq-focus-width) solid var(--aq-accent);
+  }
+  /* The second click belongs to the divider even when a link or field lies beneath it. */
+  .aq-split > [role="separator"][data-placing]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+  .aq-split > [role="separator"][data-placing]::after {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: var(--aq-split-preview, auto);
+    border-inline-start-style: dashed;
+    z-index: 1;
+  }
+  .aq-split > [role="separator"]:focus-visible {
+    outline: var(--aq-focus-width) solid var(--aq-focus);
+    outline-offset: -4px;
+    border-radius: var(--aq-radius-control);
+  }
+  /* Phones have no such keys. */
+  @media (hover: none) and (pointer: coarse) {
+    .aq-shortcut {
+      display: none;
+    }
+    /* Mantine still leaves less space on the side of the hint. */
+    .aq-palette-button {
+      padding-inline-end: var(--button-padding-x);
+    }
+  }
+  .aq-commands + output:not(:empty) {
+    display: block;
+    margin-block-start: var(--aq-space-sm);
+    color: var(--aq-text-muted);
+  }
+  .aq-commands {
+    max-block-size: 45dvh;
+    overflow: auto;
+    margin-block-start: var(--aq-space-xs);
+  }
+  .aq-commands [role="option"] {
+    /* As high as an item of a menu. */
+    min-block-size: var(--aq-control-sm);
+    align-content: center;
+    padding: var(--aq-space-xs) var(--aq-space-sm);
+    cursor: pointer;
+    overflow-wrap: anywhere;
+    border-radius: var(--aq-radius-control);
+  }
+  .aq-commands [aria-selected="true"] {
+    background: var(--aq-accent-subtle);
+    color: var(--aq-on-accent-subtle);
+    outline: 1px solid var(--aq-accent);
+    outline-offset: -1px;
+  }
+  @container aq-shell (max-width:38rem) {
+    .aq-shell > .aq-rail {
+      display: none;
+    }
+    .aq-shell > div {
+      grid-column: 1/-1;
+    }
+    .aq-mobile-menu {
+      display: block;
+    }
+    .aq-shell[data-full-page] > .aq-rail ~ div {
+      padding: var(--aq-space-md);
+    }
+  }
+  @container (max-width:38rem) {
+    .aq-split > [role="separator"] {
+      display: none;
+    }
+    .aq-split > div {
+      grid-column: 1/-1;
+    }
+    .aq-split[data-compact-pane="secondary"] > div:first-child,
+    .aq-split[data-compact-pane="primary"] > div:last-child {
+      display: none;
+    }
+    .aq-split:not([data-compact-pane]) > div:last-child {
+      border-block-start: 1px solid var(--aq-border);
+      padding-block-start: var(--aq-space-sm);
+      margin-block-start: var(--aq-space-sm);
+    }
+  }
+  /* The links are in the server's HTML, but only a script can open the drawer that shows them on a narrow page. */
+  @media (scripting: none) {
+    .aq-mobile-menu {
+      display: none;
+    }
+    @container aq-shell (max-width:38rem) {
+      .aq-shell > .aq-rail {
+        display: block;
+        grid-column: 1/-1;
+        inline-size: auto;
+        max-inline-size: none;
+        border: 0;
+        padding: 0;
+      }
+    }
+  }
+}

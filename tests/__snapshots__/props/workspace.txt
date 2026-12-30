@@ -1,0 +1,62 @@
+AppShellLabels
+  navigation?: string
+  skip?: string
+
+AppShellProps
+  children: ((navigation: ReactNode) => ReactNode) | ReactNode
+  defaultOpened?: boolean
+  fullPage?: boolean
+  labels?: AppShellLabels
+  onOpenedChange?: ((opened: boolean) => void)
+  opened?: boolean
+  ref?: Ref<HTMLDivElement>
+  sidebar: ((close: () => void) => ReactNode) | ReactNode
+
+Command
+  id: string
+  keywords?: string
+  label: string
+  run: () => void
+
+CommandPaletteLabels
+  noMatches?: string
+  search?: string
+  title?: string
+
+CommandPaletteProps
+  commands: readonly Command[]
+  defaultOpened?: boolean
+  defaultQuery?: string
+  labels?: CommandPaletteLabels
+  onClose?: (() => void)
+  onOpenedChange?: ((opened: boolean) => void)
+  onQueryChange?: ((query: string) => void)
+  opened?: boolean
+  query?: string
+  ref?: Ref<HTMLDivElement>
+  renderTrigger?: ((props: { onClick: (event?: MouseEvent<HTMLElement, MouseEvent> | undefined) => void; "aria-haspopup": "dialog"; "aria-expanded": boolean; }) => ReactNode)
+  shortcut?: boolean
+  title?: string
+
+PageHeaderProps
+  actions?: ReactNode
+  description?: ReactNode
+  order?: 1 | 2 | 3
+  ref?: Ref<HTMLDivElement>
+  title: ReactNode
+
+SplitViewLabels
+  value?: ((percent: number) => string)
+
+SplitViewProps
+  children: ReactNode
+  compactPane?: "primary" | "secondary"
+  defaultSize?: number
+  label: string
+  labels?: SplitViewLabels
+  onCompactChange?: ((compact: boolean) => void)
+  onSizeChange?: ((percent: number) => void)
+  onSizeChangeEnd?: ((percent: number) => void)
+  primary: ReactNode
+  ref?: Ref<HTMLDivElement>
+  size?: number

@@ -1,0 +1,2425 @@
+Accordion
+  chevron
+  chevronPosition
+  classNames
+  defaultValue
+  disableChevronRotation
+  disableCollapse
+  keepMounted
+  keepMountedMode
+  loop
+  multiple
+  onChange
+  order
+  value
+  variant
+  25 style props
+
+Accordion.Chevron
+  size
+
+AccordionControl
+  chevron
+  children
+  classNames
+  disabled
+  icon
+  25 style props
+
+AccordionItem
+  classNames
+  value
+  25 style props
+
+AccordionPanel
+  classNames
+  keepMounted
+  keepMountedMode
+  onTransitionEnd
+  onTransitionStart
+  25 style props
+
+ActionIcon
+  children
+  classNames
+  data-disabled
+  disabled
+  loaderProps
+  loading
+  size
+  variant
+  25 style props
+
+ActionIcon.GroupSection
+  classNames
+  size
+  variant
+  25 style props
+
+ActionIconGroup
+  children
+  classNames
+  orientation
+  25 style props
+
+Alert
+  classNames
+  closeButtonLabel
+  icon
+  onClose
+  title
+  variant
+  withCloseButton
+  25 style props
+
+Anchor
+  classNames
+  inherit
+  inline
+  lineClamp
+  size
+  textWrap
+  truncate
+  underline
+  51 style props
+
+AspectRatio
+  classNames
+  ratio
+  51 style props
+
+Autocomplete
+  autoSelectOnBlur
+  classNames
+  clearButtonProps
+  clearSectionMode
+  clearable
+  comboboxProps
+  data
+  defaultDropdownOpened
+  defaultValue
+  description
+  descriptionProps
+  disabled
+  dropdownOpened
+  error
+  errorProps
+  filter
+  floatingHeight
+  inputContainer
+  inputSize
+  inputWrapperOrder
+  label
+  labelProps
+  leftSection
+  leftSectionPointerEvents
+  leftSectionProps
+  leftSectionWidth
+  limit
+  loaderProps
+  loading
+  loadingPosition
+  maxDropdownHeight
+  onChange
+  onClear
+  onDropdownClose
+  onDropdownOpen
+  onOptionSubmit
+  openOnFocus
+  renderOption
+  required
+  rightSection
+  rightSectionPointerEvents
+  rightSectionProps
+  rightSectionWidth
+  scrollAreaProps
+  selectFirstOptionOnChange
+  selectFirstOptionOnDropdownOpen
+  size
+  success
+  successProps
+  value
+  variant
+  withAsterisk
+  withErrorStyles
+  withScrollArea
+  withSuccessStyles
+  wrapperProps
+  25 style props
+
+Avatar
+  alt
+  children
+  classNames
+  imageProps
+  name
+  size
+  src
+  variant
+  25 style props
+
+AvatarGroup
+  classNames
+  spacing
+  25 style props
+
+BackgroundImage
+  classNames
+  src
+  25 style props
+
+Badge
+  children
+  circle
+  classNames
+  fullWidth
+  leftSection
+  rightSection
+  size
+  variant
+  25 style props
+
+Blockquote
+  cite
+  classNames
+  icon
+  textWrap
+  25 style props
+
+Box
+  className
+  darkHidden
+  hiddenFrom
+  lightHidden
+  style
+  visibleFrom
+  51 style props
+
+Breadcrumbs
+  children
+  classNames
+  separator
+  25 style props
+
+Burger
+  classNames
+  size
+  25 style props
+
+Button
+  children
+  classNames
+  data-disabled
+  disabled
+  fullWidth
+  justify
+  leftSection
+  loaderProps
+  loading
+  rightSection
+  size
+  variant
+  25 style props
+
+Button.GroupSection
+  classNames
+  size
+  variant
+  25 style props
+
+ButtonGroup
+  children
+  classNames
+  orientation
+  25 style props
+
+Card
+  children
+  classNames
+  orientation
+  padding
+  withBorder
+  25 style props
+
+CardSection
+  classNames
+  inheritPadding
+  withBorder
+  51 style props
+
+Center
+  children
+  classNames
+  inline
+  51 style props
+
+Checkbox
+  classNames
+  description
+  error
+  icon
+  id
+  indeterminate
+  label
+  labelPosition
+  rootRef
+  size
+  variant
+  withErrorStyles
+  wrapperProps
+  25 style props
+
+Checkbox.Card
+  checked
+  classNames
+  defaultChecked
+  indeterminate
+  onChange
+  value
+  withBorder
+  25 style props
+
+Checkbox.Indicator
+  checked
+  classNames
+  disabled
+  icon
+  indeterminate
+  size
+  variant
+  25 style props
+
+CheckboxGroup
+  children
+  classNames
+  defaultValue
+  description
+  descriptionProps
+  disabled
+  error
+  errorProps
+  hiddenInputProps
+  hiddenInputValuesSeparator
+  id
+  inputContainer
+  inputWrapperOrder
+  label
+  labelElement
+  labelProps
+  maxSelectedValues
+  name
+  onChange
+  readOnly
+  required
+  size
+  success
+  successProps
+  value
+  withAsterisk
+  wrapperProps
+  25 style props
+
+Chip
+  checked
+  children
+  classNames
+  defaultChecked
+  icon
+  id
+  onChange
+  rootRef
+  size
+  type
+  variant
+  wrapperProps
+  25 style props
+
+ChipGroup
+  children
+  defaultValue
+  multiple
+  onChange
+  value
+
+CloseButton
+  children
+  classNames
+  data-disabled
+  disabled
+  icon
+  size
+  variant
+  25 style props
+
+Code
+  block
+  classNames
+  25 style props
+
+ColorInput
+  classNames
+  closeOnColorSwatchClick
+  defaultValue
+  description
+  descriptionProps
+  disabled
+  disallowInput
+  error
+  errorProps
+  eyeDropperButtonProps
+  eyeDropperIcon
+  fixOnBlur
+  format
+  fullWidth
+  inputContainer
+  inputSize
+  inputWrapperOrder
+  label
+  labelProps
+  leftSection
+  leftSectionPointerEvents
+  leftSectionProps
+  leftSectionWidth
+  loaderProps
+  loading
+  loadingPosition
+  onChange
+  onChangeEnd
+  pointer
+  popoverProps
+  required
+  rightSection
+  rightSectionPointerEvents
+  rightSectionProps
+  rightSectionWidth
+  size
+  success
+  successProps
+  swatches
+  swatchesPerRow
+  value
+  variant
+  withAsterisk
+  withErrorStyles
+  withEyeDropper
+  withPicker
+  withPreview
+  withSuccessStyles
+  wrapperProps
+  25 style props
+
+Combobox
+  children
+  classNames
+  clickOutsideCapture
+  disabled
+  floatingHeight
+  floatingStrategy
+  hideDetached
+  keepMounted
+  keepMountedMode
+  middlewares
+  offset
+  onClose
+  onDismiss
+  onEnterTransitionEnd
+  onExitTransitionEnd
+  onOpen
+  onOptionSubmit
+  onPositionChange
+  overlayProps
+  portalProps
+  position
+  preventPositionChangeWhenVisible
+  readOnly
+  resetSelectionOnOptionHover
+  returnFocus
+  size
+  store
+  width
+  withOverlay
+  withinPortal
+  zIndex
+
+Combobox.Chevron
+  classNames
+  error
+  size
+  25 style props
+
+Combobox.ClearButton
+  classNames
+  onClear
+  size
+  25 style props
+
+Combobox.Dropdown
+  classNames
+  hidden
+  25 style props
+
+Combobox.DropdownTarget
+  children
+  ref
+  refProp
+
+Combobox.Empty
+  classNames
+  25 style props
+
+Combobox.EventsTarget
+  autoComplete
+  children
+  refProp
+  targetType
+  withAriaAttributes
+  withExpandedAttribute
+  withKeyboardNavigation
+
+Combobox.Footer
+  classNames
+  25 style props
+
+Combobox.Group
+  classNames
+  label
+  25 style props
+
+Combobox.Header
+  classNames
+  25 style props
+
+Combobox.HiddenInput
+  value
+  valuesDivider
+
+Combobox.Option
+  active
+  classNames
+  disabled
+  selected
+  value
+  25 style props
+
+Combobox.Options
+  classNames
+  labelledBy
+  25 style props
+
+Combobox.Search
+  classNames
+  disabled
+  error
+  id
+  inputSize
+  leftSection
+  leftSectionPointerEvents
+  leftSectionProps
+  leftSectionWidth
+  loaderProps
+  loading
+  loadingPosition
+  multiline
+  pointer
+  required
+  rightSection
+  rightSectionPointerEvents
+  rightSectionProps
+  rightSectionWidth
+  rootRef
+  size
+  success
+  variant
+  withAria
+  withAriaAttributes
+  withErrorStyles
+  withKeyboardNavigation
+  withSuccessStyles
+  wrapperProps
+  25 style props
+
+Combobox.Target
+  autoComplete
+  children
+  refProp
+  targetType
+  withAriaAttributes
+  withExpandedAttribute
+  withKeyboardNavigation
+
+Container
+  classNames
+  fluid
+  size
+  strategy
+  51 style props
+
+CopyButton
+  children
+  timeout
+  value
+
+Divider
+  classNames
+  label
+  labelPosition
+  orientation
+  variant
+  25 style props
+
+Drawer
+  children
+  classNames
+  closeButtonProps
+  closeOnClickOutside
+  closeOnEscape
+  id
+  keepMounted
+  keepMountedMode
+  lockScroll
+  offset
+  onEnterTransitionEnd
+  onExitTransitionEnd
+  overlayProps
+  padding
+  portalProps
+  position
+  removeScrollProps
+  returnFocus
+  scrollAreaComponent
+  size
+  stackId
+  title
+  trapFocus
+  withCloseButton
+  withOverlay
+  withinPortal
+  zIndex
+  25 style props
+
+Drawer.Stack
+  children
+
+DrawerBody
+  classNames
+  25 style props
+
+DrawerCloseButton
+  children
+  classNames
+  data-disabled
+  disabled
+  icon
+  size
+  25 style props
+
+DrawerContent
+  classNames
+  25 style props
+
+DrawerHeader
+  classNames
+  25 style props
+
+DrawerOverlay
+  center
+  children
+  classNames
+  fixed
+  visible
+  zIndex
+  25 style props
+
+DrawerRoot
+  children
+  classNames
+  closeOnClickOutside
+  closeOnEscape
+  id
+  keepMounted
+  keepMountedMode
+  lockScroll
+  offset
+  onEnterTransitionEnd
+  onExitTransitionEnd
+  padding
+  portalProps
+  position
+  removeScrollProps
+  returnFocus
+  scrollAreaComponent
+  size
+  trapFocus
+  withinPortal
+  zIndex
+  25 style props
+
+DrawerTitle
+  classNames
+  25 style props
+
+Fieldset
+  classNames
+  legend
+  variant
+  25 style props
+
+FileInput
+  accept
+  capture
+  classNames
+  clearButtonProps
+  clearSectionMode
+  clearable
+  component
+  defaultValue
+  description
+  descriptionProps
+  disabled
+  error
+  errorProps
+  fileInputProps
+  form
+  inputContainer
+  inputSize
+  inputWrapperOrder
+  label
+  labelProps
+  leftSection
+  leftSectionPointerEvents
+  leftSectionProps
+  leftSectionWidth
+  loaderProps
+  loading
+  loadingPosition
+  multiple
+  name
+  onChange
+  placeholder
+  pointer
+  readOnly
+  required
+  resetRef
+  rightSection
+  rightSectionPointerEvents
+  rightSectionProps
+  rightSectionWidth
+  size
+  success
+  successProps
+  value
+  valueComponent
+  variant
+  withAsterisk
+  withErrorStyles
+  withSuccessStyles
+  wrapperProps
+  25 style props
+
+Flex
+  align
+  classNames
+  columnGap
+  direction
+  gap
+  justify
+  rowGap
+  wrap
+  51 style props
+
+FocusTrap
+  active
+  children
+  innerRef
+  refProp
+
+Grid
+  align
+  breakpoints
+  classNames
+  columnGap
+  columns
+  gap
+  grow
+  justify
+  overflow
+  rowGap
+  type
+  51 style props
+
+GridCol
+  align
+  classNames
+  offset
+  order
+  span
+  51 style props
+
+Group
+  align
+  classNames
+  gap
+  grow
+  justify
+  preventGrowOverflow
+  wrap
+  51 style props
+
+HoverCard
+  children
+  classNames
+  clickOutsideCapture
+  clickOutsideEvents
+  closeDelay
+  closeOnClickOutside
+  closeOnEscape
+  defaultOpened
+  disabled
+  events
+  floatingStrategy
+  hideDetached
+  id
+  initiallyOpened
+  interactive
+  keepMounted
+  keepMountedMode
+  middlewares
+  offset
+  onClose
+  onDismiss
+  onEnterTransitionEnd
+  onExitTransitionEnd
+  onOpen
+  onPositionChange
+  openDelay
+  overlayProps
+  portalProps
+  position
+  preventPositionChangeWhenVisible
+  returnFocus
+  role
+  trapFocus
+  width
+  withOverlay
+  withRoles
+  withinPortal
+  zIndex
+
+HoverCard.Group
+  children
+  closeDelay
+  openDelay
+
+HoverCardDropdown
+  children
+  classNames
+  25 style props
+
+HoverCardTarget
+  children
+  eventPropsWrapperName
+  popupType
+  refProp
+
+Image
+  classNames
+  fallbackSrc
+  fit
+  onError
+  src
+  25 style props
+
+Indicator
+  classNames
+  disabled
+  inline
+  label
+  maxValue
+  offset
+  position
+  processing
+  showZero
+  size
+  withBorder
+  zIndex
+  25 style props
+
+Input
+  classNames
+  disabled
+  error
+  id
+  inputSize
+  leftSection
+  leftSectionPointerEvents
+  leftSectionProps
+  leftSectionWidth
+  loaderProps
+  loading
+  loadingPosition
+  multiline
+  pointer
+  required
+  rightSection
+  rightSectionPointerEvents
+  rightSectionProps
+  rightSectionWidth
+  rootRef
+  size
+  success
+  variant
+  withAria
+  withErrorStyles
+  withSuccessStyles
+  wrapperProps
+  25 style props
+
+Input.ClearButton
+  classNames
+  size
+  25 style props
+
+Input.Description
+  classNames
+  size
+  25 style props
+
+Input.Error
+  classNames
+  size
+  25 style props
+
+Input.Placeholder
+  classNames
+  error
+  25 style props
+
+Input.Success
+  classNames
+  size
+  25 style props
+
+InputLabel
+  classNames
+  labelElement
+  required
+  size
+  25 style props
+
+InputWrapper
+  classNames
+  description
+  descriptionProps
+  error
+  errorProps
+  id
+  inputContainer
+  inputWrapperOrder
+  label
+  labelElement
+  labelProps
+  required
+  size
+  success
+  successProps
+  withAsterisk
+  25 style props
+
+Kbd
+  classNames
+  size
+  25 style props
+
+List
+  center
+  children
+  classNames
+  icon
+  listStyleType
+  reversed
+  size
+  spacing
+  start
+  type
+  withPadding
+  51 style props
+
+ListItem
+  children
+  classNames
+  icon
+  51 style props
+
+Loader
+  children
+  classNames
+  size
+  type
+  25 style props
+
+LoadingOverlay
+  classNames
+  loaderProps
+  onEnter
+  onEntered
+  onExit
+  onExited
+  overlayProps
+  visible
+  zIndex
+  25 style props
+
+Menu
+  alignItemsLabels
+  checkIcon
+  children
+  classNames
+  clickOutsideCapture
+  clickOutsideEvents
+  closeDelay
+  closeOnClickOutside
+  closeOnEscape
+  closeOnItemClick
+  defaultOpened
+  disabled
+  floatingStrategy
+  hideDetached
+  id
+  keepMounted
+  keepMountedMode
+  loop
+  menuItemTabIndex
+  middlewares
+  offset
+  onChange
+  onClose
+  onDismiss
+  onEnterTransitionEnd
+  onExitTransitionEnd
+  onOpen
+  onPositionChange
+  openDelay
+  opened
+  overlayProps
+  portalProps
+  position
+  preventPositionChangeWhenVisible
+  returnFocus
+  trapFocus
+  trigger
+  width
+  withInitialFocusPlaceholder
+  withOverlay
+  withinPortal
+  zIndex
+
+Menu.CheckboxGroup
+  children
+  defaultValue
+  onChange
+  value
+
+Menu.CheckboxItem
+  checkIcon
+  checked
+  children
+  classNames
+  closeMenuOnClick
+  data-disabled
+  defaultChecked
+  disabled
+  onChange
+  rightSection
+  value
+  25 style props
+
+Menu.ContextMenu
+  children
+  disabled
+  longPressDelay
+
+Menu.RadioGroup
+  children
+  defaultValue
+  onChange
+  value
+
+Menu.RadioItem
+  checkIcon
+  checked
+  children
+  classNames
+  closeMenuOnClick
+  data-disabled
+  disabled
+  onChange
+  rightSection
+  value
+  25 style props
+
+Menu.Search
+  classNames
+  clearSearchOnClose
+  disabled
+  error
+  id
+  inputSize
+  leftSection
+  leftSectionPointerEvents
+  leftSectionProps
+  leftSectionWidth
+  loaderProps
+  loading
+  loadingPosition
+  multiline
+  pointer
+  required
+  rightSection
+  rightSectionPointerEvents
+  rightSectionProps
+  rightSectionWidth
+  rootRef
+  size
+  success
+  variant
+  withAria
+  withErrorStyles
+  withSuccessStyles
+  wrapperProps
+  25 style props
+
+Menu.Sub
+  children
+  clickOutsideCapture
+  closeDelay
+  disabled
+  floatingStrategy
+  hideDetached
+  keepMounted
+  keepMountedMode
+  middlewares
+  offset
+  onChange
+  onClose
+  onDismiss
+  onEnterTransitionEnd
+  onExitTransitionEnd
+  onOpen
+  onPositionChange
+  openDelay
+  opened
+  overlayProps
+  position
+  preventPositionChangeWhenVisible
+  returnFocus
+  safeAreaPolygon
+  width
+  withOverlay
+  zIndex
+
+Menu.Sub.Dropdown
+  classNames
+  25 style props
+
+Menu.Sub.Item
+  children
+  classNames
+  closeMenuOnClick
+  data-disabled
+  disabled
+  leftSection
+  rightSection
+  25 style props
+
+Menu.Sub.Target
+  children
+  refProp
+
+MenuDivider
+  classNames
+  25 style props
+
+MenuDropdown
+  classNames
+  25 style props
+
+MenuItem
+  children
+  classNames
+  closeMenuOnClick
+  data-disabled
+  disabled
+  leftSection
+  rightSection
+  25 style props
+
+MenuLabel
+  classNames
+  25 style props
+
+MenuTarget
+  children
+  refProp
+
+Modal
+  centered
+  children
+  classNames
+  closeButtonProps
+  closeOnClickOutside
+  closeOnEscape
+  fullScreen
+  id
+  keepMounted
+  keepMountedMode
+  lockScroll
+  onEnterTransitionEnd
+  onExitTransitionEnd
+  overlayProps
+  padding
+  portalProps
+  removeScrollProps
+  returnFocus
+  scrollAreaComponent
+  size
+  stackId
+  title
+  trapFocus
+  withCloseButton
+  withOverlay
+  withinPortal
+  xOffset
+  yOffset
+  zIndex
+  25 style props
+
+Modal.Stack
+  children
+
+ModalBody
+  classNames
+  25 style props
+
+ModalCloseButton
+  children
+  classNames
+  data-disabled
+  disabled
+  icon
+  size
+  25 style props
+
+ModalContent
+  classNames
+  25 style props
+
+ModalHeader
+  classNames
+  25 style props
+
+ModalOverlay
+  center
+  children
+  classNames
+  fixed
+  visible
+  zIndex
+  25 style props
+
+ModalRoot
+  centered
+  children
+  classNames
+  closeOnClickOutside
+  closeOnEscape
+  fullScreen
+  id
+  keepMounted
+  keepMountedMode
+  lockScroll
+  onEnterTransitionEnd
+  onExitTransitionEnd
+  padding
+  portalProps
+  removeScrollProps
+  returnFocus
+  scrollAreaComponent
+  size
+  trapFocus
+  withinPortal
+  xOffset
+  yOffset
+  zIndex
+  25 style props
+
+ModalTitle
+  classNames
+  25 style props
+
+MultiSelect
+  checkIconPosition
+  classNames
+  clearButtonProps
+  clearSearchOnChange
+  clearSectionMode
+  clearable
+  comboboxProps
+  data
+  defaultDropdownOpened
+  defaultSearchValue
+  defaultValue
+  description
+  descriptionProps
+  disabled
+  dropdownOpened
+  error
+  errorProps
+  filter
+  floatingHeight
+  hiddenInputProps
+  hiddenInputValuesDivider
+  hidePickedOptions
+  inputContainer
+  inputSize
+  inputWrapperOrder
+  label
+  labelProps
+  leftSection
+  leftSectionPointerEvents
+  leftSectionProps
+  leftSectionWidth
+  limit
+  loaderProps
+  loading
+  loadingPosition
+  maxDropdownHeight
+  maxValues
+  nothingFoundMessage
+  onChange
+  onClear
+  onDropdownClose
+  onDropdownOpen
+  onMaxValues
+  onOptionSubmit
+  onRemove
+  onSearchChange
+  openOnFocus
+  pointer
+  renderOption
+  renderPill
+  required
+  rightSection
+  rightSectionPointerEvents
+  rightSectionProps
+  rightSectionWidth
+  scrollAreaProps
+  searchValue
+  searchable
+  selectFirstOptionOnChange
+  selectFirstOptionOnDropdownOpen
+  size
+  success
+  successProps
+  value
+  withAlignedLabels
+  withAsterisk
+  withCheckIcon
+  withErrorStyles
+  withPillsReorder
+  withScrollArea
+  withSuccessStyles
+  wrapperProps
+  25 style props
+
+NativeSelect
+  classNames
+  data
+  description
+  descriptionProps
+  disabled
+  error
+  errorProps
+  inputContainer
+  inputSize
+  inputWrapperOrder
+  label
+  labelProps
+  leftSection
+  leftSectionPointerEvents
+  leftSectionProps
+  leftSectionWidth
+  loaderProps
+  loading
+  loadingPosition
+  required
+  rightSection
+  rightSectionPointerEvents
+  rightSectionProps
+  rightSectionWidth
+  size
+  success
+  successProps
+  withAsterisk
+  withErrorStyles
+  withSuccessStyles
+  wrapperProps
+  25 style props
+
+NavLink
+  active
+  children
+  classNames
+  defaultOpened
+  description
+  disableRightSectionRotation
+  disabled
+  keepMounted
+  label
+  leftSection
+  noWrap
+  onChange
+  onClick
+  onKeyDown
+  opened
+  rightSection
+  variant
+  25 style props
+
+NumberInput
+  allowDecimal
+  allowLeadingZeros
+  allowNegative
+  allowedDecimalSeparators
+  clampBehavior
+  classNames
+  decimalScale
+  decimalSeparator
+  defaultValue
+  description
+  descriptionProps
+  disabled
+  error
+  errorProps
+  fixedDecimalScale
+  handlersRef
+  hideControls
+  inputContainer
+  inputSize
+  inputWrapperOrder
+  isAllowed
+  label
+  labelProps
+  largeStep
+  leftSection
+  leftSectionPointerEvents
+  leftSectionProps
+  leftSectionWidth
+  loaderProps
+  loading
+  loadingPosition
+  max
+  min
+  onChange
+  onMaxReached
+  onMinReached
+  onValueChange
+  prefix
+  required
+  rightSection
+  rightSectionPointerEvents
+  rightSectionProps
+  rightSectionWidth
+  selectAllOnFocus
+  size
+  smallStep
+  startValue
+  step
+  stepHoldDelay
+  stepHoldInterval
+  success
+  successProps
+  suffix
+  thousandSeparator
+  thousandsGroupStyle
+  trimLeadingZeroesOnBlur
+  type
+  value
+  valueIsNumericString
+  variant
+  withAsterisk
+  withErrorStyles
+  withKeyboardEvents
+  withSuccessStyles
+  wrapperProps
+  25 style props
+
+Pagination
+  boundaries
+  classNames
+  defaultValue
+  disabled
+  dotsIcon
+  firstIcon
+  formatLabel
+  getControlProps
+  getItemProps
+  hideWithOnePage
+  lastIcon
+  layout
+  nextIcon
+  onChange
+  onFirstPage
+  onLastPage
+  onNextPage
+  onPreviousPage
+  previousIcon
+  siblings
+  size
+  startValue
+  total
+  value
+  withControls
+  withEdges
+  withPages
+  25 style props
+
+Pagination.Control
+  active
+  classNames
+  withPadding
+  25 style props
+
+Pagination.Dots
+  classNames
+  icon
+  25 style props
+
+Pagination.First
+  icon
+  25 style props
+
+Pagination.Items
+  dotsIcon
+
+Pagination.Label
+  classNames
+  formatLabel
+  25 style props
+
+Pagination.Last
+  icon
+  25 style props
+
+Pagination.Next
+  icon
+  25 style props
+
+Pagination.Previous
+  icon
+  25 style props
+
+Pagination.Root
+  boundaries
+  classNames
+  defaultValue
+  disabled
+  getItemProps
+  layout
+  onChange
+  onFirstPage
+  onLastPage
+  onNextPage
+  onPreviousPage
+  siblings
+  size
+  startValue
+  total
+  value
+  25 style props
+
+Paper
+  classNames
+  withBorder
+  51 style props
+
+PasswordInput
+  classNames
+  defaultVisible
+  description
+  descriptionProps
+  disabled
+  error
+  errorProps
+  inputContainer
+  inputSize
+  inputWrapperOrder
+  label
+  labelProps
+  leftSection
+  leftSectionPointerEvents
+  leftSectionProps
+  leftSectionWidth
+  loaderProps
+  loading
+  loadingPosition
+  onVisibilityChange
+  required
+  rightSection
+  rightSectionPointerEvents
+  rightSectionProps
+  rightSectionWidth
+  size
+  success
+  successProps
+  variant
+  visibilityToggleButtonProps
+  visibilityToggleFocusable
+  visibilityToggleIcon
+  visible
+  withAsterisk
+  withErrorStyles
+  withSuccessStyles
+  wrapperProps
+  25 style props
+
+PinInput
+  ariaLabel
+  autoFocus
+  classNames
+  defaultValue
+  disabled
+  error
+  form
+  getInputProps
+  hiddenInputProps
+  id
+  inputMode
+  inputType
+  length
+  manageFocus
+  mask
+  name
+  onChange
+  onComplete
+  oneTimeCode
+  placeholder
+  readOnly
+  ref
+  rootRef
+  size
+  success
+  type
+  value
+  25 style props
+
+Popover
+  children
+  classNames
+  clickOutsideCapture
+  clickOutsideEvents
+  closeOnClickOutside
+  closeOnEscape
+  defaultOpened
+  disabled
+  floatingStrategy
+  hideDetached
+  id
+  keepMounted
+  keepMountedMode
+  middlewares
+  offset
+  onChange
+  onClose
+  onDismiss
+  onEnterTransitionEnd
+  onExitTransitionEnd
+  onOpen
+  onPositionChange
+  opened
+  overlayProps
+  portalProps
+  position
+  preventPositionChangeWhenVisible
+  returnFocus
+  trapFocus
+  width
+  withOverlay
+  withRoles
+  withinPortal
+  zIndex
+
+Popover.ContextMenu
+  children
+  disabled
+  longPressDelay
+
+PopoverDropdown
+  classNames
+  25 style props
+
+PopoverTarget
+  children
+  popupType
+  refProp
+
+Portal
+  children
+  reuseTargetNode
+  target
+
+Progress
+  classNames
+  orientation
+  size
+  25 style props
+
+ProgressLabel
+  classNames
+  25 style props
+
+ProgressRoot
+  classNames
+  orientation
+  size
+  25 style props
+
+ProgressSection
+  classNames
+  withAria
+  25 style props
+
+Radio
+  classNames
+  description
+  error
+  icon
+  label
+  labelPosition
+  rootRef
+  size
+  variant
+  withErrorStyles
+  wrapperProps
+  25 style props
+
+Radio.Card
+  checked
+  classNames
+  name
+  value
+  withBorder
+  25 style props
+
+Radio.Indicator
+  checked
+  classNames
+  disabled
+  icon
+  size
+  variant
+  25 style props
+
+RadioGroup
+  children
+  classNames
+  defaultValue
+  description
+  descriptionProps
+  disabled
+  error
+  errorProps
+  id
+  inputContainer
+  inputWrapperOrder
+  label
+  labelElement
+  labelProps
+  name
+  onChange
+  readOnly
+  required
+  size
+  success
+  successProps
+  value
+  withAsterisk
+  wrapperProps
+  25 style props
+
+RangeSlider
+  classNames
+  defaultValue
+  disabled
+  domain
+  hiddenInputProps
+  inverted
+  label
+  labelAlwaysOn
+  largeStep
+  marks
+  max
+  maxRange
+  min
+  minRange
+  name
+  onChange
+  onChangeEnd
+  orientation
+  precision
+  pushOnOverlap
+  restrictToMarks
+  scale
+  showLabelOnHover
+  size
+  step
+  thumbChildren
+  thumbFromLabel
+  thumbLabel
+  thumbProps
+  thumbToLabel
+  thumbValueText
+  value
+  25 style props
+
+Rating
+  allowClear
+  classNames
+  count
+  defaultValue
+  emptySymbol
+  fractions
+  fullSymbol
+  getSymbolLabel
+  highlightSelectedOnly
+  name
+  onChange
+  onHover
+  readOnly
+  size
+  value
+  25 style props
+
+RingProgress
+  classNames
+  label
+  size
+  25 style props
+
+ScrollArea
+  classNames
+  offsetScrollbars
+  onBottomReached
+  onLeftReached
+  onRightReached
+  onScrollPositionChange
+  onTopReached
+  overscrollBehavior
+  scrollFade
+  scrollHideDelay
+  scrollbars
+  startScrollPosition
+  type
+  verticalScrollbarPosition
+  viewportProps
+  viewportRef
+  25 style props
+
+ScrollArea.Autosize
+  classNames
+  offsetScrollbars
+  onBottomReached
+  onLeftReached
+  onOverflowChange
+  onRightReached
+  onScrollPositionChange
+  onTopReached
+  overscrollBehavior
+  scrollFade
+  scrollHideDelay
+  scrollbars
+  startScrollPosition
+  type
+  verticalScrollbarPosition
+  viewportProps
+  viewportRef
+  25 style props
+
+SegmentedControl
+  classNames
+  data
+  defaultValue
+  disabled
+  fullWidth
+  name
+  onChange
+  orientation
+  readOnly
+  size
+  value
+  25 style props
+
+Select
+  allowDeselect
+  autoSelectOnBlur
+  checkIconPosition
+  classNames
+  clearButtonProps
+  clearSectionMode
+  clearable
+  comboboxProps
+  data
+  defaultDropdownOpened
+  defaultSearchValue
+  defaultValue
+  description
+  descriptionProps
+  disabled
+  dropdownOpened
+  error
+  errorProps
+  filter
+  floatingHeight
+  hiddenInputProps
+  inputContainer
+  inputSize
+  inputWrapperOrder
+  label
+  labelProps
+  leftSection
+  leftSectionPointerEvents
+  leftSectionProps
+  leftSectionWidth
+  limit
+  loaderProps
+  loading
+  loadingPosition
+  maxDropdownHeight
+  nothingFoundMessage
+  onChange
+  onClear
+  onDropdownClose
+  onDropdownOpen
+  onOptionSubmit
+  onSearchChange
+  openOnFocus
+  pointer
+  renderOption
+  required
+  rightSection
+  rightSectionPointerEvents
+  rightSectionProps
+  rightSectionWidth
+  scrollAreaProps
+  searchValue
+  searchable
+  selectFirstOptionOnChange
+  selectFirstOptionOnDropdownOpen
+  size
+  success
+  successProps
+  value
+  variant
+  withAlignedLabels
+  withAsterisk
+  withCheckIcon
+  withErrorStyles
+  withScrollArea
+  withSuccessStyles
+  wrapperProps
+  25 style props
+
+SimpleGrid
+  autoFlow
+  autoRows
+  classNames
+  cols
+  minColWidth
+  spacing
+  type
+  verticalSpacing
+  51 style props
+
+Skeleton
+  circle
+  classNames
+  height
+  visible
+  width
+  25 style props
+
+Slider
+  classNames
+  defaultValue
+  disabled
+  domain
+  hiddenInputProps
+  inverted
+  label
+  labelAlwaysOn
+  largeStep
+  marks
+  max
+  min
+  name
+  onChange
+  onChangeEnd
+  orientation
+  precision
+  restrictToMarks
+  scale
+  showLabelOnHover
+  size
+  startPointValue
+  step
+  thumbChildren
+  thumbLabel
+  thumbProps
+  thumbValueText
+  value
+  25 style props
+
+Spoiler
+  classNames
+  controlRef
+  defaultExpanded
+  expanded
+  hideAriaLabel
+  hideLabel
+  maxHeight
+  onExpandedChange
+  showAriaLabel
+  showLabel
+  25 style props
+
+Stack
+  align
+  classNames
+  gap
+  justify
+  51 style props
+
+Stepper
+  allowNextStepsSelect
+  children
+  classNames
+  completedIcon
+  icon
+  iconPosition
+  keepMounted
+  labelPosition
+  onStepClick
+  orientation
+  progressIcon
+  size
+  wrap
+  25 style props
+
+StepperCompleted
+  children
+
+StepperStep
+  allowStepClick
+  allowStepSelect
+  classNames
+  completedIcon
+  description
+  icon
+  iconPosition
+  label
+  loading
+  orientation
+  progressIcon
+  state
+  step
+  withIcon
+  25 style props
+
+Switch
+  classNames
+  description
+  error
+  id
+  label
+  labelPosition
+  offLabel
+  onLabel
+  rootRef
+  size
+  thumbIcon
+  wrapperProps
+  25 style props
+
+SwitchGroup
+  children
+  classNames
+  defaultValue
+  description
+  descriptionProps
+  disabled
+  error
+  errorProps
+  hiddenInputProps
+  hiddenInputValuesSeparator
+  id
+  inputContainer
+  inputWrapperOrder
+  label
+  labelElement
+  labelProps
+  maxSelectedValues
+  name
+  onChange
+  readOnly
+  required
+  size
+  success
+  successProps
+  value
+  withAsterisk
+  wrapperProps
+  25 style props
+
+Table
+  captionSide
+  classNames
+  data
+  highlightOnHover
+  horizontalSpacing
+  layout
+  stickyHeader
+  stickyHeaderOffset
+  tabularNums
+  variant
+  verticalSpacing
+  withColumnBorders
+  withRowBorders
+  withTableBorder
+  25 style props
+
+Table.DataRenderer
+  data
+
+TableCaption
+  classNames
+  variant
+  26 style props
+
+TableScrollContainer
+  classNames
+  maxHeight
+  minWidth
+  scrollAreaProps
+  type
+  25 style props
+
+TableTbody
+  classNames
+  variant
+  25 style props
+
+TableTd
+  classNames
+  variant
+  26 style props
+
+TableTfoot
+  classNames
+  variant
+  25 style props
+
+TableTh
+  classNames
+  variant
+  26 style props
+
+TableThead
+  classNames
+  variant
+  25 style props
+
+TableTr
+  classNames
+  variant
+  25 style props
+
+Tabs
+  activateTabWithKeyboard
+  allowTabDeactivation
+  children
+  classNames
+  defaultValue
+  id
+  inverted
+  keepMounted
+  keepMountedMode
+  loop
+  onChange
+  orientation
+  placement
+  value
+  variant
+  25 style props
+
+TabsList
+  children
+  classNames
+  grow
+  justify
+  25 style props
+
+TabsPanel
+  children
+  classNames
+  keepMounted
+  value
+  25 style props
+
+TabsTab
+  children
+  classNames
+  leftSection
+  rightSection
+  value
+  25 style props
+
+TagsInput
+  acceptValueOnBlur
+  allowDuplicates
+  classNames
+  clearButtonProps
+  clearSectionMode
+  clearable
+  comboboxProps
+  data
+  defaultDropdownOpened
+  defaultSearchValue
+  defaultValue
+  description
+  descriptionProps
+  disabled
+  dropdownOpened
+  error
+  errorProps
+  filter
+  floatingHeight
+  hiddenInputProps
+  hiddenInputValuesDivider
+  inputContainer
+  inputSize
+  inputWrapperOrder
+  isDuplicate
+  label
+  labelProps
+  leftSection
+  leftSectionPointerEvents
+  leftSectionProps
+  leftSectionWidth
+  limit
+  loaderProps
+  loading
+  loadingPosition
+  maxDropdownHeight
+  maxTags
+  onChange
+  onClear
+  onDropdownClose
+  onDropdownOpen
+  onDuplicate
+  onMaxTags
+  onOptionSubmit
+  onRemove
+  onSearchChange
+  openOnFocus
+  pointer
+  renderOption
+  renderPill
+  required
+  rightSection
+  rightSectionPointerEvents
+  rightSectionProps
+  rightSectionWidth
+  scrollAreaProps
+  searchValue
+  selectFirstOptionOnChange
+  selectFirstOptionOnDropdownOpen
+  size
+  splitChars
+  success
+  successProps
+  value
+  withAsterisk
+  withErrorStyles
+  withPillsReorder
+  withScrollArea
+  withSuccessStyles
+  wrapperProps
+  25 style props
+
+Text
+  classNames
+  inherit
+  inline
+  lineClamp
+  size
+  span
+  textWrap
+  truncate
+  51 style props
+
+TextInput
+  classNames
+  description
+  descriptionProps
+  disabled
+  error
+  errorProps
+  inputContainer
+  inputSize
+  inputWrapperOrder
+  label
+  labelProps
+  leftSection
+  leftSectionPointerEvents
+  leftSectionProps
+  leftSectionWidth
+  loaderProps
+  loading
+  loadingPosition
+  pointer
+  required
+  rightSection
+  rightSectionPointerEvents
+  rightSectionProps
+  rightSectionWidth
+  size
+  success
+  successProps
+  variant
+  withAsterisk
+  withErrorStyles
+  withSuccessStyles
+  wrapperProps
+  25 style props
+
+Textarea
+  autosize
+  bottomSection
+  bottomSectionProps
+  classNames
+  description
+  descriptionProps
+  disabled
+  error
+  errorProps
+  inputContainer
+  inputSize
+  inputWrapperOrder
+  label
+  labelProps
+  leftSection
+  leftSectionPointerEvents
+  leftSectionProps
+  leftSectionWidth
+  loaderProps
+  loading
+  loadingPosition
+  maxRows
+  minRows
+  pointer
+  required
+  resize
+  rightSection
+  rightSectionPointerEvents
+  rightSectionProps
+  rightSectionWidth
+  size
+  success
+  successProps
+  withAsterisk
+  withErrorStyles
+  withSuccessStyles
+  wrapperProps
+  25 style props
+
+Timeline
+  active
+  align
+  bulletSize
+  children
+  classNames
+  reverseActive
+  25 style props
+
+TimelineItem
+  alternate
+  bullet
+  children
+  classNames
+  lineVariant
+  opposite
+  title
+  25 style props
+
+Title
+  classNames
+  lineClamp
+  order
+  size
+  textWrap
+  51 style props
+
+Tooltip
+  children
+  classNames
+  closeDelay
+  defaultOpened
+  disabled
+  events
+  floatingStrategy
+  hideDetached
+  inline
+  interactive
+  keepMounted
+  label
+  middlewares
+  multiline
+  offset
+  onPositionChange
+  openDelay
+  opened
+  portalProps
+  position
+  refProp
+  target
+  withinPortal
+  zIndex
+  25 style props
+
+Tooltip.Floating
+  children
+  classNames
+  defaultOpened
+  disabled
+  label
+  middlewares
+  multiline
+  offset
+  portalProps
+  position
+  refProp
+  withinPortal
+  zIndex
+  25 style props
+
+Tooltip.Group
+  children
+  closeDelay
+  openDelay
+
+UnstyledButton
+  classNames
+  51 style props
+
+VisuallyHidden
+  classNames
+  25 style props

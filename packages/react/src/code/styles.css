@@ -1,0 +1,162 @@
+@layer aquarelle {
+  .aq-snippet {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    font: 400 var(--aq-type-sm)/var(--aq-leading-relaxed) var(--aq-font-mono);
+    border: 1px solid var(--aq-border);
+    border-radius: var(--aq-radius-control);
+    color: var(--aq-text);
+    background: var(--aq-code-bg);
+  }
+  .aq-snippet-tools,
+  .aq-snippet-name,
+  .aq-snippet-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--aq-space-xs);
+  }
+  .aq-snippet .aq-snippet-tools {
+    font: 500 var(--aq-type-sm)/var(--aq-leading-body) var(--aq-font-sans);
+    padding: var(--aq-space-2xs) var(--aq-space-xs);
+    background: var(--aq-surface);
+    border-start-start-radius: inherit;
+    border-start-end-radius: inherit;
+    overflow-wrap: anywhere;
+  }
+  .aq-snippet-name > span {
+    color: var(--aq-text-muted);
+    font-weight: 400;
+  }
+  .aq-snippet-actions {
+    margin-inline-start: auto;
+    max-inline-size: 100%;
+  }
+  .aq-snippet-actions output:not(:empty, .aq-copy-success) {
+    color: var(--aq-danger);
+    flex-basis: 100%;
+  }
+  /* Overlap both translations so copying never moves the button. */
+  .aq-copy-label {
+    display: grid;
+  }
+  .aq-copy-label > span {
+    grid-area: 1 / 1;
+  }
+  .aq-copy-label > span[data-visible="false"] {
+    visibility: hidden;
+  }
+  .aq-snippet-tools .aq-copy-success,
+  .aq-snippet-tools output:empty {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  .aq-snippet .aq-scroll-region {
+    margin: 0;
+    /* The fade of the region needs the direction as a number. */
+    --aq-inline-sign: 1;
+    direction: ltr;
+  }
+  .aq-snippet .aq-scroll-region pre,
+  .aq-snippet .aq-scroll-region code {
+    display: block;
+    margin: 0;
+    white-space: pre;
+    overflow: visible;
+    text-align: left;
+    padding: 0;
+    font: inherit;
+    tab-size: 2;
+    color: inherit;
+    background: transparent;
+  }
+  .aq-snippet .aq-scroll-region pre {
+    padding: var(--aq-space-sm);
+  }
+  .aq-snippet[data-wrap="true"] .aq-scroll-region > div {
+    inline-size: 100%;
+  }
+  .aq-snippet[data-wrap="true"] .aq-scroll-region :is(pre, code) {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  /* The rows take this space instead, so that their fill reaches both edges. */
+  .aq-snippet .aq-scroll-region pre:has(.aq-line) {
+    padding-inline: 0;
+  }
+  .aq-line {
+    display: block;
+    min-height: 1lh;
+    padding-inline: var(--aq-space-sm);
+  }
+  .aq-snippet[data-wrap="true"] .aq-line:has(.aq-ln) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .aq-line[data-change="addition"] {
+    background: var(--aq-success-bg);
+    box-shadow: inset 3px 0 var(--aq-success);
+  }
+  .aq-line[data-change="deletion"] {
+    background: var(--aq-danger-bg);
+    box-shadow: inset 3px 0 var(--aq-danger);
+  }
+  .aq-line[data-highlight] {
+    box-shadow: inset 3px 0 var(--aq-accent);
+  }
+  .aq-line[data-highlight]:not([data-change]) {
+    background: var(--aq-accent-subtle);
+  }
+  .aq-ln {
+    margin-inline-end: 1.2em;
+    opacity: 0.85;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .aq-bidi {
+    font-family: var(--aq-font-sans);
+    padding: var(--aq-space-sm);
+    color: var(--aq-warning);
+  }
+  /* These stay the same in every accent and on a marked line. The colors of a change belong to diffs alone. */
+  .aq-line [data-syntax="keyword"] {
+    color: var(--aq-code-keyword);
+    font-weight: var(--aq-weight-strong);
+  }
+  .aq-line [data-syntax="string"] {
+    color: var(--aq-code-string);
+  }
+  .aq-line [data-syntax="number"] {
+    color: var(--aq-code-number);
+  }
+  .aq-line :is([data-syntax="function"], [data-syntax="property"]) {
+    color: var(--aq-code-function);
+  }
+  .aq-line :is([data-syntax="type"], [data-syntax="tag"]) {
+    color: var(--aq-code-type);
+  }
+  .aq-line [data-syntax="comment"] {
+    color: var(--aq-code-comment);
+  }
+  .aq-line [data-syntax="addition"] {
+    color: var(--aq-success);
+  }
+  .aq-line [data-syntax="deletion"] {
+    color: var(--aq-danger);
+  }
+  @media (forced-colors: active) {
+    .aq-line[data-highlight] {
+      outline: 1px solid Highlight;
+    }
+  }
+  @media print {
+    .aq-snippet-actions,
+    .aq-snippet-tools:not(:has(.aq-snippet-name)) {
+      display: none;
+    }
+    .aq-line:has(.aq-ln) {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+  }
+}

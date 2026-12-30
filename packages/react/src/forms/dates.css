@@ -1,0 +1,234 @@
+/* Feature: dates */
+@layer aquarelle {
+  .aq-date-box .aq-input {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    /* Two dates that do not fit side by side stay apart, and off the edges. */
+    gap: var(--aq-space-2xs) var(--aq-space-xs);
+    padding-block: var(--aq-space-2xs);
+    font-variant-numeric: tabular-nums;
+  }
+  .aq-date {
+    display: inline-flex;
+    /* The numbers start where the words of other fields do. */
+    margin-inline: -2px;
+    white-space: pre;
+  }
+  .aq-date > [data-quiet] {
+    color: var(--input-placeholder-color);
+  }
+  /* The hidden copy gives the field the width of its text, in any language and with any digits. The field itself has a
+     width of its own in some browsers, so it lies on top. */
+  .aq-date-part {
+    position: relative;
+  }
+  .aq-date-part::after {
+    content: attr(data-text);
+    display: inline-block;
+    /* The centers of two parts are at least 24px apart, for a pointer that is not precise. */
+    min-inline-size: 1.36rem;
+    text-align: center;
+    visibility: hidden;
+  }
+  .aq-date-part::after,
+  .aq-date-part > input {
+    padding: 0 2px;
+  }
+  .aq-date-part > input {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    text-align: center;
+    border: 0;
+    border-radius: var(--aq-radius-xs);
+    background: none;
+    color: inherit;
+    font: inherit;
+    caret-color: transparent;
+    cursor: inherit;
+  }
+  .aq-date-part > input::placeholder {
+    color: var(--input-placeholder-color);
+    opacity: 1;
+  }
+  .aq-date-part > input:focus {
+    outline: none;
+    background: var(--aq-selection-bg);
+    color: var(--aq-selection-text);
+  }
+  .aq-date-part > input:focus::placeholder {
+    color: inherit;
+  }
+  .aq-date-part > input::selection {
+    background: none;
+    color: inherit;
+  }
+  .aq-date[data-invalid] {
+    margin-block-end: -1px;
+    border-block-end: 1px solid var(--aq-danger);
+  }
+  .aq-calendar-panel {
+    --aq-day: 2rem;
+    --aq-day-height: var(--aq-day);
+    padding: var(--aq-space-xs);
+    font-size: var(--aq-type-sm);
+    font-variant-numeric: tabular-nums;
+  }
+  .aq-calendar {
+    display: flex;
+    gap: var(--aq-space-md);
+  }
+  .aq-calendar > div {
+    inline-size: calc(7 * var(--aq-day));
+  }
+  .aq-calendar-head {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .aq-calendar-head > span {
+    display: flex;
+    flex: 1;
+  }
+  .aq-calendar-head > :last-child {
+    justify-content: end;
+  }
+  .aq-date-box button:disabled,
+  .aq-calendar-head :disabled {
+    background: none;
+  }
+  .aq-calendar-head [data-position="right"] {
+    margin-inline-start: 2px;
+  }
+  [dir="rtl"] .aq-date-chevron:not([data-to="down"]) {
+    scale: -1 1;
+  }
+  .aq-calendar table {
+    border-collapse: collapse;
+  }
+  .aq-calendar :is(th, td) {
+    inline-size: var(--aq-day);
+    block-size: var(--aq-day-height);
+    padding: 1px 0;
+    text-align: center;
+  }
+  .aq-calendar th {
+    color: var(--aq-text-muted);
+    font-size: var(--aq-type-xs);
+    font-weight: 400;
+  }
+  .aq-calendar td {
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
+    cursor: pointer;
+  }
+  .aq-calendar td > span,
+  .aq-calendar-choices > * {
+    display: grid;
+    place-content: center;
+    block-size: 100%;
+    border-radius: var(--aq-radius-control);
+  }
+  .aq-calendar td[data-outside] {
+    color: var(--aq-text-muted);
+  }
+  .aq-calendar td[aria-current]:not([data-outside]) > span {
+    position: relative;
+    font-weight: var(--aq-weight-strong);
+    &::after {
+      content: "";
+      position: absolute;
+      inset: auto calc(50% - 2px) 2px;
+      border: 2px solid;
+      border-radius: 50%;
+    }
+  }
+  /* The days between the ends form one bar in each week. The space above and below keeps the weeks apart. */
+  .aq-calendar td[data-span] {
+    background: var(--aq-accent-subtle) content-box;
+  }
+  .aq-calendar td[data-span]:is(:first-child, [data-span="start"]) {
+    border-start-start-radius: var(--aq-radius-control);
+    border-end-start-radius: var(--aq-radius-control);
+  }
+  .aq-calendar td[data-span]:is(:last-child, [data-span="end"]) {
+    border-start-end-radius: var(--aq-radius-control);
+    border-end-end-radius: var(--aq-radius-control);
+  }
+  @media (hover: hover) {
+    .aq-calendar td:hover > span,
+    .aq-calendar-choices > :hover {
+      background: var(--aq-surface-hover);
+    }
+    .aq-calendar td[data-span]:hover > span {
+      background: var(--aq-accent-subtle-hover);
+    }
+  }
+  .aq-calendar td[data-chosen] > span,
+  .aq-calendar-choices > [aria-selected="true"] {
+    background: var(--aq-accent-fill);
+    color: var(--aq-on-accent);
+  }
+  .aq-calendar :is(td, [role="option"])[aria-disabled] {
+    color: var(--aq-text-disabled);
+    cursor: not-allowed;
+    & > span {
+      background: none;
+    }
+  }
+  .aq-calendar td:focus-visible > span,
+  .aq-calendar-choices > :focus-visible {
+    position: relative;
+    outline: var(--aq-focus-width) solid var(--aq-focus);
+    outline-offset: 1px;
+  }
+  /* As high as the days it replaces. */
+  .aq-calendar-choices {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: var(--aq-day-height);
+    align-content: space-evenly;
+    block-size: calc(7 * var(--aq-day-height));
+    overflow-y: auto;
+    outline: none;
+    cursor: pointer;
+  }
+  .aq-calendar-choices[data-unit="year"] {
+    grid-template-columns: 1fr 1fr 1fr;
+    align-content: start;
+  }
+  .aq-calendar-choices > :focus-visible {
+    outline-offset: -2px;
+  }
+  @media (pointer: coarse) {
+    .aq-calendar-panel {
+      /* On the narrowest phones seven days share the width between the margins of the page. */
+      --aq-day: min(var(--aq-control-md), (100vw - 3.125rem) / 7);
+      --aq-day-height: var(--aq-control-md);
+    }
+  }
+  /* Both dates fit in one line here, with the larger text of a touch screen. */
+  @media (max-width: 22.5em) {
+    .aq-date-box .aq-input {
+      column-gap: var(--aq-space-2xs);
+    }
+  }
+  @media (forced-colors: active) {
+    .aq-calendar td[data-span] > span {
+      border-block: 1px solid Highlight;
+      border-radius: 0;
+    }
+    .aq-calendar td[data-chosen] > span,
+    .aq-calendar-choices > [aria-selected="true"],
+    .aq-date-part > input:focus {
+      forced-color-adjust: none;
+      background: Highlight;
+      color: HighlightText;
+    }
+    .aq-calendar [aria-disabled] {
+      color: GrayText;
+    }
+  }
+}

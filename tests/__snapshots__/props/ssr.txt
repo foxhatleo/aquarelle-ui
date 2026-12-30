@@ -1,0 +1,21 @@
+AppearanceScript
+  ({ nonce, ...choice }: InitialAppearance & { nonce?: string; }): Element
+
+appearanceScript
+  ({ appearance, defaultAppearance }?: InitialAppearance | undefined): string
+
+getDocumentProps
+  ({ appearance, defaultAppearance, direction, }?: (InitialAppearance & { direction?: "ltr" | "rtl"; }) | undefined): { readonly suppressHydrationWarning: true; readonly dir: "ltr" | "rtl"; readonly "data-mantine-color-scheme": "dark" | "light"; }
+
+highlightCode
+  (source: string, language: string | undefined): Promise<CodeToken[]>
+
+initialQuery
+  TableQuery
+
+queryRows
+  <T>(rows: readonly T[], columns: readonly Column<T>[], query: TableQuery, pageSize: number, { locale, matchAccents, }?: { locale?: string; matchAccents?: boolean; } | undefined): { rows: T[]; matches: readonly T[]; page: number; pages: number; total: number; }
+
+InitialAppearance (not exported)
+  | { appearance?: Appearance; defaultAppearance?: Appearance; } & Partial<Record<"appearance", never>> & Partial<Record<"defaultAppearance", Appearance>>
+  | { appearance?: Appearance; defaultAppearance?: Appearance; } & Record<"appearance", Appearance> & Partial<Record<"defaultAppearance", never>>

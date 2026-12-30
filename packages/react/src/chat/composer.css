@@ -1,0 +1,180 @@
+@layer aquarelle {
+  .aq-compose {
+    gap: var(--aq-space-sm);
+  }
+  .aq-compose output {
+    color: var(--aq-text-muted);
+    font-size: var(--aq-type-sm);
+    overflow-wrap: anywhere;
+  }
+  /* The field fills the box, so a click beside its text reaches it too. With its edge, a line of text and a small button
+     are as high as a medium control. */
+  .aq-prompt {
+    --aq-prompt-inset: calc(var(--aq-space-xs) - 1px);
+    /* An icon in a small button stands as far from the edge as the text. */
+    --aq-prompt-text: calc(var(--aq-prompt-inset) + (var(--aq-control-fixed-sm) - 1rem) / 2);
+    background: var(--aq-surface-raised);
+    border: 1px solid var(--aq-border-control);
+    border-radius: var(--aq-radius-panel);
+    box-shadow: var(--aq-shadow-sm);
+  }
+  /* Files are over the chat, and letting them go would add them. In dark a placeholder is too faint for this fill. */
+  .aq-prompt[data-over] {
+    background: var(--aq-accent-subtle);
+    --mantine-color-placeholder: var(--aq-text-muted);
+  }
+  .aq-files {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--aq-space-2xs);
+    margin: 0;
+    padding: var(--aq-prompt-inset) var(--aq-prompt-inset) 0;
+    /* An empty marker, because Safari stops calling this a list with none. */
+    list-style-type: "";
+  }
+  .aq-files > li {
+    display: flex;
+    align-items: center;
+    gap: var(--aq-space-2xs);
+    padding-inline-start: var(--aq-space-xs);
+    background: var(--aq-surface);
+    border: 1px solid var(--aq-border);
+    border-radius: var(--aq-radius-control);
+    font-size: var(--aq-type-sm);
+    line-height: var(--aq-leading-compact);
+    overflow-wrap: anywhere;
+  }
+  .aq-files svg {
+    flex: none;
+  }
+  /* A name of one line fits beside the button. Several lines need the space. */
+  .aq-files bdi {
+    padding-block: var(--aq-space-2xs);
+  }
+  .aq-prompt textarea.aq-input {
+    padding: calc((var(--aq-control-md) - 2px - 1lh) / 2) var(--aq-prompt-text);
+    font-size: var(--aq-type-md);
+    outline: none;
+    background: transparent;
+    border: none;
+    resize: none;
+    unicode-bidi: plaintext;
+  }
+  .aq-composer-actions {
+    gap: var(--aq-space-2xs);
+    padding: var(--aq-prompt-inset);
+  }
+  .aq-composer-actions > * {
+    max-inline-size: 100%;
+  }
+  .aq-composer-actions .aq-input {
+    --input-fz: var(--aq-type-sm);
+  }
+  .aq-prompt .aq-button {
+    font-size: var(--aq-type-sm);
+  }
+  .aq-send {
+    margin-inline-start: auto;
+  }
+  /* Share the row of the button, so a message moves nothing while there is room. */
+  .aq-composer-actions output {
+    flex: 1 1 10rem;
+    min-inline-size: 0;
+    margin-inline: calc(var(--aq-prompt-text) - var(--aq-prompt-inset)) var(--aq-space-2xs);
+  }
+  /* Controls have a row of their own, which stands close to the text. */
+  .aq-prompt:not([data-compact]) {
+    & textarea.aq-input {
+      padding-block-end: var(--aq-space-2xs);
+    }
+    & .aq-composer-actions {
+      padding-block-start: 0;
+    }
+  }
+  /* Without controls the button sits beside the text, and beside the last of several lines. A long status in a narrow
+     panel takes the button to a second row. */
+  .aq-prompt[data-compact] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    & > [aria-live] {
+      flex-basis: 100%;
+    }
+    & > :nth-last-child(2) {
+      flex: 1 1 6rem;
+    }
+    & textarea.aq-input {
+      padding-inline-end: 0;
+    }
+    & .aq-composer-actions {
+      flex-wrap: nowrap;
+      margin-inline-start: auto;
+    }
+    & output {
+      flex: 0 1 auto;
+      margin-inline-start: var(--aq-space-2xs);
+    }
+  }
+  @media (pointer: coarse) {
+    /* The box stays as low. A finger reaches the field up to its edge, and the small button in the space around it. The
+       class counts twice, so that this also applies above a row of controls. */
+    .aq-prompt.aq-prompt textarea.aq-input {
+      padding-block: calc((var(--aq-control-md) - 1lh) / 2);
+    }
+    .aq-prompt .aq-composer-actions {
+      padding: 0;
+    }
+    .aq-composer-actions output {
+      margin-inline-start: var(--aq-prompt-text);
+      padding-block: var(--aq-space-2xs);
+    }
+    /* Its wide area for taps is space enough, so a row with a model and an effort fits a narrow phone. */
+    .aq-composer-actions > [data-variant="subtle"] {
+      margin-inline-end: calc(-1 * var(--aq-space-2xs));
+    }
+    .aq-prompt .aq-send {
+      --aq-control-xs: var(--aq-control-fixed-sm);
+      min-inline-size: 0;
+      min-block-size: 0;
+      margin: calc((var(--aq-control-md) - var(--aq-control-fixed-sm)) / 2);
+      margin-inline-start: auto;
+      overflow: visible;
+    }
+    .aq-send::after {
+      content: "";
+      position: absolute;
+      inset: calc((var(--aq-control-fixed-sm) - var(--aq-control-md)) / 2 - 1px);
+    }
+  }
+  .aq-edit {
+    display: grid;
+    gap: var(--aq-space-xs);
+  }
+  /* In line with the text of the field. */
+  .aq-edit > :not(:first-child) {
+    margin-inline: var(--aq-prompt-text);
+  }
+  .aq-edit > .aq-chat-row {
+    margin-block-end: var(--aq-prompt-inset);
+    margin-inline-end: var(--aq-prompt-inset);
+  }
+  .aq-edit p {
+    flex: 1 1 10rem;
+    margin: 0;
+    color: var(--aq-text-muted);
+    font-size: var(--aq-type-sm);
+  }
+  /* One field at a time. The composer keeps its place, its draft and its announcements. */
+  .aq-history[data-editing] ~ .aq-compose {
+    visibility: hidden;
+  }
+  .aq-history[data-editing] ~ .aq-compose output {
+    visibility: visible;
+  }
+  @media print {
+    .aq-compose,
+    .aq-edit > .aq-chat-row {
+      display: none;
+    }
+  }
+}

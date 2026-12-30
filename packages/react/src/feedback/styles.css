@@ -1,0 +1,165 @@
+@layer aquarelle {
+  /* What went wrong inside a component. DataTable uses it too. */
+  .aq-message {
+    display: flex;
+    align-items: baseline;
+    gap: var(--aq-space-xs);
+    padding: var(--aq-space-sm);
+    border: 1px solid var(--aq-danger-border);
+    border-radius: var(--aq-radius-control);
+    background: var(--aq-danger-bg);
+    font-size: var(--aq-type-sm);
+    overflow-wrap: anywhere;
+  }
+  .aq-message > svg {
+    flex: none;
+    /* From the baseline to the middle of the first line, also beside a button. The margin adds no height. */
+    margin-block-start: -0.25rem;
+    translate: 0 0.22em;
+    color: var(--aq-danger);
+  }
+  .aq-message > div {
+    flex: 1;
+    min-inline-size: 0;
+  }
+  /* Status and buttons share a row, so the buttons stay put when the status changes. In a narrow dialog the reversed
+     wrapping puts the status below them. */
+  .aq-confirm-actions {
+    flex-wrap: wrap-reverse;
+  }
+  .aq-confirm-actions > .aq-confirm-status {
+    flex: 1 1 8rem;
+    align-content: center;
+    /* Two lines fit beside a button without making the row taller. */
+    min-block-size: 2.5rem;
+    margin-block: -0.125rem;
+    line-height: var(--aq-leading-compact);
+  }
+  /* A failure may be taller than the buttons, and its box starts at the same height. */
+  .aq-confirm-actions > .aq-message {
+    margin-block: 0;
+  }
+  .aq-confirm-actions > .aq-confirm-status:empty {
+    flex-basis: 0;
+  }
+  .aq-confirm-actions > :last-child {
+    align-self: flex-end;
+    margin-inline-start: auto;
+  }
+  .aq-notices {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--aq-space-xs);
+  }
+  /* Leave no gap in a stack. The list still takes focus when its last action goes away. */
+  .aq-notices:not([data-placement]):empty {
+    position: absolute;
+  }
+  .aq-notices[data-placement] {
+    position: fixed;
+    inset-block: auto 0;
+    inset-inline: auto 0;
+    inline-size: min(26rem, 100vw);
+    max-block-size: 100dvh;
+    padding: max(var(--aq-space-md), env(safe-area-inset-top)) max(var(--aq-space-md), env(safe-area-inset-right))
+      max(var(--aq-space-md), env(safe-area-inset-bottom)) max(var(--aq-space-md), env(safe-area-inset-left));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  /* Until the stack needs to scroll, the padding and gaps belong to the page below. */
+  .aq-notices[data-placement]:not([data-scrollable]) {
+    pointer-events: none;
+  }
+  .aq-notices[data-placement="top-end"] {
+    inset-block: 0 auto;
+  }
+  .aq-notices[data-placement]:empty {
+    padding: 0;
+  }
+  .aq-notices[data-placement] > li {
+    box-shadow: var(--aq-shadow-lg);
+    pointer-events: auto;
+  }
+  .aq-notices > li {
+    --aq-line: calc(var(--aq-type-sm) * var(--aq-leading-body));
+    display: flex;
+    align-items: start;
+    gap: var(--aq-space-xs);
+    padding: var(--aq-space-sm);
+    border: 1px solid var(--aq-border);
+    border-radius: var(--aq-radius-control);
+    background: var(--aq-surface-raised);
+    overflow-wrap: anywhere;
+  }
+  /* An action moves below the message when both do not fit in one row. */
+  .aq-notices > li > div {
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    gap: var(--aq-space-xs);
+    min-inline-size: 0;
+  }
+  .aq-notices > li > div > .aq-status {
+    flex: 1 1 8rem;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    gap: var(--aq-space-xs);
+    line-height: var(--aq-leading-body);
+  }
+  /* The action has the lines of the message, on touch too. When it moves below, its label starts where the words do. */
+  .aq-notices > li > div > .aq-button {
+    min-inline-size: 0;
+    margin-block: calc(-1 * var(--aq-flush-y));
+    /* A finger needs all of the space before the cross. */
+    margin-inline: calc(1.5rem - var(--aq-flush-x)) 0;
+    line-height: var(--aq-line);
+  }
+  /* The cross is taller than a line, but shows no box at rest. The 44px around it that answer a tap end at the edge. */
+  .aq-notices > li > .aq-close {
+    margin-block: calc((var(--aq-line) - var(--cb-size)) / 2);
+    margin-inline-end: -0.3125rem;
+  }
+  .aq-notices > li > div > .aq-status > span {
+    color: var(--aq-text);
+    font-weight: 400;
+  }
+  .aq-notices .aq-notices-empty {
+    color: var(--aq-text-muted);
+    display: block;
+    padding: var(--aq-space-2xs);
+    border: 0;
+    background: transparent;
+    font-size: var(--aq-type-sm);
+  }
+  .aq-notices:focus-visible {
+    outline-offset: var(--aq-focus-offset);
+    border-radius: var(--aq-radius-control);
+    outline: var(--aq-focus-width) solid var(--aq-focus);
+  }
+  /* A floating list reaches the edges of the screen, and a dialog dims what is behind it. */
+  .aq-notices[data-placement]:focus-visible {
+    outline-offset: -4px;
+    box-shadow: inset 0 0 0 6px var(--aq-surface-raised);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .aq-notices > li {
+      transition: opacity var(--aq-motion-fast) var(--aq-motion-ease);
+    }
+    @starting-style {
+      .aq-notices > li {
+        opacity: 0;
+      }
+    }
+  }
+  /* A fixed notice would print over the text, and again on every page. */
+  @media print {
+    .aq-notices[data-placement] {
+      display: none;
+    }
+  }
+}

@@ -1,0 +1,70 @@
+CodeBlockProps
+  defaultWrap?: boolean
+  filename?: string
+  highlight?: boolean
+  highlightLines?: readonly number[]
+  labels?: CodeLabels
+  language?: string
+  lineNumbers?: boolean
+  onWrapChange?: ((wrap: boolean) => void)
+  ref?: Ref<HTMLDivElement>
+  showWrapControl?: boolean
+  source: string
+  startLine?: number
+  tokens?: readonly CodeToken[]
+  wrap?: boolean
+
+CodeLabels
+  copied?: string
+  copy?: string
+  copySample?: ((sample: string, copy: string) => string)
+  directionWarning?: string
+  failed?: string
+  region?: string
+  wrap?: string
+
+CodeTabsProps
+  defaultValue?: string
+  files: readonly (CodeBlockProps & { filename: string; })[]
+  label: string
+  onChange?: ((filename: string) => void)
+  ref?: Ref<HTMLDivElement>
+  value?: string
+
+CodeToken
+  text: string
+  tone?: "addition" | "comment" | "deletion" | "function" | "keyword" | "number" | "plain" | "property" | "string" | "tag" | "type"
+
+DiffViewerProps
+  defaultWrap?: boolean
+  filename?: string
+  highlightLines?: readonly number[]
+  labels?: CodeLabels
+  language?: string
+  lineNumbers?: boolean
+  onWrapChange?: ((wrap: boolean) => void)
+  ref?: Ref<HTMLDivElement>
+  showWrapControl?: boolean
+  source: string
+  startLine?: number
+  wrap?: boolean
+
+LogViewerLabels
+  copy?: string
+  copyVisible?: string
+  range?: ((visible: number, total: number) => string)
+  region?: string
+
+LogViewerProps
+  defaultWrap?: boolean
+  filename?: string
+  highlightLines?: readonly number[]
+  labels?: (CodeLabels & LogViewerLabels)
+  language?: string
+  limit?: number
+  lineNumbers?: boolean
+  lines: readonly string[]
+  onWrapChange?: ((wrap: boolean) => void)
+  ref?: Ref<HTMLDivElement>
+  showWrapControl?: boolean
+  wrap?: boolean

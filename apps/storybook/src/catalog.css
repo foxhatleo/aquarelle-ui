@@ -1,0 +1,393 @@
+body.sb-show-main {
+  --catalog-gutter: clamp(var(--aq-space-md), 5vw, var(--aq-space-xl));
+  margin: 0;
+  color: var(--aq-text);
+  background: var(--aq-bg);
+  font-family: var(--aq-font-sans);
+}
+.sample-plate,
+.full-plate {
+  margin-inline: auto;
+  max-width: 78rem;
+}
+.full-plate:has(> .aq-shell) {
+  max-width: none;
+}
+.sample-plate {
+  padding: var(--catalog-gutter);
+}
+.chapter {
+  max-inline-size: var(--aq-measure-page);
+  margin-inline: auto;
+}
+.chapter[data-measure="column"] {
+  max-inline-size: var(--aq-measure-column);
+}
+.chapter > .aq-guide {
+  margin-inline: 0;
+}
+/* A guide of the repository keeps its text narrow and gives its tables the whole page. */
+.project-guide {
+  container-type: inline-size;
+}
+.project-guide h1 {
+  margin-block: var(--aq-space-sm) var(--aq-space-md);
+}
+.project-guide :not(li) > .aq-scroll-region:has(> div > table) {
+  inline-size: 100cqi;
+  max-inline-size: none;
+}
+/* A name broken at its hyphen reads like two. The region around the table scrolls when the names need more room. */
+.project-guide :is(th, td) code {
+  white-space: nowrap;
+}
+.form-example {
+  max-inline-size: var(--aq-measure-form);
+  margin-inline: auto;
+}
+.chapter > h1 {
+  margin-block: var(--aq-space-sm) var(--aq-space-xs);
+}
+/* What a page says is set like an article, also in the line below the title and in a tip. What people use is interface
+   text. */
+.lede {
+  margin: 0 0 var(--aq-space-lg);
+  text-wrap: pretty;
+}
+.plate {
+  border: 1px solid var(--aq-border);
+  padding: var(--aq-space-md);
+  background: var(--aq-surface-raised);
+  border-radius: var(--aq-radius-panel);
+  min-width: 0;
+}
+.plate + .plate {
+  margin-block-start: var(--aq-space-lg);
+}
+.plate + .aq-prose:not(.hint),
+.example + .aq-prose,
+.aq-prose:not(.lede, .hint) + .plate {
+  margin-block-start: var(--aq-space-xl);
+}
+.plate > :is(h2, h3) {
+  margin-block-end: var(--aq-space-xs);
+}
+.plate > :is(.hint, .motion-list) {
+  margin-block: var(--aq-space-sm);
+}
+.plate > p:last-child {
+  margin-bottom: 0;
+}
+.specimen {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: var(--aq-space-lg);
+}
+.example {
+  margin-block-start: var(--aq-space-md);
+}
+.example > summary {
+  cursor: pointer;
+  font-size: var(--aq-type-sm);
+  color: var(--aq-accent);
+  padding-block: var(--aq-space-xs);
+}
+.hint {
+  margin-block: var(--aq-space-md);
+}
+.welcome {
+  padding: clamp(var(--aq-space-md), 5vw, var(--aq-space-2xl));
+  max-width: 72rem;
+  margin: auto;
+}
+.hero {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1.2fr 1fr;
+  gap: var(--aq-space-xl);
+  margin-block-end: clamp(var(--aq-space-lg), 5vw, var(--aq-space-2xl));
+}
+.hero h1 {
+  font-family: var(--aq-font-serif);
+  font-size: clamp(3rem, 8vw, 6.5rem);
+  letter-spacing: -0.058em;
+  font-weight: 500;
+  line-height: 1;
+  margin: 0 0 var(--aq-space-md);
+}
+.hero p {
+  max-width: 39ch;
+  margin: 0 0 var(--aq-space-lg);
+  text-wrap: pretty;
+}
+.hero > svg {
+  width: 100%;
+  display: block;
+}
+.component-list {
+  list-style: none;
+  margin: var(--aq-space-xs) 0 0;
+  padding: 0;
+}
+.component-list > li {
+  display: grid;
+  grid-template-columns: 12rem minmax(0, 1fr);
+  gap: var(--aq-space-2xs) var(--aq-space-md);
+  padding-block: var(--aq-space-sm);
+  border-block-start: 1px solid var(--aq-border);
+}
+.grid-swatches {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: var(--aq-space-2xs);
+  flex: 1;
+}
+.swatch {
+  border-radius: var(--aq-radius-xs);
+  min-height: var(--aq-control-sm);
+  border: 1px solid color-mix(in srgb, var(--aq-text) 14%, transparent);
+}
+.ramp {
+  padding: var(--aq-space-2xs);
+  border-radius: var(--aq-radius-sm);
+  display: flex;
+  gap: var(--aq-space-md);
+  align-items: center;
+}
+.ramp > :first-child {
+  width: 5.5rem;
+  text-align: start;
+  text-transform: capitalize;
+  flex-shrink: 0;
+}
+.elevation {
+  padding: var(--aq-space-lg);
+  background: var(--aq-surface);
+  border-radius: var(--aq-radius-panel);
+}
+.elevation .scale-tile {
+  border-radius: var(--aq-radius-md);
+  border-color: transparent;
+}
+.role-list {
+  list-style: none;
+  margin: var(--aq-space-xs) 0 0;
+  padding: 0;
+}
+.role-list > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) repeat(2, minmax(0, 9rem));
+  gap: var(--aq-space-xs) var(--aq-space-md);
+  padding-block: var(--aq-space-md);
+  border-block-start: 1px solid var(--aq-border);
+}
+@media (max-width: 42rem) {
+  .role-list > li {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .role-list > li > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+.role-sample {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--aq-space-xs) var(--aq-space-sm);
+  margin-block-end: var(--aq-space-2xs);
+  border: 1px solid color-mix(in srgb, var(--aq-text) 14%, transparent);
+  border-radius: var(--aq-radius-control);
+  font-size: var(--aq-type-sm);
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+}
+.role-sample[data-edge] {
+  border-width: 2px;
+}
+.token-table {
+  min-inline-size: 42rem;
+  /* Hidden labels are positioned. Keep them inside the region that scrolls. */
+  position: relative;
+}
+.token-table th[scope="row"] {
+  inline-size: 42%;
+  font-weight: inherit;
+}
+.token-shape {
+  display: block;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  border: 1px solid var(--aq-border-control);
+  background: var(--aq-surface-raised);
+}
+.token-word {
+  line-height: 1;
+}
+.token-name {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--aq-space-xs);
+  font-size: var(--aq-type-sm);
+  color: var(--aq-text-muted);
+}
+.token-name > code {
+  color: var(--aq-text);
+  font-weight: 550;
+}
+/* The dashes of a variable stay in front of its name in right-to-left text. */
+code.aq-identifier {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+/* These show colors, so a contrast theme must not replace them. */
+.swatch,
+.sample-color,
+.role-sample,
+.token-shape {
+  forced-color-adjust: none;
+}
+.token-reference {
+  max-inline-size: var(--aq-measure-column);
+}
+.token-reference thead th:first-child {
+  width: 50%;
+}
+.token-reference td > code {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-size: inherit;
+  font-weight: 550;
+}
+.scale-tile {
+  overflow-wrap: anywhere;
+  padding: var(--aq-space-md);
+  background: var(--aq-surface-raised);
+  border: 1px solid var(--aq-border);
+  font: var(--aq-type-sm)/var(--aq-leading-body) var(--aq-font-mono);
+}
+@media (max-width: 42rem) {
+  .component-list > li,
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .hero > svg {
+    max-width: 15rem;
+    margin: auto;
+  }
+  .ramp {
+    gap: var(--aq-space-2xs);
+  }
+  .grid-swatches {
+    gap: calc(var(--aq-space-2xs) / 2);
+  }
+  .ramp > :first-child {
+    width: 5.4rem;
+  }
+}
+.motion-list {
+  list-style: none;
+  margin: var(--aq-space-md) 0 0;
+  padding: 0;
+}
+.motion-list > li {
+  padding-block: var(--aq-space-md);
+  border-block-start: 1px solid var(--aq-border);
+}
+.motion-list > li:last-child {
+  padding-block-end: 0;
+}
+.motion-track {
+  position: relative;
+  block-size: 1.25rem;
+  margin-block: var(--aq-space-sm);
+  border-radius: 1rem;
+  background: var(--aq-surface-hover);
+}
+.motion-track > span {
+  position: absolute;
+  inset-inline-start: 0;
+  inline-size: 1.25rem;
+  block-size: 100%;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: var(--aq-accent-fill);
+}
+[data-moved] > li > .motion-track > span {
+  inset-inline-start: calc(100% - 1.25rem);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .motion-list:not([data-still]) .motion-track > span {
+    transition: inset-inline-start var(--time) var(--aq-motion-ease);
+  }
+}
+.motion-curve {
+  flex: none;
+  inline-size: 9rem;
+  fill: none;
+}
+.motion-notes {
+  flex: 1 1 18rem;
+}
+
+.ramp[aria-hidden] {
+  color: var(--aq-text-muted);
+  font: var(--aq-type-xs)/var(--aq-leading-compact) var(--aq-font-sans);
+  font-variant-numeric: tabular-nums;
+}
+.ramp[aria-hidden] .grid-swatches {
+  text-align: center;
+}
+.sample-color {
+  height: var(--aq-control-md);
+  border-radius: var(--aq-radius-sm);
+  border: 1px solid var(--aq-border);
+}
+.aq-prose:not(.hint, .lede) + .example {
+  margin-block-start: var(--aq-space-xl);
+}
+.example + .example {
+  margin-block-start: 0;
+}
+
+button.ramp > :first-child {
+  display: flex;
+  align-items: center;
+  gap: var(--aq-space-2xs);
+  color: var(--aq-text);
+  font-size: var(--aq-type-sm);
+}
+button.ramp > :first-child::before {
+  content: "";
+  width: 0.85rem;
+  height: 0.85rem;
+  flex: none;
+  border: 1px solid var(--aq-border-control);
+  border-radius: 50%;
+}
+button.ramp[aria-pressed="true"] {
+  background: var(--aq-surface);
+  font-weight: 650;
+}
+button.ramp[aria-pressed="true"] > :first-child::before {
+  border: 0.27rem solid var(--aq-accent);
+}
+button.ramp:hover > :first-child {
+  text-decoration: underline;
+}
+
+/* Match the width to the task. Wide layout and data examples use the entire canvas. */
+.sample-plate:is([data-group="Inputs"], [data-group="Forms"], [data-group="Feedback"]) {
+  max-inline-size: calc(var(--aq-measure-form) + 2 * var(--catalog-gutter));
+}
+.sample-plate:is([data-group="Conversation"], [data-group="Code"], [data-group="Typography and reading"]) {
+  max-inline-size: calc(var(--aq-measure-column) + 2 * var(--catalog-gutter));
+}
+/* The pages in Reading and review stand alone, like the default. */
+.sample-plate[data-section="Workflows"]:not([data-group="Reading and review"]) {
+  --catalog-gutter: clamp(var(--aq-space-sm), 4vw, var(--aq-space-lg));
+}
+.sample-plate[data-section="Workflows"] .lede {
+  margin-bottom: var(--aq-space-md);
+}
+.conversation-example {
+  padding-block: var(--aq-space-sm);
+}

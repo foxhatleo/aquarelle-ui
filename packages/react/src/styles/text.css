@@ -1,0 +1,15 @@
+@layer aquarelle {
+  /* Where plain interface text gets its size. Text and List take the same step in the theme. */
+  body,
+  .aq-choice-card,
+  :host,
+  .aq-accordion-control,
+  .aq-plain-button {
+    font-size: var(--aq-type-sm);
+  }
+  /* A link is as large as the text around it, also in an article or a title. */
+  .aq-anchor[data-size="inherit"] {
+    font-size: inherit;
+    line-height: inherit;
+  }
+}

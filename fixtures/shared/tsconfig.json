@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2025", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "noUncheckedSideEffectImports": true,
+    "skipLibCheck": false,
+    "verbatimModuleSyntax": true,
+    "jsx": "react-jsx",
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "outDir": "types",
+    "rootDir": ".",
+    "types": ["react", "react-dom", "node"]
+  },
+  "include": ["*.ts", "*.tsx", "*.d.ts", "app/**/*.tsx"]
+}

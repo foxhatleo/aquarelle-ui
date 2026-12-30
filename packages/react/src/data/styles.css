@@ -1,0 +1,214 @@
+@layer aquarelle {
+  /* A column, because a sticky grid item cannot leave its own row. */
+  .aq-collection {
+    display: flex;
+    flex-direction: column;
+    gap: var(--aq-space-sm);
+  }
+  .aq-toolbar > * {
+    min-inline-size: 0;
+  }
+  .aq-toolbar > :first-child {
+    flex: 1 1 16rem;
+    max-inline-size: 24rem;
+  }
+  :is(.aq-toolbar, .aq-collection) output {
+    font-size: var(--aq-type-sm);
+  }
+  :is(.aq-toolbar, .aq-collection-head) > output {
+    color: var(--aq-text-muted);
+  }
+  /* The title and the count sit above the scrolling region, so both stay in view. */
+  .aq-collection-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--aq-space-2xs) var(--aq-space-sm);
+  }
+  .aq-collection-head > .aq-table-caption {
+    flex: 1 1 9rem;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  /* Short counts share one width, so a new one does not move the title. */
+  .aq-collection-head > output {
+    margin-inline-start: auto;
+    min-inline-size: 7rem;
+    max-inline-size: 100%;
+    text-align: end;
+    overflow-wrap: anywhere;
+  }
+  .aq-collection output:empty {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  /* The collection separates its rows. Its parent owns the outside space, even when a message comes last. */
+  .aq-collection-message,
+  .aq-bulk {
+    overflow-wrap: anywhere;
+  }
+  .aq-collection-message {
+    color: var(--aq-text-muted);
+  }
+  /* This mode shows the edge of Clear search, which otherwise keeps its words apart from the message. */
+  @media (forced-colors: active) {
+    .aq-collection-message > .aq-button {
+      margin-inline-start: var(--aq-space-2xs);
+    }
+  }
+  .aq-bulk {
+    border-block-start: 1px solid var(--aq-border);
+    padding-block-start: var(--aq-space-sm);
+    font-size: var(--aq-type-sm);
+  }
+  /* A fixed basis keeps wrapping independent of the count. */
+  .aq-bulk > output {
+    flex: 1 1 12rem;
+  }
+  .aq-bulk-actions[inert] {
+    opacity: 0.5;
+  }
+  /* The actions follow the rows into view, except in a short window, where they would cover too many of them. */
+  @media screen and (min-height: 30rem) {
+    .aq-bulk[data-active] {
+      position: sticky;
+      /* A fractional height would otherwise leave a line of the rows below it. */
+      inset-block-end: -1px;
+      /* The raised bar can sit against the viewport. Leave room for a focus ring below its controls. */
+      padding-block-end: var(--aq-space-sm);
+      z-index: 1;
+      background: var(--aq-surface-raised);
+      box-shadow: var(--aq-shadow-md);
+    }
+    /* Keep controls that the keyboard reaches clear of the actions, also when choosing a row is about to show them. */
+    .aq-collection:not([data-pointer]):has(> .aq-bulk) > :not(.aq-bulk) :is(a, button, input) {
+      scroll-margin-block-end: 10rem;
+    }
+  }
+  /* Select all fills the line that Clear selection leaves it. With large text that is a line of its own. A fixed basis
+     decides that, so a new number moves neither button. */
+  @media (max-width: 30rem) {
+    .aq-bulk > :first-child {
+      align-items: stretch;
+      inline-size: 100%;
+    }
+    /* Large text needs the room of the sides for its longest word. */
+    .aq-bulk > :first-child > .aq-button {
+      padding-inline: min(var(--button-padding-x), 8%);
+    }
+    .aq-bulk > :first-child > .aq-button + .aq-button {
+      flex: 1 1 6rem;
+      min-inline-size: 0;
+    }
+    .aq-bulk-actions {
+      flex: 1 0 100%;
+    }
+    .aq-bulk-actions > * {
+      flex: 1 1 auto;
+    }
+  }
+  .aq-collection table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .aq-collection :is(th, td) {
+    text-align: start;
+    padding: var(--aq-space-sm);
+    border-block-end: 1px solid var(--aq-border);
+  }
+  /* Digits run from left to right in Arabic and Hebrew too, so they line up on the right in both directions. */
+  .aq-collection :is(th, td)[data-align] {
+    text-align: right;
+  }
+  .aq-collection :is(th, td)[data-nowrap] {
+    white-space: nowrap;
+  }
+  .aq-collection tbody th {
+    font-weight: inherit;
+  }
+  .aq-collection .aq-select-column {
+    width: 1%;
+    /* The column is as wide as the area around the box that answers a finger. */
+    @media (pointer: coarse) {
+      padding-inline: calc((var(--aq-control-md) - 1.125rem) / 2);
+    }
+  }
+  /* Chinese and Japanese can break after any character, so a column without a floor shrinks to one character. */
+  .aq-collection thead th:not(.aq-select-column) {
+    min-inline-size: 6rem;
+  }
+  .aq-collection thead th {
+    position: relative;
+  }
+  .aq-collection thead button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--aq-space-2xs);
+    font: inherit;
+    text-align: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    min-height: var(--aq-control-fixed-sm);
+    padding: 0;
+    outline: none;
+  }
+  /* The whole cell sorts, whatever height the headers beside it give it. */
+  .aq-collection thead button::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .aq-collection thead button:focus-visible::after {
+    outline: var(--aq-focus-width) solid var(--aq-focus);
+    outline-offset: -2px;
+  }
+  @media (hover: hover) {
+    .aq-collection thead th:has(> button:hover) {
+      background: var(--aq-surface-hover);
+    }
+  }
+  .aq-collection thead button svg {
+    flex: none;
+  }
+  .aq-collection thead button svg:not([data-sorted]) {
+    color: var(--aq-text-muted);
+  }
+  /* The label then lines up with the figures below it. The direction is inherited, so the nearest one decides. */
+  .aq-collection thead [data-align] button {
+    flex-direction: var(--aq-figure-header, row-reverse);
+  }
+  [dir="ltr"] {
+    --aq-figure-header: row-reverse;
+  }
+  [dir="rtl"] {
+    --aq-figure-header: row;
+  }
+  .aq-collection [data-stale] > tr:not([data-selected]) {
+    color: var(--aq-text-muted);
+  }
+  .aq-collection .aq-choice[aria-disabled="true"] {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+  .aq-collection tr[data-selected] {
+    background: var(--aq-accent-subtle);
+  }
+  /* Helps the eye along a wide row. A chosen one keeps its fill. */
+  @media (hover: hover) {
+    .aq-collection tbody tr:not([data-selected], [aria-hidden]):hover {
+      background: var(--aq-surface-hover);
+    }
+  }
+  @media print {
+    .aq-collection tr[data-selected] {
+      print-color-adjust: exact;
+    }
+    /* A checkbox never breaks, so it needs none of the room that a printed table keeps for its values. */
+    .aq-collection .aq-table .aq-select-column::before,
+    .aq-collection .aq-table .aq-select-column::after {
+      content: none;
+    }
+  }
+}

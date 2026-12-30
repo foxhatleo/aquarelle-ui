@@ -1,0 +1,815 @@
+AccordionControlProps
+  without __size, __vars, color, mod, styles, variant, vars, 29 style props
+
+AccordionItemProps
+  without __size, __vars, color, mod, styles, variant, vars, 29 style props
+
+AccordionPanelProps
+  without __size, __vars, color, mod, styles, variant, vars, 29 style props
+
+AccordionProps
+  without __size, __vars, attributes, chevronIconSize, chevronSize, color, mod, radius, styles, transitionDuration, unstyled, vars, 29 style props
+
+ActionIconGroupProps
+  without __size, __vars, attributes, borderWidth, color, mod, styles, unstyled, variant, vars, 29 style props
+
+ActionIconProps
+  color?: "danger" | "info" | "neutral" | "success" | "warning"
+  without __size, __staticSelector, __vars, attributes, autoContrast, gradient, mod, radius, styles, unstyled, vars, 29 style props
+
+AlertProps
+  color?: "danger" | "info" | "neutral" | "success" | "warning"
+  defaultVisible?: boolean
+  onVisibleChange?: ((next: boolean) => void)
+  visible?: boolean
+  without __size, __vars, attributes, autoContrast, mod, radius, styles, unstyled, vars, 29 style props
+
+AnchorProps
+  bd?: StyleProp<LineStyle>
+  bg?: StyleProp<SurfaceColor>
+  c?: StyleProp<TextColor>
+  without __size, __staticSelector, __vars, attributes, gradient, mod, styles, unstyled, variant, vars
+
+Appearance
+  "system" | Scheme
+
+AquarelleProviderProps
+  accent?: "amber" | "aqua" | "clay" | "coral" | "indigo" | "iris" | "jade" | "lagoon" | "olive" | "plum" | "rose" | "sage" | Palette
+  appearance?: "dark" | "light" | "system"
+  children: ReactNode
+  colors?: Partial<Record<Scheme, Partial<Record<"accent" | "accent-fill" | "accent-fill-hover" | "accent-fill-pressed" | "accent-strong" | "accent-subtle" | "accent-subtle-hover" | "bg" | "border" | "border-control" | "code-bg" | "code-comment" | "code-function" | "code-keyword" | "code-number" | "code-string" | "code-type" | "danger" | "danger-bg" | "danger-border" | "focus" | "info" | "info-bg" | "info-border" | "neutral" | "neutral-bg" | "neutral-border" | "on-accent" | "on-accent-subtle" | "selection-bg" | "selection-text" | "success" | "success-bg" | "success-border" | "surface" | "surface-hover" | "surface-pressed" | "surface-raised" | "text" | "text-disabled" | "text-inverse" | "text-muted" | "text-placeholder" | "warning" | "warning-bg" | "warning-border", string>>>>
+  defaultAppearance?: Appearance
+  direction?: "ltr" | "rtl"
+  extendTheme?: Omit<PartialObjectDeep<MantineTheme, { recurseIntoArrays: false; allowUndefinedInNonTupleArrays: false; }>, "black" | "breakpoints" | "colors" | "defaultRadius" | "focusClassName" | "fontFamily" | "fontFamilyMonospace" | "fontSizes" | "headings" | "primaryColor" | "primaryShade" | "radius" | "shadows" | "spacing" | "variantColorResolver" | "white">
+  fonts?.mono?: string
+  fonts?.sans?: string
+  fonts?.serif?: string
+  labels?: Labels
+  locale?: string
+  nonce?: string
+  onAppearanceChange?: ((next: Appearance) => void)
+  radius?: "lg" | "md" | "sm" | "xl" | "xs"
+
+AspectRatioProps
+  bd?: StyleProp<LineStyle>
+  bg?: StyleProp<SurfaceColor>
+  c?: StyleProp<TextColor>
+  without __size, __vars, attributes, color, mod, styles, unstyled, variant, vars
+
+AutocompleteProps
+  without __bottomSection, __bottomSectionProps, __clearSection, __clearSectionMode, __clearable, __defaultRightSection, __size, __vars, attributes, children, color, dangerouslySetInnerHTML, mod, radius, styles, unstyled, vars, 29 style props
+
+AvatarGroupProps
+  without __size, __vars, attributes, color, mod, styles, unstyled, variant, vars, 29 style props
+
+AvatarProps
+  color?: "amber" | "aqua" | "clay" | "coral" | "danger" | "indigo" | "info" | "initials" | "iris" | "jade" | "lagoon" | "neutral" | "olive" | "plum" | "rose" | "sage" | "success" | "warning"
+  without __size, __vars, allowedInitialsColors, attributes, autoContrast, gradient, mod, radius, styles, unstyled, vars, 29 style props
+
+BackgroundImageProps
+  without __size, __vars, attributes, mod, radius, styles, unstyled, variant, vars, 29 style props
+
+BadgeProps
+  color?: "amber" | "aqua" | "clay" | "coral" | "danger" | "indigo" | "info" | "iris" | "jade" | "lagoon" | "neutral" | "olive" | "plum" | "rose" | "sage" | "success" | "warning"
+  without __size, __vars, attributes, autoContrast, gradient, mod, radius, styles, unstyled, vars, 29 style props
+
+BlockquoteProps
+  without __size, __vars, attributes, color, iconSize, mod, radius, styles, unstyled, variant, vars, 29 style props
+
+BoxProps
+  bd?: StyleProp<LineStyle>
+  bg?: StyleProp<SurfaceColor>
+  c?: StyleProp<TextColor>
+  without __size, __vars, mod
+
+BreadcrumbsProps
+  without __size, __vars, attributes, color, mod, separatorMargin, styles, unstyled, variant, vars, 29 style props
+
+BurgerProps
+  defaultOpened?: boolean
+  onOpenedChange?: ((next: boolean) => void)
+  opened?: boolean
+  without __size, __vars, attributes, color, lineSize, mod, styles, transitionDuration, transitionTimingFunction, unstyled, variant, vars, 29 style props
+
+ButtonGroupProps
+  without __size, __vars, attributes, borderWidth, mod, styles, unstyled, variant, vars, 29 style props
+
+ButtonProps
+  color?: "danger" | "info" | "neutral" | "success" | "warning"
+  without __size, __vars, attributes, autoContrast, gradient, mod, radius, styles, unstyled, vars, 29 style props
+
+CardProps
+  without __size, __vars, attributes, mod, radius, shadow, styles, unstyled, variant, vars, 29 style props
+
+CardSectionProps
+  bd?: StyleProp<LineStyle>
+  bg?: StyleProp<SurfaceColor>
+  c?: StyleProp<TextColor>
+  without __size, __vars, mod, styles, variant, vars
+
+CenterProps
+  bd?: StyleProp<LineStyle>
+  bg?: StyleProp<SurfaceColor>
+  c?: StyleProp<TextColor>
+  without __size, __vars, attributes, mod, styles, unstyled, variant, vars
+
+CheckboxGroupProps
+  without __size, __staticSelector, __stylesApiProps, __vars, attributes, color, mod, styles, unstyled, variant, vars, 29 style props
+
+CheckboxProps
+  color?: "amber" | "aqua" | "clay" | "coral" | "danger" | "indigo" | "info" | "iris" | "jade" | "lagoon" | "neutral" | "olive" | "plum" | "rose" | "sage" | "success" | "warning"
+  without __size, __vars, attributes, autoContrast, dangerouslySetInnerHTML, iconColor, mod, radius, styles, unstyled, vars, 29 style props
+
+ChipGroupProps
+
+ChipProps
+  color?: "amber" | "aqua" | "clay" | "coral" | "danger" | "indigo" | "info" | "iris" | "jade" | "lagoon" | "neutral" | "olive" | "plum" | "rose" | "sage" | "success" | "warning"
+  without __size, __vars, attributes, autoContrast, dangerouslySetInnerHTML, mod, radius, styles, unstyled, vars, 29 style props
+
+CloseButtonProps
+  without __size, __staticSelector, __vars, attributes, iconSize, mod, radius, styles, unstyled, vars, 29 style props
+
+CodeProps
+  without __size, __vars, attributes, color, mod, styles, unstyled, variant, vars, 29 style props
+
+ColorInputProps
+  defaultDropdownOpened?: boolean
+  dropdownOpened?: boolean
+  onDropdownChange?: ((next: boolean) => void)
+  withPickerDialog?: boolean
+  without __bottomSection, __bottomSectionProps, __clearSection, __clearSectionMode, __clearable, __defaultRightSection, __size, __vars, attributes, children, color, dangerouslySetInnerHTML, mod, radius, styles, unstyled, vars, 29 style props
+
+ComboboxProps
+  without __staticSelector, arrowOffset, arrowPosition, arrowRadius, arrowSize, attributes, dropdownPadding, radius, shadow, styles, transitionProps, unstyled, variant, vars, withArrow
+
+CompleteLabels
+  alpha: string
+  appShell.navigation: string
+  appShell.skip: string
+  asyncChoice.clear: string
+  asyncChoice.count: (shown: number, total: number) => string
+  asyncChoice.failure: string
+  asyncChoice.loading: string
+  asyncChoice.more: string
+  asyncChoice.noMatches: string
+  asyncChoice.required: string
+  asyncChoice.retry: string
+  asyncChoice.search: string
+  asyncChoice.selected: (name: string) => string
+  asyncChoice.unavailable: string
+  chat.approve: string
+  chat.approveTool: (name: string, approve: string) => string
+  chat.approved: string
+  chat.assistant: string
+  chat.attachments: string
+  chat.awaiting: string
+  chat.busy: string
+  chat.cancel: string
+  chat.complete: string
+  chat.copied: string
+  chat.copy: string
+  chat.copyFailed: string
+  chat.deny: string
+  chat.denyTool: (name: string, deny: string) => string
+  chat.edit: string
+  chat.editReplaces: string
+  chat.empty: string
+  chat.failed: string | ((error: unknown) => string)
+  chat.interrupted: string
+  chat.latest: string
+  chat.newContent: string
+  chat.newTab: string
+  chat.placeholder: string
+  chat.prompt: string
+  chat.reasoning: string
+  chat.regenerate: string
+  chat.removeFile: (name: string) => string
+  chat.restore: string
+  chat.retry: string
+  chat.send: string
+  chat.sending: string
+  chat.stop: string
+  chat.stopped: string
+  chat.streaming: string
+  chat.submitting: string
+  chat.tools.awaiting: string
+  chat.tools.denied: string
+  chat.tools.failed: string
+  chat.tools.pending: string
+  chat.tools.stopped: string
+  chat.tools.success: string
+  chat.transcript: string
+  chat.unanswered: string
+  chat.user: string
+  chat.wrongType: (names: string) => string
+  close: string
+  codeBlock.copied: string
+  codeBlock.copy: string
+  codeBlock.copySample: (sample: string, copy: string) => string
+  codeBlock.directionWarning: string
+  codeBlock.failed: string
+  codeBlock.region: string
+  codeBlock.wrap: string
+  colorInput.after: string
+  colorInput.apply: string
+  colorInput.before: string
+  colorInput.blue: string
+  colorInput.cancel: string
+  colorInput.changed: (color: string) => string
+  colorInput.green: string
+  colorInput.hex: string
+  colorInput.hsl: string
+  colorInput.lightness: string
+  colorInput.none: string
+  colorInput.open: string
+  colorInput.position: (saturation: number, brightness: number) => string
+  colorInput.red: string
+  colorInput.rgb: string
+  colorInput.saturation: string
+  colorInput.swatches: string
+  colorInput.title: string
+  commandPalette.noMatches: string
+  commandPalette.search: string
+  commandPalette.title: string
+  confirmDialog.cancel: string
+  confirmDialog.complete: string
+  confirmDialog.error: string
+  confirmDialog.hide: string
+  confirmDialog.pending: string
+  confirmDialog.resume: string
+  confirmDialog.slow: string
+  dataTable.all: (n: number) => string
+  dataTable.clear: string
+  dataTable.count: (n: number) => string
+  dataTable.empty: string
+  dataTable.hidden: (n: number) => string
+  dataTable.loading: string
+  dataTable.next: string
+  dataTable.noMatches: (term: string) => string
+  dataTable.page: string
+  dataTable.position: (page: number, pages: number) => string
+  dataTable.previous: string
+  dataTable.resetSearch: string
+  dataTable.search: string
+  dataTable.selected: (n: number) => string
+  dateField.calendar: string
+  dateField.empty: string
+  dateField.nextMonth: string
+  dateField.noSuchDay: string
+  dateField.previousMonth: string
+  dateField.tooEarly: (date: string) => string
+  dateField.tooLate: (date: string) => string
+  dateRange.chooseEnd: string
+  dateRange.chooseStart: string
+  dateRange.empty: string
+  dateRange.end: string
+  dateRange.start: string
+  dismiss: string
+  errorSummary.title: string
+  fileInput.oneFile: string
+  fileInput.wrongType: (names: string) => string
+  hue: string
+  logViewer.copy: string
+  logViewer.copyVisible: string
+  logViewer.range: (visible: number, total: number) => string
+  logViewer.region: string
+  notificationQueue.dismiss: (message: string | undefined) => string
+  notificationQueue.empty: string
+  notificationQueue.label: string
+  notificationQueue.tones.danger: string
+  notificationQueue.tones.info: string
+  notificationQueue.tones.success: string
+  notificationQueue.tones.warning: string
+  pagination.first: string
+  pagination.last: string
+  pagination.next: string
+  pagination.position: (page: number, pages: number) => string
+  pagination.previous: string
+  pickColor: string
+  readingProgress.label: string
+  saturation: string
+  saveBar.reset: string
+  saveBar.save: string
+  splitView.value: (percent: number) => string
+  tableOfContents.label: string
+  togglePassword: string
+  uploadQueue.add: string
+  uploadQueue.cancel: string
+  uploadQueue.cancelFile: (name: string, cancel: string) => string
+  uploadQueue.cancelled: string
+  uploadQueue.complete: string
+  uploadQueue.drop: string
+  uploadQueue.failed: string
+  uploadQueue.fileStatus: (name: string, text: string) => string
+  uploadQueue.filesChanged: (count: number, failed: number) => string
+  uploadQueue.queued: string
+  uploadQueue.remove: string
+  uploadQueue.removeFile: (name: string, remove: string) => string
+  uploadQueue.reset: string
+  uploadQueue.retry: string
+  uploadQueue.retryFile: (name: string, retry: string) => string
+  uploadQueue.uploading: string
+  uploadQueue.wrongType: string
+
+ContainerProps
+  bd?: StyleProp<LineStyle>
+  bg?: StyleProp<SurfaceColor>
+  c?: StyleProp<TextColor>
+  without __size, __vars, attributes, color, mod, styles, unstyled, variant, vars
+
+DesignOptions
+  accent?: "amber" | "aqua" | "clay" | "coral" | "indigo" | "iris" | "jade" | "lagoon" | "olive" | "plum" | "rose" | "sage" | Palette
+  colors?: Partial<Record<Scheme, Partial<Record<"accent" | "accent-fill" | "accent-fill-hover" | "accent-fill-pressed" | "accent-strong" | "accent-subtle" | "accent-subtle-hover" | "bg" | "border" | "border-control" | "code-bg" | "code-comment" | "code-function" | "code-keyword" | "code-number" | "code-string" | "code-type" | "danger" | "danger-bg" | "danger-border" | "focus" | "info" | "info-bg" | "info-border" | "neutral" | "neutral-bg" | "neutral-border" | "on-accent" | "on-accent-subtle" | "selection-bg" | "selection-text" | "success" | "success-bg" | "success-border" | "surface" | "surface-hover" | "surface-pressed" | "surface-raised" | "text" | "text-disabled" | "text-inverse" | "text-muted" | "text-placeholder" | "warning" | "warning-bg" | "warning-border", string>>>>
+  extendTheme?: Omit<PartialObjectDeep<MantineTheme, { recurseIntoArrays: false; allowUndefinedInNonTupleArrays: false; }>, "black" | "breakpoints" | "colors" | "defaultRadius" | "focusClassName" | "fontFamily" | "fontFamilyMonospace" | "fontSizes" | "headings" | "primaryColor" | "primaryShade" | "radius" | "shadows" | "spacing" | "variantColorResolver" | "white">
+  fonts?.mono?: string
+  fonts?.sans?: string
+  fonts?.serif?: string
+  labels?: Labels
+  radius?: "lg" | "md" | "sm" | "xl" | "xs"
+
+DividerProps
+  without __size, __vars, attributes, color, mod, size, styles, unstyled, vars, 29 style props
+
+DrawerBodyProps
+  without __size, __vars, color, mod, styles, variant, vars, 29 style props
+
+DrawerCloseButtonProps
+  without __size, __vars, color, iconSize, mod, radius, styles, variant, vars, 29 style props
+
+DrawerContentProps
+  without __hidden, __size, __vars, color, mod, radius, shadow, styles, transitionProps, variant, vars, 29 style props
+
+DrawerHeaderProps
+  without __size, __vars, color, mod, styles, variant, vars, 29 style props
+
+DrawerOverlayProps
+  without __size, __vars, attributes, backgroundOpacity, blur, color, gradient, mod, radius, styles, transitionProps, unstyled, variant, vars, 29 style props
+
+DrawerProps
+  defaultOpened?: boolean
+  onClose?: (() => void)
+  onOpenedChange?: ((opened: boolean) => void)
+  opened?: boolean
+  renderTrigger?: ((props: { onClick: (event?: MouseEvent<HTMLElement, MouseEvent> | undefined) => void; "aria-haspopup": "dialog"; "aria-expanded": boolean; }) => ReactNode)
+  without __handledEscapeEvents, __size, __vars, attributes, color, mod, radius, shadow, styles, transitionProps, unstyled, variant, vars, 29 style props
+
+DrawerRootProps
+  defaultOpened?: boolean
+  onClose?: (() => void)
+  onOpenedChange?: ((opened: boolean) => void)
+  opened?: boolean
+  renderTrigger?: ((props: { onClick: (event?: MouseEvent<HTMLElement, MouseEvent> | undefined) => void; "aria-haspopup": "dialog"; "aria-expanded": boolean; }) => ReactNode)
+  without __handledEscapeEvents, __size, __vars, attributes, color, mod, radius, shadow, styles, transitionProps, unstyled, variant, vars, 29 style props
+
+DrawerTitleProps
+  without __size, __vars, color, mod, styles, variant, vars, 29 style props
+
+EmptyStateProps
+  action?: ReactNode
+  children: ReactNode
+  order: 2 | 3 | 4 | 5 | 6
+  ref?: Ref<HTMLElement>
+  title: ReactNode
+
+FieldsetProps
+  without __size, __vars, attributes, color, mod, radius, styles, unstyled, vars, 29 style props
+
+FileInputProps
+  without __bottomSection, __bottomSectionProps, __clearSection, __clearSectionMode, __clearable, __defaultRightSection, __size, __vars, attributes, color, mod, radius, styles, unstyled, vars, 29 style props
+
+FlexProps
+  bd?: StyleProp<LineStyle>
+  bg?: StyleProp<SurfaceColor>
+  c?: StyleProp<TextColor>
+  without __size, __vars, attributes, color, mod, styles, unstyled, variant, vars
+
+GridColProps
+  bd?: StyleProp<LineStyle>
+  bg?: StyleProp<SurfaceColor>
+  c?: StyleProp<TextColor>
+  without __size, __vars, color, mod, styles, variant, vars
+
+GridProps
+  bd?: StyleProp<LineStyle>
+  bg?: StyleProp<SurfaceColor>
+  c?: StyleProp<TextColor>
+  without __size, __vars, attributes, color, mod, styles, unstyled, variant, vars
+
+GroupProps
+  bd?: StyleProp<LineStyle>
+  bg?: StyleProp<SurfaceColor>
+  c?: StyleProp<TextColor>
+  without __size, __vars, attributes, color, mod, styles, unstyled, variant, vars
+
+HoverCardDropdownProps
+  without __size, __vars, color, mod, styles, variant, vars, 29 style props
+
+HoverCardProps
+  onOpenedChange?: ((next: boolean) => void)
+  opened?: boolean
+  without __staticSelector, arrowOffset, arrowPosition, arrowRadius, arrowSize, attributes, radius, shadow, styles, transitionProps, unstyled, variant, vars, withArrow
+
+HoverCardTargetProps
+
+ImageProps
+  without __size, __vars, attributes, mod, radius, styles, unstyled, variant, vars, 29 style props
+
+IndicatorProps
+  color?: "amber" | "aqua" | "clay" | "coral" | "danger" | "indigo" | "info" | "iris" | "jade" | "lagoon" | "neutral" | "olive" | "plum" | "rose" | "sage" | "success" | "warning"
+  without __size, __vars, attributes, autoContrast, mod, radius, styles, unstyled, variant, vars, 29 style props
+
+InputLabelProps
+  without __size, __staticSelector, __vars, attributes, color, mod, styles, unstyled, variant, vars, 29 style props
+
+InputProps
+  without __bottomSection, __bottomSectionProps, __clearSection, __clearSectionMode, __clearable, __defaultRightSection, __size, __staticSelector, __stylesApiProps, __vars, attributes, mod, radius, styles, unstyled, vars, 29 style props
+
+InputWrapperProps
+  without __size, __staticSelector, __stylesApiProps, __vars, attributes, color, mod, styles, unstyled, variant, vars, 29 style props
+
+KbdProps
+  without __size, __vars, attributes, color, mod, styles, unstyled, variant, vars, 29 style props
+
+Labels
+  alpha?: string
+  appShell?: AppShellLabels
+  asyncChoice?: ChoiceLabels
+  chat?: ChatLabels
+  close?: string
+  codeBlock?: CodeLabels
+  colorInput?: ColorInputLabels
+  commandPalette?: CommandPaletteLabels
+  confirmDialog?: ConfirmDialogLabels
+  dataTable?: TableLabels
+  dateField?: DateFieldLabels
+  dateRange?: DateLabels
+  dismiss?: string
+  errorSummary?: SummaryLabels
+  fileInput?: FileInputLabels
+  hue?: string
+  logViewer?: LogViewerLabels
+  notificationQueue?: NotificationQueueLabels
+  pagination?.first?: string
+  pagination?.last?: string
+  pagination?.next?: string
+  pagination?.position?: ((page: number, pages: number) => string)
+  pagination?.previous?: string
+  pickColor?: string
+  readingProgress?: ReadingProgressLabels
+  saturation?: string
+  saveBar?: SaveLabels
+  splitView?: SplitViewLabels
+  tableOfContents?: TableOfContentsLabels
+  togglePassword?: string
+  uploadQueue?: UploadLabels
+
+LineColor
+  "accent" | "border" | "border-control" | "danger-border" | "info-border" | "neutral-border" | "success-border" | "warning-border"
+
+LineStyle
+  "none" | `${number}px dashed accent` | `${number}px dashed border` | `${number}px dashed border-control` | `${number}px dashed danger-border` | `${number}px dashed info-border` | `${number}px dashed neutral-border` | `${number}px dashed success-border` | `${number}px dashed warning-border` | `${number}px solid accent` | `${number}px solid border` | `${number}px solid border-control` | `${number}px solid danger-border` | `${number}px solid info-border` | `${number}px solid neutral-border` | `${number}px solid success-border` | `${number}px solid warning-border`
+
+ListItemProps
+  bd?: StyleProp<LineStyle>
+  bg?: StyleProp<SurfaceColor>
+  c?: StyleProp<TextColor>
+  without __size, __vars, color, mod, styles, variant, vars
+
+ListProps
+  bd?: StyleProp<LineStyle>
+  bg?: StyleProp<SurfaceColor>
+  c?: StyleProp<TextColor>
+  without __size, __vars, attributes, color, mod, styles, unstyled, variant, vars
+
+LoaderProps
+  color?: "amber" | "aqua" | "clay" | "coral" | "danger" | "indigo" | "info" | "iris" | "jade" | "lagoon" | "neutral" | "olive" | "plum" | "rose" | "sage" | "success" | "warning"
+  without __size, __vars, attributes, loaders, mod, radius, styles, unstyled, variant, vars, 29 style props
+
+LoadingOverlayProps
+  without __size, __vars, attributes, color, mod, styles, transitionProps, unstyled, variant, vars, 29 style props
+
+MenuDividerProps
+  without __size, __vars, color, mod, styles, variant, vars, 29 style props
+
+MenuDropdownProps
+  without __size, __vars, color, mod, styles, variant, vars, 29 style props
+
+MenuItemProps
+  color?: "danger" | "info" | "neutral" | "success" | "warning"
+  without __size, __vars, mod, styles, variant, vars, 29 style props
+
+MenuLabelProps
+  without __size, __vars, color, mod, styles, variant, vars, 29 style props
+
+MenuProps
+  without arrowOffset, arrowPosition, arrowRadius, arrowSize, attributes, radius, shadow, styles, transitionProps, unstyled, variant, vars, withArrow
+
+MenuTargetProps
+
+ModalBodyProps
+  without __size, __vars, color, mod, styles, variant, vars, 29 style props
+
+ModalCloseButtonProps
+  without __size, __vars, color, iconSize, mod, radius, styles, variant, vars, 29 style props
+
+ModalContentProps
+  without __hidden, __size, __vars, color, mod, radius, shadow, styles, transitionProps, variant, vars, 29 style props
+
+ModalHeaderProps
+  without __size, __vars, color, mod, styles, variant, vars, 29 style props
+
+ModalOverlayProps
+  without __size, __vars, attributes, backgroundOpacity, blur, color, gradient, mod, radius, styles, transitionProps, unstyled, variant, vars, 29 style props
+
+ModalProps
+  defaultOpened?: boolean
+  onClose?: (() => void)
+  onOpenedChange?: ((opened: boolean) => void)
+  opened?: boolean
+  renderTrigger?: ((props: { onClick: (event?: MouseEvent<HTMLElement, MouseEvent> | undefined) => void; "aria-haspopup": "dialog"; "aria-expanded": boolean; }) => ReactNode)
+  without __handledEscapeEvents, __size, __staticSelector, __vars, attributes, color, mod, radius, shadow, styles, transitionProps, unstyled, variant, vars, 29 style props
+
+ModalRootProps
+  defaultOpened?: boolean
+  onClose?: (() => void)
+  onOpenedChange?: ((opened: boolean) => void)
+  opened?: boolean
+  renderTrigger?: ((props: { onClick: (event?: MouseEvent<HTMLElement, MouseEvent> | undefined) => void; "aria-haspopup": "dialog"; "aria-expanded": boolean; }) => ReactNode)
+  without __handledEscapeEvents, __size, __staticSelector, __vars, attributes, color, mod, radius, shadow, styles, transitionProps, unstyled, variant, vars, 29 style props
+
+ModalTitleProps
+  without __size, __vars, color, mod, styles, variant, vars, 29 style props
+
+MultiSelectProps
+  variant?: InputVariant
+  without __bottomSection, __bottomSectionProps, __clearSection, __clearSectionMode, __clearable, __defaultRightSection, __size, __vars, attributes, chevronColor, children, color, dangerouslySetInnerHTML, mod, radius, styles, unstyled, vars, 29 style props
+
+NativeSelectProps
+  variant?: InputVariant
+  without __bottomSection, __bottomSectionProps, __clearSection, __clearSectionMode, __clearable, __defaultRightSection, __size, __vars, attributes, color, mod, radius, styles, unstyled, vars, 29 style props
+
+NavLinkProps
+  without __size, __vars, attributes, autoContrast, childrenOffset, color, mod, styles, unstyled, vars, 29 style props
+
+NumberInputProps
+  without __bottomSection, __bottomSectionProps, __clearSection, __clearSectionMode, __clearable, __defaultRightSection, __size, __vars, attributes, children, color, dangerouslySetInnerHTML, mod, radius, styles, unstyled, vars, 29 style props
+
+Ownership
+  (Partial<Record<K, never>> & Partial<Record<D, T>>) | (Record<K, T> & Partial<Record<D, never>>)
+
+PaginationProps
+  without __size, __vars, attributes, autoContrast, color, gap, mod, radius, styles, unstyled, variant, vars, 29 style props
+
+PaperProps
+  bd?: StyleProp<LineStyle>
+  bg?: StyleProp<SurfaceColor>
+  c?: StyleProp<TextColor>
+  shadow?: "lg" | "md" | "sm"
+  without __size, __vars, attributes, mod, radius, styles, unstyled, variant, vars
+
+PasswordInputProps
+  without __bottomSection, __bottomSectionProps, __clearSection, __clearSectionMode, __clearable, __defaultRightSection, __size, __vars, attributes, children, color, dangerouslySetInnerHTML, mod, radius, styles, unstyled, vars, 29 style props
+
+PinInputProps
+  variant?: InputVariant
+  without __size, __vars, attributes, color, gap, mod, radius, styles, unstyled, vars, 29 style props
+
+PopoverDropdownProps
+  without __size, __vars, color, mod, styles, variant, vars, 29 style props
+
+PopoverProps
+  without __staticSelector, arrowOffset, arrowPosition, arrowRadius, arrowSize, attributes, radius, shadow, styles, transitionProps, unstyled, variant, vars, withArrow
+
+PopoverTargetProps
+
+PortalProps
+  without color
+
+ProgressLabelProps
+  without __size, __vars, color, mod, styles, variant, vars, 29 style props
+
+ProgressProps
+  color?: "amber" | "aqua" | "clay" | "coral" | "danger" | "indigo" | "info" | "iris" | "jade" | "lagoon" | "neutral" | "olive" | "plum" | "rose" | "sage" | "success" | "warning"
+  indeterminate?: boolean
+  value?: number
+  without __size, __vars, animated, attributes, autoContrast, mod, radius, striped, styles, transitionDuration, unstyled, variant, vars, 29 style props
+
+ProgressRootProps
+  without __size, __vars, attributes, autoContrast, color, mod, radius, styles, transitionDuration, unstyled, variant, vars, 29 style props
+
+ProgressSectionProps
+  color?: "amber" | "aqua" | "clay" | "coral" | "danger" | "indigo" | "info" | "iris" | "jade" | "lagoon" | "neutral" | "olive" | "plum" | "rose" | "sage" | "success" | "warning"
+  indeterminate?: boolean
+  value?: number
+  without __size, __vars, animated, mod, striped, styles, variant, vars, 29 style props
+
+RadioGroupProps
+  without __size, __staticSelector, __stylesApiProps, __vars, attributes, color, mod, styles, unstyled, variant, vars, 29 style props
+
+RadioProps
+  color?: "amber" | "aqua" | "clay" | "coral" | "danger" | "indigo" | "info" | "iris" | "jade" | "lagoon" | "neutral" | "olive" | "plum" | "rose" | "sage" | "success" | "warning"
+  without __size, __vars, attributes, autoContrast, dangerouslySetInnerHTML, iconColor, mod, radius, styles, unstyled, vars, 29 style props
+
+RangeSliderProps
+  color?: "amber" | "aqua" | "clay" | "coral" | "danger" | "indigo" | "info" | "iris" | "jade" | "lagoon" | "neutral" | "olive" | "plum" | "rose" | "sage" | "success" | "warning"
+  without __size, __vars, attributes, labelTransitionProps, mod, radius, styles, thumbSize, unstyled, variant, vars, 29 style props
+
+RatingProps
+  without __size, __vars, attributes, color, mod, styles, unstyled, variant, vars, 29 style props
+
+RingProgressProps
+  indeterminate?: boolean
+  sections?: Section[]
+  without __size, __vars, attributes, color, mod, rootColor, roundCaps, sectionGap, startAngle, styles, thickness, transitionDuration, unstyled, variant, vars, 29 style props
+
+RootProps
+  ref?: Ref<E>
+
+ScrollAreaProps
+  without __size, __vars, attributes, color, mod, scrollFadeSize, scrollbarSize, styles, unstyled, variant, vars, 29 style props
+
+ScrollRegionProps
+  children: ReactNode
+  label: string
+  ref?: Ref<HTMLDivElement>
+
+SegmentedControlProps
+  without __size, __vars, attributes, autoContrast, color, mod, radius, styles, transitionDuration, transitionTimingFunction, unstyled, variant, vars, withItemsBorders, 29 style props
+
+SelectProps
+  without __bottomSection, __bottomSectionProps, __clearSection, __clearSectionMode, __clearable, __defaultRightSection, __size, __vars, attributes, chevronColor, children, color, dangerouslySetInnerHTML, mod, radius, styles, unstyled, vars, 29 style props
+
+SimpleGridProps
+  bd?: StyleProp<LineStyle>
+  bg?: StyleProp<SurfaceColor>
+  c?: StyleProp<TextColor>
+  without __size, __vars, attributes, color, mod, styles, unstyled, variant, vars
+
+SkeletonProps
+  without __size, __vars, animate, attributes, color, mod, radius, styles, unstyled, variant, vars, 29 style props
+
+SkipLinkProps
+  children: ReactNode
+  href: `#${string}`
+  ref?: Ref<HTMLAnchorElement>
+
+SliderProps
+  color?: "amber" | "aqua" | "clay" | "coral" | "danger" | "indigo" | "info" | "iris" | "jade" | "lagoon" | "neutral" | "olive" | "plum" | "rose" | "sage" | "success" | "warning"
+  without __size, __vars, attributes, labelTransitionProps, mod, radius, styles, thumbSize, unstyled, variant, vars, 29 style props
+
+SpoilerProps
+  without __size, __vars, attributes, color, mod, styles, transitionDuration, unstyled, variant, vars, 29 style props
+
+StackProps
+  bd?: StyleProp<LineStyle>
+  bg?: StyleProp<SurfaceColor>
+  c?: StyleProp<TextColor>
+  without __size, __vars, attributes, color, mod, styles, unstyled, variant, vars
+
+StatusIndicatorProps
+  children: ReactNode
+  ref?: Ref<HTMLElement>
+  tone: "danger" | "info" | "neutral" | "success" | "warning"
+
+StepperProps
+  active?: number
+  color?: "amber" | "aqua" | "clay" | "coral" | "danger" | "indigo" | "info" | "iris" | "jade" | "lagoon" | "neutral" | "olive" | "plum" | "rose" | "sage" | "success" | "warning"
+  defaultActive?: number
+  onActiveChange?: ((index: number) => void)
+  without __size, __vars, attributes, autoContrast, contentPadding, iconSize, mod, radius, styles, unstyled, variant, vars, 29 style props
+
+StepperStepProps
+  color?: "amber" | "aqua" | "clay" | "coral" | "danger" | "indigo" | "info" | "iris" | "jade" | "lagoon" | "neutral" | "olive" | "plum" | "rose" | "sage" | "success" | "warning"
+  without __size, __staticSelector, __vars, iconSize, mod, styles, variant, vars, 29 style props
+
+SurfaceColor
+  "accent-fill" | "accent-subtle" | "bg" | "danger-bg" | "info-bg" | "neutral-bg" | "success-bg" | "surface" | "surface-hover" | "surface-raised" | "transparent" | "warning-bg"
+
+SwitchGroupProps
+  without __size, __staticSelector, __stylesApiProps, __vars, attributes, color, mod, styles, unstyled, variant, vars, 29 style props
+
+SwitchProps
+  color?: "amber" | "aqua" | "clay" | "coral" | "danger" | "indigo" | "info" | "iris" | "jade" | "lagoon" | "neutral" | "olive" | "plum" | "rose" | "sage" | "success" | "warning"
+  without __size, __vars, attributes, dangerouslySetInnerHTML, mod, radius, styles, unstyled, variant, vars, withThumbIndicator, 29 style props
+
+TableCaptionProps
+  without __size, __vars, color, mod, styles, vars, 28 style props
+
+TableProps
+  without __size, __vars, align, attributes, bgcolor, border, borderColor, cellPadding, cellSpacing, color, frame, highlightOnHoverColor, mod, rules, striped, stripedColor, styles, unstyled, vars, width, 29 style props
+
+TableScrollContainerProps
+  without __size, __vars, attributes, color, mod, styles, unstyled, variant, vars, 29 style props
+
+TableTbodyProps
+  without __size, __vars, color, mod, styles, vars, 29 style props
+
+TableTdProps
+  without __size, __vars, align, color, height, mod, styles, valign, vars, width, 28 style props
+
+TableTfootProps
+  without __size, __vars, color, mod, styles, vars, 29 style props
+
+TableThProps
+  without __size, __vars, align, color, mod, styles, vars, 28 style props
+
+TableTheadProps
+  without __size, __vars, color, mod, styles, vars, 29 style props
+
+TableTrProps
+  without __size, __vars, color, mod, styles, vars, 29 style props
+
+TabsListProps
+  without __size, __vars, color, mod, styles, variant, vars, 29 style props
+
+TabsPanelProps
+  without __size, __vars, color, mod, styles, variant, vars, 29 style props
+
+TabsProps
+  without __size, __vars, attributes, autoContrast, color, mod, radius, styles, unstyled, vars, 29 style props
+
+TabsTabProps
+  without __size, __staticSelector, __vars, attributes, color, mod, styles, unstyled, variant, vars, 29 style props
+
+TagsInputProps
+  variant?: InputVariant
+  without __bottomSection, __bottomSectionProps, __clearSection, __clearSectionMode, __clearable, __defaultRightSection, __size, __vars, attributes, children, color, dangerouslySetInnerHTML, mod, radius, styles, unstyled, vars, 29 style props
+
+TextColor
+  "accent" | "amber" | "aqua" | "clay" | "coral" | "danger" | "indigo" | "info" | "iris" | "jade" | "lagoon" | "neutral" | "olive" | "on-accent" | "on-accent-subtle" | "plum" | "rose" | "sage" | "success" | "text" | "text-disabled" | "text-inverse" | "text-muted" | "warning"
+
+TextInputProps
+  without __bottomSection, __bottomSectionProps, __clearSection, __clearSectionMode, __clearable, __defaultRightSection, __size, __vars, attributes, children, color, dangerouslySetInnerHTML, mod, radius, styles, unstyled, vars, 29 style props
+
+TextProps
+  bd?: StyleProp<LineStyle>
+  bg?: StyleProp<SurfaceColor>
+  c?: StyleProp<TextColor>
+  without __size, __staticSelector, __vars, attributes, gradient, mod, styles, unstyled, variant, vars
+
+TextareaProps
+  variant?: InputVariant
+  without __bottomSection, __bottomSectionProps, __clearSection, __clearSectionMode, __clearable, __defaultRightSection, __size, __staticSelector, __vars, attributes, color, mod, radius, styles, unstyled, vars, 29 style props
+
+TimelineItemProps
+  color?: "amber" | "aqua" | "clay" | "coral" | "danger" | "indigo" | "info" | "iris" | "jade" | "lagoon" | "neutral" | "olive" | "plum" | "rose" | "sage" | "success" | "warning"
+  without __active, __align, __lineActive, __size, __vars, mod, radius, styles, variant, vars, 29 style props
+
+TimelineProps
+  color?: "amber" | "aqua" | "clay" | "coral" | "danger" | "indigo" | "info" | "iris" | "jade" | "lagoon" | "neutral" | "olive" | "plum" | "rose" | "sage" | "success" | "warning"
+  without __size, __vars, attributes, autoContrast, lineWidth, mod, radius, styles, unstyled, variant, vars, 29 style props
+
+TitleProps
+  bd?: StyleProp<LineStyle>
+  bg?: StyleProp<SurfaceColor>
+  c?: StyleProp<TextColor>
+  without __size, __vars, attributes, mod, styles, unstyled, variant, vars
+
+Tone
+  "danger" | "info" | "neutral" | "success" | "warning"
+
+TooltipProps
+  onOpenedChange?: ((next: boolean) => void)
+  without __size, __vars, arrowOffset, arrowPosition, arrowRadius, arrowSize, attributes, autoContrast, color, mod, radius, styles, transitionProps, unstyled, variant, vars, withArrow, 29 style props
+
+UnstyledButtonProps
+  bd?: StyleProp<LineStyle>
+  bg?: StyleProp<SurfaceColor>
+  c?: StyleProp<TextColor>
+  without __size, __staticSelector, __vars, attributes, mod, styles, unstyled, variant, vars
+
+VisuallyHiddenProps
+  without __size, __vars, attributes, color, mod, styles, unstyled, variant, vars, 29 style props
+
+useAquarelle
+  (): { appearance: Appearance; setAppearance: (next: Appearance) => void; resetAppearance: () => void; }
+
+useControllable
+  <T>(value: T | undefined, initial: T, onChange?: ((next: T) => void) | undefined): readonly [T, (next: T) => void]
+
+ColorInputLabels (not exported)
+  after?: string
+  apply?: string
+  before?: string
+  blue?: string
+  cancel?: string
+  changed?: ((color: string) => string)
+  green?: string
+  hex?: string
+  hsl?: string
+  lightness?: string
+  none?: string
+  open?: string
+  position?: ((saturation: number, brightness: number) => string)
+  red?: string
+  rgb?: string
+  saturation?: string
+  swatches?: string
+  title?: string
+
+FileInputLabels (not exported)
+  oneFile?: string
+  wrongType?: ((names: string) => string)
+
+Section (not exported)
+  color?: "amber" | "aqua" | "clay" | "coral" | "danger" | "indigo" | "info" | "iris" | "jade" | "lagoon" | "neutral" | "olive" | "plum" | "rose" | "sage" | "success" | "warning"

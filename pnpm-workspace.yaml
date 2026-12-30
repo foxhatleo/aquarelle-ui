@@ -1,0 +1,11 @@
+packages:
+  - packages/*
+  - apps/*
+saveExact: true
+strictPeerDependencies: true
+# In minutes: three days, so that a malicious release is usually withdrawn before we install it.
+# For an urgent fix, list the package and version under minimumReleaseAgeExclude and remove it once it is old enough.
+minimumReleaseAge: 4320
+engineStrict: true
+allowBuilds:
+  esbuild: false

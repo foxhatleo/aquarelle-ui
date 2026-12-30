@@ -1,0 +1,369 @@
+@layer aquarelle {
+  .aq-chat,
+  .aq-history,
+  .aq-compose,
+  .aq-transcript > div,
+  .aq-turn {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--aq-space-md);
+    min-inline-size: 0;
+  }
+  .aq-chat {
+    inline-size: 100%;
+    max-inline-size: var(--aq-measure-column);
+    margin-inline: auto;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: var(--aq-space-lg);
+  }
+  .aq-history {
+    position: relative;
+    grid-template-rows: minmax(0, 1fr);
+    min-block-size: 0;
+  }
+  .aq-transcript {
+    position: relative;
+    max-block-size: var(--aq-chat-block-size, min(52dvh, 32rem));
+    overflow: auto;
+    overscroll-behavior: contain;
+    overflow-anchor: none;
+    scroll-padding-block: var(--aq-control-md);
+    /* The box of an icon button reaches past the edge of the words, so that its icon stands below them. */
+    margin-inline-start: calc(-1 * var(--aq-space-2xs));
+    padding-inline-start: var(--aq-space-2xs);
+  }
+  /* Lines have fractional heights, and scrolling ends on a whole pixel. Keep the edge of the last row out of that gap. */
+  .aq-transcript > div {
+    padding-block-end: 1px;
+  }
+  /* Reserve the height with the first question, so that the composer moves once and then stays. */
+  .aq-chat[data-started] .aq-transcript {
+    block-size: var(--aq-chat-block-size, min(52dvh, 32rem));
+  }
+  .aq-chat[data-layout="fill"] {
+    block-size: 100%;
+  }
+  .aq-chat[data-layout="fill"] .aq-transcript {
+    block-size: auto;
+    max-block-size: none;
+  }
+  /* The round ends of a pill need more room beside the words. */
+  .aq-suggestion,
+  .aq-latest {
+    border-radius: 1000rem;
+    padding-inline: var(--aq-control-padding-sm);
+  }
+  .aq-history .aq-latest {
+    position: absolute;
+    inset-inline: 0;
+    margin-inline: auto;
+    inline-size: fit-content;
+    inset-block-end: var(--aq-space-xs);
+    box-shadow: var(--aq-shadow-md);
+  }
+  .aq-chat-row,
+  .aq-outcome,
+  .aq-pending,
+  .aq-reply-actions,
+  .aq-composer-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--aq-space-xs);
+  }
+  .aq-begin,
+  .aq-pending,
+  .aq-text > p {
+    margin: 0;
+  }
+  .aq-begin {
+    color: var(--aq-text-muted);
+  }
+  /* A question belongs to the answer below it, so it stands further from the turn above. */
+  .aq-transcript [data-key]:has(> :is([data-author="user"], .aq-edit)):not(:first-child) {
+    margin-block-start: var(--aq-space-md);
+  }
+  /* The button comes after its question and stands before it, in the room that a question leaves free. */
+  .aq-transcript [data-key]:has(> .aq-edit-button) {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: baseline;
+    gap: var(--aq-space-2xs);
+  }
+  /* The icon ends on the first line of the question, whatever its size. Lower it to the middle of the letters. */
+  .aq-edit-button {
+    inset-block-start: 3px;
+  }
+  .aq-turn[data-author="user"]:has(+ .aq-edit-button) {
+    margin-inline-start: 0;
+  }
+  .aq-transcript:focus-visible,
+  .aq-prompt[data-over],
+  .aq-prompt:has(textarea:focus-visible) {
+    outline: var(--aq-focus-width) solid var(--aq-focus);
+    outline-offset: var(--aq-focus-offset);
+  }
+  .aq-edit:has(textarea:focus-visible),
+  .aq-outcome button:focus-visible,
+  .aq-source:focus-visible,
+  .aq-tool-details > summary:focus-visible,
+  .aq-approval:focus-visible,
+  :where(.aq-turn a:not([class])):focus-visible {
+    outline: var(--aq-focus-width) solid var(--aq-focus);
+    outline-offset: -2px;
+  }
+  /* A message is read, not used, so it is larger than the interface around it. */
+  .aq-turn {
+    overflow-wrap: anywhere;
+    font-size: var(--aq-type-md);
+    line-height: var(--aq-leading-body);
+    gap: var(--aq-space-sm);
+  }
+  .aq-text {
+    display: grid;
+    gap: var(--aq-space-md);
+    max-inline-size: var(--aq-reading-measure);
+    line-height: var(--aq-leading-relaxed);
+  }
+  .aq-text > p {
+    white-space: pre-wrap;
+  }
+  .aq-turn[data-author="user"] {
+    inline-size: fit-content;
+    max-inline-size: 85%;
+    margin-inline-start: auto;
+    background: var(--aq-surface);
+    border: 1px solid var(--aq-border);
+    border-radius: var(--aq-radius-panel);
+    border-end-end-radius: var(--aq-radius-xs);
+    padding: var(--aq-space-xs) var(--aq-space-sm);
+  }
+  .aq-turn > header,
+  .aq-turn > footer,
+  .aq-interrupted,
+  .aq-source-host,
+  .aq-tool-details,
+  .aq-tool,
+  .aq-tool + .aq-text,
+  .aq-pending,
+  .aq-outcome {
+    color: var(--aq-text-muted);
+    font-size: var(--aq-type-sm);
+  }
+  .aq-turn > header {
+    font-weight: var(--aq-weight-strong);
+  }
+  .aq-source {
+    font-size: var(--aq-type-sm);
+  }
+  /* A plain link from renderPart or renderMeta. A class of its own or the styles of an article replace this. */
+  .aq-source,
+  :where(.aq-turn a:not([class])) {
+    color: var(--aq-accent);
+    text-decoration: underline;
+  }
+  .aq-file {
+    display: flex;
+    gap: var(--aq-space-2xs);
+    font-size: var(--aq-type-sm);
+  }
+  /* Centred on the first line of a long name. */
+  .aq-file > svg {
+    flex: none;
+    margin-block-start: calc((1lh - 1rem) / 2);
+  }
+  /* The Edit button beside a question of only files lines up with the name instead of the icon. */
+  .aq-file > span {
+    align-self: baseline;
+  }
+  .aq-file-image {
+    display: block;
+    max-inline-size: 100%;
+    max-block-size: 16rem;
+    border-radius: var(--aq-radius-control);
+  }
+  .aq-external {
+    white-space: nowrap;
+  }
+  /* The room around a link answers taps. It overlaps the space between two links, but not the next one. */
+  @media (pointer: coarse) {
+    .aq-source {
+      padding-block: calc((var(--aq-control-md) - 1em) / 2);
+    }
+    .aq-turn > :has(> .aq-source, > .aq-file .aq-source) {
+      padding-block: calc(var(--aq-space-sm) / 2);
+    }
+  }
+  .aq-external svg {
+    margin-inline-start: 0.2em;
+  }
+  :where([dir="rtl"]) .aq-external svg {
+    transform: scaleX(-1);
+  }
+  .aq-tool-details > summary {
+    display: flex;
+    align-items: center;
+    gap: var(--aq-space-xs);
+    cursor: pointer;
+    inline-size: fit-content;
+    min-block-size: var(--aq-control-xs);
+  }
+  .aq-tool-details > summary::-webkit-details-marker {
+    display: none;
+  }
+  .aq-tool-details > summary::after {
+    content: "";
+    border-block-end: 1.5px solid;
+    border-inline-end: 1.5px solid;
+    inline-size: 0.4em;
+    block-size: 0.4em;
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+  :where([dir="rtl"]) .aq-tool-details > summary::after {
+    transform: rotate(-45deg);
+  }
+  .aq-tool-details[open] > summary::after {
+    scale: 1 -1;
+  }
+  .aq-tool {
+    display: flex;
+    align-items: center;
+    gap: var(--aq-space-2xs);
+    min-block-size: var(--aq-control-xs);
+  }
+  .aq-approval .aq-tool bdi,
+  .aq-tool:is([data-status="failed"], [data-status="stopped"]) bdi {
+    color: var(--aq-text);
+    font-weight: 500;
+  }
+  /* On the status, because the name has a direction of its own. */
+  .aq-tool:is([data-status="failed"], [data-status="stopped"]) span {
+    margin-inline-start: var(--aq-space-2xs);
+  }
+  .aq-tool svg {
+    flex: none;
+  }
+  .aq-approval {
+    display: grid;
+    min-inline-size: 0;
+    margin: 0;
+    gap: var(--aq-space-xs);
+    padding: var(--aq-space-sm);
+    border: 1px solid var(--aq-border);
+    border-radius: var(--aq-radius-control);
+  }
+  /* Never cut off or scrolled, because the reader answers for all of it. */
+  .aq-approval > pre {
+    margin: 0;
+    padding: var(--aq-space-xs);
+    font: 400 var(--aq-type-sm) / var(--aq-leading-body) var(--aq-font-mono);
+    white-space: pre-wrap;
+    background: var(--aq-surface);
+    border-radius: var(--aq-radius-xs);
+  }
+  /* As high as its buttons, so that nothing moves under the pointer after a choice. */
+  .aq-approval > .aq-chat-row {
+    min-block-size: var(--aq-control-xs);
+    font-size: var(--aq-type-sm);
+  }
+  /* The row after a turn already says how it ended. During a retry, a question is not unanswered yet. */
+  .aq-transcript [data-key]:has(+ .aq-outcome[data-status]) .aq-interrupted,
+  .aq-transcript [data-key]:has(+ .aq-pending) [data-author="user"] .aq-interrupted {
+    display: none;
+  }
+  .aq-tool[data-status="failed"],
+  .aq-outcome[data-status="failed"] bdi,
+  .aq-compose output[data-phase="failed"] {
+    color: var(--aq-danger);
+  }
+  .aq-reply-actions {
+    gap: var(--aq-space-2xs);
+    margin-block-start: var(--aq-space-2xs);
+    margin-inline-start: calc(-1 * var(--aq-space-2xs));
+  }
+  .aq-reply-actions > .aq-action {
+    margin-block: 0;
+  }
+  @media (pointer: coarse) {
+    /* Each area for taps starts at the button and fills the space to the next one, because the transcript cuts off
+       whatever reaches past its edge. */
+    .aq-reply-actions {
+      column-gap: calc(var(--aq-control-md) - var(--aq-control-fixed-xs));
+      margin-block: calc((var(--aq-control-md) - var(--aq-control-fixed-xs)) / 2);
+    }
+    .aq-reply-actions > .aq-action::after {
+      inset-inline: -1px calc(var(--aq-control-fixed-xs) - var(--aq-control-md) - 1px);
+    }
+  }
+  .aq-reply-actions > [aria-live] {
+    font-size: var(--aq-type-sm);
+    color: var(--aq-danger);
+  }
+  /* Earlier replies stay quiet until the pointer or the keyboard reaches them. A touch screen has no such moment. */
+  @media (hover: hover) {
+    /* They use the space before the next turn. A second row of long labels makes its own. */
+    .aq-transcript [data-key]:has(~ [data-key]) > .aq-reply-actions {
+      margin-block: var(--aq-space-2xs) calc(-1 * (var(--aq-control-fixed-xs) + var(--aq-space-2xs)));
+    }
+    .aq-transcript [data-key]:has(~ [data-key]):not(:hover, :focus-within) > .aq-reply-actions {
+      opacity: 0;
+    }
+    .aq-transcript [data-key]:has(~ [data-key] > [data-author="user"]):not(:hover, :focus-within) > .aq-edit-button {
+      opacity: 0;
+    }
+  }
+  .aq-pending {
+    flex-wrap: nowrap;
+  }
+  /* A border, because forced colors would hide a filled dot. */
+  .aq-pending::before {
+    content: "";
+    flex: none;
+    border: 0.25rem solid;
+    border-radius: 50%;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .aq-pending::before {
+      animation: aq-pending 0.8s ease-in-out infinite alternate;
+    }
+  }
+  @keyframes aq-pending {
+    to {
+      opacity: 0.25;
+    }
+  }
+  .aq-unseen,
+  .aq-reply-actions > [aria-live]:not([data-failed]),
+  .aq-compose output[data-quiet],
+  .aq-history:not([data-away]) ~ .aq-compose output[data-phase="awaiting"],
+  .aq-transcript [data-key]:has(.aq-tool[data-status="stopped"]) + .aq-outcome[data-status="stopped"] bdi,
+  .aq-chat:has(.aq-history:not([data-away]) .aq-outcome)
+    output:is([data-phase="failed"], [data-phase="stopped"]):not([data-refused]) {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+  /* Paper has no scrolling, so print every message and leave out what only works on a screen. */
+  @media print {
+    .aq-chat[data-layout],
+    .aq-transcript,
+    .aq-chat[data-layout] .aq-transcript {
+      block-size: auto;
+      max-block-size: none;
+      overflow: visible;
+    }
+    .aq-history .aq-latest,
+    .aq-reply-actions,
+    .aq-edit-button,
+    .aq-pending,
+    .aq-outcome button {
+      display: none;
+    }
+    .aq-turn[data-author="user"] {
+      break-after: avoid;
+    }
+  }
+}

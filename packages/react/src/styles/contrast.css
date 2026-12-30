@@ -1,0 +1,187 @@
+/* Forced colors replace every fill. A choice, a value or a length that only a fill shows takes the system's own colors. */
+@layer aquarelle {
+  @media (forced-colors: active) {
+    /* Every ring takes its color from this role. The provider sets it on the root, so set it again on each element. */
+    * {
+      --aq-focus: Highlight;
+    }
+    .aq-control-group > .aq-primary:focus-visible:not([data-disabled]),
+    .aq-pill-tab[data-active]:focus-visible,
+    .aq-step:focus-visible .aq-step-icon[data-completed] {
+      outline-color: Highlight;
+    }
+    .aq-segment-label[data-active],
+    .aq-chip[data-checked],
+    :is(.aq-button, .aq-action)[aria-pressed="true"],
+    .aq-page[data-active],
+    .aq-choice-indicator:is([data-checked], [data-indeterminate]) {
+      forced-color-adjust: none;
+      background: var(--aq-chosen, Highlight);
+      border-color: var(--aq-chosen, Highlight);
+      /* A colored segment has its label color inline. */
+      color: var(--aq-on-chosen, HighlightText) !important;
+      outline-color: Highlight;
+      --chip-icon-color: currentColor;
+      /* A held button would fill with one of these. */
+      --aq-surface-pressed: Highlight;
+      --aq-accent-fill-pressed: Highlight;
+    }
+    .aq-choice-indicator:is([data-checked], [data-indeterminate]) > * {
+      color: inherit;
+    }
+    .aq-segment-label[data-active] {
+      outline-offset: 1px;
+    }
+    /* In the legend of a disabled fieldset, Mantine's important rule for the pointer reads this value. */
+    :enabled + .aq-segment-label[data-active] {
+      --mantine-color-disabled-color: HighlightText;
+    }
+    /* Server markup draws the fill of an option here. */
+    .aq-segment-label[data-active]::before {
+      display: none;
+    }
+    /* A disabled control keeps its mark, but no longer names its option as active. */
+    .aq-segment-mark {
+      outline: 1px solid GrayText;
+      outline-offset: -1px;
+    }
+    /* A disabled fieldset would pass these on to its legend, where controls keep working. */
+    :is(:disabled:not(fieldset), :disabled + label, [data-disabled]:not(.aq-segments)) {
+      --aq-chosen: GrayText;
+      --aq-on-chosen: Canvas;
+    }
+    /* A disabled button that keeps focus is not :disabled for the browser. Fields get their colors from these roles. */
+    :is(.aq-button, .aq-action)[data-disabled]:not([aria-pressed="true"]),
+    .aq-input:is(:disabled, [data-disabled], :has(input:disabled)),
+    .aq-field:has(
+        > .aq-input-wrapper > .aq-input:is(:disabled, [data-disabled]),
+        > .aq-input-wrapper > .aq-input input:disabled
+      )
+      > .aq-field-label {
+      --aq-text-muted: GrayText;
+      --aq-border-control: GrayText;
+      border-color: GrayText;
+      color: GrayText;
+    }
+    .aq-menu-item[data-disabled] {
+      color: GrayText;
+    }
+    /* This mode removes shadows, which mark an invalid field elsewhere. */
+    .aq-input-wrapper[data-error]:not([data-variant="unstyled"], [data-disabled]) > .aq-input {
+      border-width: 2px;
+    }
+    /* Without its shadow a dialog has no edge. */
+    section.aq-dialog {
+      border: 1px solid;
+    }
+    /* The border of such a field is transparent, but shows in this mode. */
+    .aq-input-wrapper[data-variant="unstyled"]:not([data-with-left-section]) {
+      --input-padding-inline-start: var(--aq-space-2xs);
+    }
+    .aq-input-wrapper[data-variant="unstyled"]:not([data-with-right-section]) {
+      --input-padding-inline-end: var(--aq-space-2xs);
+    }
+    .aq-dialog-footer {
+      background: Canvas;
+    }
+    .aq-step-icon[data-progress] {
+      forced-color-adjust: none;
+      background: Canvas;
+      border: 2px solid Highlight;
+      color: CanvasText;
+    }
+    .aq-badge[data-variant="dot"]::before,
+    .aq-step-line {
+      forced-color-adjust: none;
+      background: CanvasText;
+    }
+    /* Here the color is the content. */
+    .aq-color-preview,
+    .aq-color-swatch,
+    .aq-color-area,
+    .aq-color-slider {
+      forced-color-adjust: none;
+      --aq-border-control: CanvasText;
+      --mantine-color-blue-filled: Highlight;
+    }
+    .aq-primary,
+    .aq-tab[data-active] {
+      border: 1px solid ButtonText;
+    }
+    .aq-tab[data-active] {
+      text-decoration: underline;
+    }
+    .aq-option[data-combobox-selected]:not([data-combobox-disabled]) {
+      outline: var(--aq-focus-width) solid Highlight;
+      outline-offset: -2px;
+    }
+    .aq-nav-link:is([data-active], [aria-current]:not([aria-current="false"])):not(:focus-visible) {
+      outline: 1px solid;
+      outline-offset: -1px;
+    }
+    .aq-choice-card[data-checked][data-with-border] {
+      border-color: Highlight;
+    }
+    .aq-switch-input:enabled:checked + .aq-switch-track,
+    .aq-choice:enabled:checked,
+    .aq-choice:enabled[data-indeterminate] {
+      forced-color-adjust: none;
+      background: Highlight;
+      border-color: Highlight;
+      --switch-thumb-bg: HighlightText;
+      --switch-text-color: HighlightText;
+    }
+    .aq-choice:enabled + .aq-choice-icon {
+      forced-color-adjust: none;
+      color: HighlightText;
+    }
+    .aq-switch-input:enabled:not(:checked) + .aq-switch-track {
+      forced-color-adjust: none;
+      background: Canvas;
+      color: CanvasText;
+      outline: 1px solid ButtonText;
+      --switch-thumb-bg: ButtonText;
+    }
+    /* Like a disabled checkbox, the switch shows its state by its mark alone. */
+    .aq-switch-input:is(:disabled, [data-disabled]) + .aq-switch-track {
+      forced-color-adjust: none;
+      background: Canvas;
+      box-shadow: none;
+      outline: 1px solid GrayText;
+      /* The words on the track and the thumb take one of these, whichever the state sets. */
+      --switch-text-color: GrayText;
+      --aq-text-disabled: GrayText;
+      --aq-surface: GrayText;
+    }
+    /* The ring takes the place of the edge above. */
+    .aq-switch-input:focus-visible + .aq-switch-track.aq-switch-track {
+      outline: var(--aq-focus-width) solid Highlight;
+    }
+    .aq-slider-track {
+      --slider-color: Highlight;
+      --slider-track-bg: Canvas;
+      --mantine-color-disabled-color: GrayText;
+      --slider-track-disabled-bg: GrayText;
+    }
+    .aq-slider-track::before,
+    .aq-slider-bar,
+    .aq-meter > * {
+      forced-color-adjust: none;
+    }
+    .aq-color-preview,
+    .aq-color-swatch,
+    .aq-color-fill,
+    .aq-indicator,
+    .aq-meter,
+    .aq-slider-track::before {
+      outline: 1px solid CanvasText;
+    }
+    .aq-meter > * {
+      background: Highlight;
+      border-inline-end: 1px solid Canvas;
+    }
+    .aq-meter > * > * {
+      color: HighlightText;
+    }
+  }
+}

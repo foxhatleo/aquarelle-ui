@@ -1,0 +1,269 @@
+@layer aquarelle {
+  .aq-fields {
+    margin: 0;
+    border: none;
+    padding: 0;
+  }
+  .aq-fields,
+  .aq-dates,
+  .aq-options {
+    min-inline-size: 0;
+  }
+  /* The fields of a section set this for their own words. */
+  .aq-fields-description,
+  .aq-uploads,
+  .aq-errors,
+  .aq-save > output {
+    overflow-wrap: anywhere;
+    font-size: var(--aq-type-sm);
+    line-height: var(--aq-leading-body);
+  }
+  .aq-fields > legend {
+    padding: 0;
+    margin-block-end: var(--aq-space-sm);
+  }
+  .aq-fields-title {
+    margin: 0;
+    font: inherit;
+  }
+  .aq-fields-description,
+  .aq-upload-area > span,
+  .aq-uploads li > svg {
+    color: var(--aq-text-muted);
+  }
+  .aq-fields-body,
+  .aq-options-list,
+  .aq-options-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--aq-space-xs);
+  }
+  .aq-fields-body {
+    gap: var(--aq-space-md);
+  }
+  .aq-options-body > button {
+    justify-self: start;
+  }
+  .aq-options-status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--aq-space-xs);
+  }
+  .aq-options-status > button {
+    flex: none;
+  }
+  .aq-options-status > [data-unused] {
+    visibility: hidden;
+  }
+  .aq-options-status > output,
+  .aq-options-body > span {
+    font-size: var(--aq-type-sm);
+  }
+  .aq-options-body .aq-field-label {
+    font-weight: 500;
+  }
+  .aq-upload-details > [data-status="failed"],
+  .aq-options-status > [data-status="failed"] {
+    color: var(--aq-danger);
+  }
+  .aq-field-help:has(+ .aq-options-body) {
+    margin-block-end: var(--aq-space-xs);
+  }
+  /* The whole queue takes dropped files, and this part shows it. */
+  .aq-upload-area {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: end;
+    gap: var(--aq-space-sm);
+    padding: var(--aq-space-sm);
+    border: 1px dashed var(--aq-border-control);
+    border-radius: var(--aq-radius-control);
+    outline-offset: -2px;
+  }
+  /* These words take what the buttons leave. Without room for a word, the last button moves below. */
+  .aq-upload-area > span {
+    flex: 1 1 4.5em;
+    max-inline-size: 100%;
+    overflow-wrap: break-word;
+  }
+  /* A finger cannot drag a file, and in a small window Clear all needs the room. */
+  @media (pointer: coarse), (max-width: 30em) {
+    .aq-upload-area > span {
+      display: none;
+    }
+  }
+  .aq-upload-area:has([aria-invalid="true"]) {
+    border: 1px solid var(--aq-danger);
+    outline: 1px solid var(--aq-danger);
+  }
+  .aq-upload-area:has(:disabled) > span {
+    display: none;
+  }
+  [data-over] > .aq-field > .aq-upload-area {
+    background: var(--aq-accent-subtle);
+    outline: var(--aq-focus-width) solid var(--aq-focus);
+    --aq-text-muted: var(--aq-on-accent-subtle);
+  }
+  .aq-uploads > ul {
+    margin: var(--aq-space-xs) 0 0;
+    padding: 0;
+    list-style-type: "";
+    border: 1px solid var(--aq-border);
+    border-radius: var(--aq-radius-control);
+  }
+  .aq-uploads li {
+    display: flex;
+    align-items: center;
+    gap: var(--aq-space-xs);
+    padding: var(--aq-space-sm);
+  }
+  .aq-uploads li + li {
+    border-block-start: 1px solid var(--aq-border);
+  }
+  /* Level with the first line of a long name. */
+  .aq-errors > svg,
+  .aq-uploads li > svg,
+  .aq-upload-details svg {
+    flex: none;
+    align-self: start;
+    block-size: 1lh;
+    forced-color-adjust: auto;
+  }
+  .aq-upload-details {
+    flex: 1;
+    min-inline-size: 0;
+  }
+  .aq-upload-details > div {
+    display: flex;
+    align-items: center;
+    gap: var(--aq-space-2xs);
+    color: var(--aq-text-muted);
+  }
+  .aq-upload-details > [data-status="complete"] > svg {
+    color: var(--aq-success);
+  }
+  .aq-upload-details .aq-meter {
+    flex: 1 1 2rem;
+    max-inline-size: 12rem;
+    margin-inline-start: var(--aq-space-2xs);
+  }
+  /* File names belong to the queue. The native picker remains the keyboard and pointer target. */
+  .aq-upload-picker {
+    position: relative;
+    margin-inline-end: auto;
+    display: flex;
+    align-items: center;
+    min-block-size: var(--aq-control-sm);
+    padding-inline: var(--aq-control-padding-sm);
+    border: 1px solid var(--aq-border-control);
+    background: var(--aq-surface-raised);
+    color: var(--aq-text);
+    border-radius: var(--aq-radius-control);
+    font-weight: var(--aq-weight-strong);
+    cursor: pointer;
+  }
+  .aq-options-body + .aq-field-feedback {
+    margin-block-start: var(--aq-space-xs);
+  }
+  .aq-upload-picker:hover {
+    background: var(--aq-surface-hover);
+  }
+  .aq-errors:focus,
+  .aq-errors a:focus-visible,
+  .aq-upload-picker:has(:focus-visible) {
+    outline: var(--aq-focus-width) solid var(--aq-focus);
+    outline-offset: var(--aq-focus-offset);
+  }
+  .aq-upload-picker input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: inherit;
+  }
+  .aq-upload-picker:has(:disabled) {
+    border-color: transparent;
+    background: var(--mantine-color-disabled);
+    color: var(--aq-text-disabled);
+    cursor: not-allowed;
+  }
+  @media (forced-colors: active) {
+    .aq-upload-picker:has(:disabled) {
+      border-color: GrayText;
+      color: GrayText;
+    }
+  }
+  /* The same box as the danger Alert, which belongs to the main stylesheet. */
+  .aq-errors {
+    display: flex;
+    gap: var(--aq-space-xs);
+    padding: var(--aq-space-sm);
+    border: 1px solid var(--aq-danger-border);
+    border-radius: var(--aq-radius-control);
+    background: var(--aq-danger-bg);
+    color: var(--aq-danger);
+  }
+  .aq-errors > svg {
+    margin-inline-start: -0.09375rem;
+  }
+  .aq-errors > div > strong {
+    display: block;
+  }
+  .aq-errors ul {
+    display: grid;
+    gap: var(--aq-space-2xs);
+    margin: var(--aq-space-xs) 0 0;
+    padding: 0;
+    /* An empty marker, because Safari stops calling this a list with none. */
+    list-style-type: "";
+    color: var(--aq-text);
+  }
+  .aq-errors ul:has(> li + li) {
+    padding-inline-start: 1.2em;
+    list-style-type: disc;
+  }
+  .aq-errors a {
+    color: inherit;
+  }
+  @media (pointer: coarse) {
+    /* The room for a finger is space enough. */
+    .aq-errors ul {
+      gap: 0;
+      margin-block: 0 calc(-1 * var(--aq-space-xs));
+    }
+    .aq-errors a {
+      /* The bullet takes the first line of a block, but the last one of an inline block. */
+      display: block;
+      inline-size: fit-content;
+      padding-block: calc((var(--aq-control-md) - 1lh) / 2);
+    }
+  }
+  .aq-save {
+    border-block-start: 1px solid var(--aq-border);
+    padding-block-start: var(--aq-space-md);
+    display: flex;
+    flex-flow: row-reverse wrap;
+    align-items: flex-start;
+    gap: var(--aq-space-sm);
+  }
+  .aq-save-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: end;
+    gap: var(--aq-space-xs);
+  }
+  /* The actions come first in the markup, so they stay put. The fixed basis keeps a long status beside them. */
+  .aq-save > output {
+    flex: 1 1 6rem;
+    align-content: center;
+    min-inline-size: 0;
+    min-block-size: var(--aq-control-sm);
+  }
+  /* An empty status takes no row, but stays there for screen readers to notice its next text. */
+  .aq-save > output:empty {
+    position: absolute;
+  }
+}

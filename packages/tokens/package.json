@@ -1,0 +1,37 @@
+{
+  "name": "@aquarelle-ui/tokens",
+  "version": "0.1.0",
+  "description": "Color and typography for Aquarelle",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/foxhatleo/aquarelle-ui.git",
+    "directory": "packages/tokens"
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": {
+      "types": "./dist/styles.css.d.ts",
+      "default": "./dist/styles.css"
+    },
+    "./foundations.css": {
+      "types": "./dist/styles.css.d.ts",
+      "default": "./dist/foundations.css"
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
