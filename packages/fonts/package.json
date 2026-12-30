@@ -1,7 +1,8 @@
 {
   "name": "@aquarelle-ui/fonts",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Optional self-hosted variable typefaces for Aquarelle",
+  "homepage": "https://aquarelle.leoliang.com/",
   "license": "MIT AND OFL-1.1",
   "repository": {
     "type": "git",

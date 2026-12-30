@@ -1,5 +1,10 @@
 # @aquarelle-ui/tokens
 
+## 0.1.1
+
+The standalone example now shows where to import the stylesheet and how to apply the theme to a region of the page.
+The package homepage now links to [Storybook](https://aquarelle.leoliang.com/).
+
 ## 0.1.0
 
 First release of the design values shared by React and standalone pages.

@@ -1,5 +1,10 @@
 # @aquarelle-ui/fonts
 
+## 0.1.1
+
+The setup guide pairs each font family with its stylesheet import so you can load just the faces you need.
+The package homepage now links to [Storybook](https://aquarelle.leoliang.com/).
+
 ## 0.1.0
 
 First release of self-hosted variable fonts for Aquarelle.

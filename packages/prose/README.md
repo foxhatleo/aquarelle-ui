@@ -1,12 +1,28 @@
 # @aquarelle-ui/prose
 
+For standalone HTML, install the theme tokens alongside the reading styles.
+
 ```sh
-npm install @aquarelle-ui/prose
+npm install @aquarelle-ui/tokens @aquarelle-ui/prose
 ```
 
-Import `@aquarelle-ui/prose/styles.css` and add `class="aq-prose"` to the container for a trusted article. Use
-`@aquarelle-ui/react` with its provider and styles, or load `@aquarelle-ui/tokens/styles.css` and place the article inside
-an `aq-theme` element. No parser, renderer or font download is included.
+```js
+import "@aquarelle-ui/tokens/styles.css";
+import "@aquarelle-ui/prose/styles.css";
+```
+
+```html
+<main class="aq-theme">
+  <article class="aq-prose">
+    <h1>Night survey</h1>
+    <p>We counted twelve owls.</p>
+  </article>
+</main>
+```
+
+If you already use `AquarelleProvider`, install only `@aquarelle-ui/prose` and import its stylesheet after the React
+styles. The provider supplies the theme, so you can omit the `aq-theme` wrapper. Keep `aq-prose` on the article.
+No parser, renderer or font download is included.
 
 The styles apply to native elements only. A component inside the article keeps its own styles, and so does everything in
 it. Three components pass the styles on because they hold article text: Callout, Figure and ScrollRegion. For native

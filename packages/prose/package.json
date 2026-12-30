@@ -1,7 +1,8 @@
 {
   "name": "@aquarelle-ui/prose",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Reading typography for semantic HTML",
+  "homepage": "https://aquarelle.leoliang.com/",
   "license": "MIT",
   "repository": {
     "type": "git",

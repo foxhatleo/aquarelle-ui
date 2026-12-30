@@ -6,16 +6,24 @@ Use typed design values in JavaScript or apply the standalone stylesheet to a pl
 npm install @aquarelle-ui/tokens
 ```
 
+Import the stylesheet once in your application entry point and add `aq-theme` to the region you want to style.
+
+```js
+import "@aquarelle-ui/tokens/styles.css";
+```
+
 ```html
 <main class="aq-theme" data-accent="rose" data-appearance="dark">
   <h1>Night survey</h1>
 </main>
 ```
 
-Import `@aquarelle-ui/tokens/styles.css` in your CSS build. Leave off the attributes for Aqua and the system scheme.
-Every scope selects its own scheme and accent. Paper always gets the light scheme. A React app needs neither the class
-nor this file. There the provider supplies the colors, shadows, fonts and corners, and `@aquarelle-ui/react/styles.css`
-supplies the fixed sizes and stacking levels. It imports those from `@aquarelle-ui/tokens/foundations.css`.
+Each region can have its own accent and scheme. Omit `data-accent` for Aqua and `data-appearance` for the system
+scheme. Paper always gets the light scheme.
+
+If you use `AquarelleProvider`, skip the standalone stylesheet and the `aq-theme` class. The provider supplies the
+colors, shadows, fonts and corners. The React stylesheet `@aquarelle-ui/react/styles.css` imports the fixed sizes and
+stacking levels from `@aquarelle-ui/tokens/foundations.css`.
 
 Use `var(--aq-z-app)` for a positioned page header below dialogs. In JavaScript, import `zIndex` from
 `@aquarelle-ui/tokens` for the matching numbers. The levels are `app`, `modal`, `popover`, `overlay` and `skip`.

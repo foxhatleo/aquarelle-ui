@@ -1,5 +1,11 @@
 # @aquarelle-ui/react
 
+## 0.1.1
+
+The browser setup guide shows where to import `appearanceScript()` and how to run it before stylesheets load.
+The package now depends on `@aquarelle-ui/tokens` 0.1.1 or a compatible patch.
+The package homepage now links to [Storybook](https://aquarelle.leoliang.com/).
+
 ## 0.1.0
 
 First release for React and React DOM 19.2 or later in the 19.x line. Import `@aquarelle-ui/react/styles.css` once

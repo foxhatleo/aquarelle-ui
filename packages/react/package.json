@@ -1,7 +1,8 @@
 {
   "name": "@aquarelle-ui/react",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Accessible React components and an opinionated Mantine theme",
+  "homepage": "https://aquarelle.leoliang.com/",
   "license": "MIT",
   "repository": {
     "type": "git",

@@ -25,7 +25,8 @@ export function App() {
 
 For server rendering, spread `getDocumentProps()` on the root `html` element and put `AppearanceScript` in the
 head. Both exports are available from `@aquarelle-ui/react/ssr`. Set the same initial scheme on the script and provider.
-Without a server, put the text that `appearanceScript()` returns in the head of your HTML file.
+Without a server, put the JavaScript returned by `appearanceScript()` from `@aquarelle-ui/react/ssr` inside a
+`<script>` element in the head of your HTML file, before any stylesheets.
 Use one provider per document. Import local styles after Aquarelle. The fonts and reading styles are optional packages.
 
 ## Optional workflows

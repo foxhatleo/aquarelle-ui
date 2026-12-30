@@ -4,9 +4,17 @@
 npm install @aquarelle-ui/fonts
 ```
 
-Import `@aquarelle-ui/fonts/styles.css` once for all three families. Alternatively import `sans.css`, `mono.css` or
-`serif.css` from this package to include only the faces you need. The stylesheets declare variable faces and preserve
-Unicode ranges. Your bundler serves the WOFF2 files locally. No remote font stylesheet is required.
+Import `@aquarelle-ui/fonts/styles.css` once before the theme styles for all three families. To load individual
+families, choose only the imports you need.
+
+```js
+import "@aquarelle-ui/fonts/sans.css"; // Geist Variable
+import "@aquarelle-ui/fonts/mono.css"; // Geist Mono Variable
+import "@aquarelle-ui/fonts/serif.css"; // Newsreader Variable
+```
+
+The stylesheets declare variable faces and preserve Unicode ranges. Your bundler serves the WOFF2 files locally.
+No remote font stylesheet is required.
 
 `serif.css` also declares `Newsreader Fallback`, the system's Georgia fitted to the width and height of Newsreader. The
 default serif stack names it, so titles keep their lines when Newsreader arrives late. Add it after `Newsreader Variable`
