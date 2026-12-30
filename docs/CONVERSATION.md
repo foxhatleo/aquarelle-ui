@@ -137,6 +137,7 @@ Your application offers a picker, and uploads and stores the files. The chat pas
 your picker calls.
 
 ```tsx
+import { Button, FileButton } from "@aquarelle-ui/react";
 import { Chat, type ChatAttachment } from "@aquarelle-ui/react/chat";
 import { useState } from "react";
 
@@ -151,12 +152,11 @@ export function Conversation() {
     setFiles((before) => [...before, ...stored]);
   }
   const picker = (
-    <input
-      type="file"
+    <FileButton
       accept={accept}
       multiple
-      aria-label="Attach files"
-      onChange={(event) => void add(Array.from(event.currentTarget.files ?? []))}
+      onPick={add}
+      renderTrigger={(props) => <Button {...props}>Attach files</Button>}
     />
   );
   return (

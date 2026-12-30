@@ -24,7 +24,7 @@ const defaults = {
 const hosts = Object.fromEntries(
   Object.entries(defaults).flatMap(([tag, names]) => names.split(" ").map((name) => [name, tag])),
 );
-const generics = { FileInput: "<boolean>", DataTable: "<Row>" };
+const generics = { FileButton: "<boolean>", FileInput: "<boolean>", DataTable: "<Row>" };
 const all = [
   // Not a component with a page. The Theme page lists its props.
   "AquarelleProvider",

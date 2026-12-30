@@ -68,3 +68,13 @@ export const dropFiles: Play = async ({ canvasElement, canvas }) => {
   await expect(within(await row("report.pdf")).getByText("File type not accepted")).toBeVisible();
   await expect(canvas.queryByRole("button", { name: /Retry/ })).not.toBeInTheDocument();
 };
+
+export const pickFile: Play = async ({ canvasElement, canvas, args, userEvent }) => {
+  const file = new File(["station,depth"], "survey.csv", { type: "text/csv" });
+  const input = canvasElement.querySelector<HTMLInputElement>("input[type=file]")!;
+  await expect(canvas.getByRole("button", { name: "Import notes" })).toBeEnabled();
+  await userEvent.upload(input, file);
+  await expect(args.onPick).toHaveBeenCalledWith(file);
+  await expect(canvas.getByText("survey.csv")).toBeVisible();
+  await expect(input.files).toHaveLength(0);
+};

@@ -5,6 +5,7 @@ export type Play = NonNullable<
   StoryObj<{
     onClick?: unknown;
     onChange?: unknown;
+    onPick?: unknown;
     onConfirm?: { mockImplementationOnce: (impl: () => Promise<void>) => unknown };
     onQueryChange?: unknown;
     onSelectionChange?: unknown;

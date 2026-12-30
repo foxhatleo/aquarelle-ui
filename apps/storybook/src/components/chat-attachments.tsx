@@ -1,7 +1,7 @@
-import { ActionIcon } from "@aquarelle-ui/react";
+import { ActionIcon, FileButton } from "@aquarelle-ui/react";
 import { Chat, type ChatAttachment, type ChatStream } from "@aquarelle-ui/react/chat";
 import { PlusIcon } from "@phosphor-icons/react";
-import { useRef, useState } from "react";
+import { useState } from "react";
 
 const stream: ChatStream = async function* ({ attachments = [] }) {
   yield `Received ${attachments.map(({ name }) => name).join(" and ") || "no files"}.`;
@@ -18,36 +18,6 @@ export const toAttachment = (file: File): ChatAttachment => ({
 });
 const first: ChatAttachment = { type: "file", id: "tide-log", name: "tide-log.csv", mediaType: "text/csv" };
 
-function Picker({ onPick }: { onPick: (files: File[]) => void }) {
-  const input = useRef<HTMLInputElement>(null);
-  return (
-    <>
-      <ActionIcon
-        aria-label="Attach files"
-        title="Attach files"
-        variant="subtle"
-        color="neutral"
-        size="xs"
-        onClick={() => input.current?.click()}
-      >
-        <PlusIcon weight="bold" />
-      </ActionIcon>
-      <input
-        ref={input}
-        type="file"
-        accept={accept}
-        multiple
-        hidden
-        onChange={({ currentTarget }) => {
-          const picked = Array.from(currentTarget.files ?? []);
-          currentTarget.value = "";
-          onPick(picked);
-        }}
-      />
-    </>
-  );
-}
-
 export function Example() {
   const [files, setFiles] = useState<readonly ChatAttachment[]>([first]);
   const add = (added: File[]) => setFiles((before) => [...before, ...added.map(toAttachment)]);
@@ -58,7 +28,25 @@ export function Example() {
       onAttachmentsChange={setFiles}
       onAttach={add}
       accept={accept}
-      controls={<Picker onPick={add} />}
+      controls={
+        <FileButton
+          multiple
+          accept={accept}
+          onPick={add}
+          renderTrigger={(props) => (
+            <ActionIcon
+              {...props}
+              aria-label="Attach files"
+              title="Attach files"
+              variant="subtle"
+              color="neutral"
+              size="xs"
+            >
+              <PlusIcon weight="bold" aria-hidden />
+            </ActionIcon>
+          )}
+        />
+      }
     />
   );
 }

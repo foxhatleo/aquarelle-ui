@@ -7,6 +7,7 @@
       "ButtonGroup",
       "CloseButton",
       "CopyButton",
+      "FileButton",
       "UnstyledButton"
     ],
     "Inputs": [
@@ -367,6 +368,7 @@
     "Drawer": ["sheet", "side panel", "dialog"],
     "EmptyState": ["blank slate", "no results"],
     "ErrorSummary": ["validation summary"],
+    "FileButton": ["attach files", "file picker button"],
     "FileInput": ["file picker"],
     "FocusTrap": ["focus lock"],
     "FormSection": ["field group"],

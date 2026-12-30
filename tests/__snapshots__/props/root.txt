@@ -375,6 +375,13 @@ EmptyStateProps
 FieldsetProps
   without __size, __vars, attributes, color, mod, radius, styles, unstyled, vars, 29 style props
 
+FileButtonProps
+  accept?: string
+  disabled?: boolean
+  multiple?: Multiple
+  onPick: (files: Multiple extends true ? File[] : File) => void
+  renderTrigger: (props: { type: "button"; disabled: boolean; onClick: () => void; }) => ReactNode
+
 FileInputProps
   without __bottomSection, __bottomSectionProps, __clearSection, __clearSectionMode, __clearable, __defaultRightSection, __size, __vars, attributes, color, mod, radius, styles, unstyled, vars, 29 style props
 

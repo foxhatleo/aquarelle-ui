@@ -17,7 +17,10 @@ export default {
       guidance:
         "Describe the accepted formats in text. A single choice returns a File or null, and `multiple` returns a list. Clear the selection before you switch modes. People can also drop files on the field. Those that do not match `accept` stay out, and the field says so. Name extensions in `accept`, because systems disagree on the type of a file such as a CSV. Check every file again on the server.",
       tryIt: "Drop a text or CSV file on the field, then one of another kind.",
-      alternatives: { UploadQueue: "files upload at once and people follow the progress" },
+      alternatives: {
+        FileButton: "a button starts an import or adds an attachment",
+        UploadQueue: "files upload at once and people follow the progress",
+      },
       related: ["UploadQueue", "TextInput"],
     },
   },

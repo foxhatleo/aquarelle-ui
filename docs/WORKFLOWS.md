@@ -206,6 +206,15 @@ in a calendar.
 
 #### Files
 
+FileButton opens the system picker for an action such as attaching files to a message. Spread the props from
+`renderTrigger` onto a Button or an ActionIcon with an accessible name. The button never submits a form. Disabling
+FileButton also disables its hidden input and discards a choice that arrives while disabled.
+
+- `onPick` receives a File, or a File array with `multiple`. Show the result beside the button.
+- The input clears before the callback, so the same file can be chosen again. Cancelling or choosing nothing leaves the
+  result alone. The picker stops the input’s cancel event from bubbling to a surrounding dialog.
+- `accept` guides the picker. Check the files in your application.
+
 FileInput sends its files with the form. UploadQueue uploads them right away and holds them only in memory. People can
 also drop files on both.
 
