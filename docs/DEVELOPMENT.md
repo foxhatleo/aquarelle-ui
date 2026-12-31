@@ -40,6 +40,12 @@ text in **Workflows → Localized records**, which has its own words in German, 
 
 Before you commit a fix, run its new test against the previous commit and see it fail.
 
+**Browser tests** run with three workers and a 25-second limit per test. Split long journeys at independent steps.
+When focus can scroll the page, measure both edges of a gap together after focus moves. Let the locator wait for a
+stable target before using pointer coordinates. Use the Playwright clock to hold a sample in progress while testing
+cancellation or to advance time between movements when a menu checks pointer speed. Repeat a suspect case locally
+with `pnpm test:browser --project=webkit --repeat-each=10 -g "part of the test name"`.
+
 **Component tests** read the source of the React package and React's development build, so they need a build of the
 tokens package only.
 

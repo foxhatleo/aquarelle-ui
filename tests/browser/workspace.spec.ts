@@ -3,7 +3,8 @@ import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 
 import { story } from "./story.js";
-test("Field inbox", async ({ page }) => {
+
+test("Field inbox layout adapts to the viewport", async ({ page }) => {
   await story(page, "workflows-field-inbox--overview");
   const header = (await page.locator(".aq-page-head").boundingBox())!;
   expect((await page.locator(".aq-split").boundingBox())!.y - header.y - header.height).toBeCloseTo(12, 0);
@@ -16,19 +17,32 @@ test("Field inbox", async ({ page }) => {
     const [title, button] = [page.locator(".aq-page-head h2"), page.locator(".aq-mobile-menu button")];
     expect((await button.boundingBox())!.y).toBeLessThan((await title.boundingBox())!.y + 36);
   }
+});
+
+test("Field inbox supports keyboard selection and resizing in both directions", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 760 });
+  await story(page, "workflows-field-inbox--overview");
+  const bar = page.getByRole("separator", { name: "Notes width" });
+  await expect(bar).toBeHidden();
   await page.setViewportSize({ width: 1280, height: 760 });
+  await expect(bar).toBeVisible();
   const note = page.getByRole("button", { name: "Salt Marsh" });
   await note.focus();
   await page.keyboard.press("Enter");
   await expect(page.getByRole("button", { name: "Back to list" })).toBeHidden();
   await expect(note).toBeFocused();
-  const bar = page.getByRole("separator", { name: "Notes width" });
   await bar.focus();
   await page.keyboard.press("ArrowRight");
   await expect(bar).toHaveAttribute("aria-valuenow", "44");
   await bar.evaluate((el) => el.setAttribute("dir", "rtl"));
   await bar.press("ArrowRight");
   await expect(bar).toHaveAttribute("aria-valuenow", "42");
+});
+
+test("Field inbox opens commands outside search and exposes navigation after narrowing", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 760 });
+  await story(page, "workflows-field-inbox--overview");
+  const bar = page.getByRole("separator", { name: "Notes width" });
   await page.getByRole("searchbox").press("Control+k");
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await page.getByRole("button", { name: "Commands" }).click();

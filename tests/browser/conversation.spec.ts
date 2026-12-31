@@ -403,6 +403,7 @@ test("the example takes a file, asks before a change and edits a question, by ke
   baseURL,
 }) => {
   await page.setViewportSize({ width: 375, height: 760 });
+  await page.clock.install();
   await story(page, "workflows-ai-conversation--overview");
   const outside: string[] = [];
   page.on("request", (request) => {
@@ -421,9 +422,14 @@ test("the example takes a file, asks before a change and edits a question, by ke
   await expect(status).toHaveText("Waiting for your approval");
   await expect(page.getByRole("article", { name: "You" }).getByRole("link", { name: "tide-log.csv" })).toBeVisible();
 
+  // The sample completes after 600 ms. Let Stop win regardless of the test runner's speed.
+  await page.clock.pauseAt(Date.now() + 60_000);
   await button("Approve Exclude 2 stations").press("Enter");
   await expect(row("In progress")).toBeFocused();
   await button("Stop").press("Enter");
+  // The original operation can finish in the background without changing the stopped row.
+  await page.clock.runFor(700);
+  await page.clock.resume();
   await expect(row("Stopped")).toBeVisible();
   await button("Retry").press("Enter");
   // The tool never reported back, so the reader is asked about the same change again.

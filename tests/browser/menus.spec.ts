@@ -8,12 +8,26 @@ async function center(target: Locator) {
   return [box.x + box.width / 2, box.y + box.height / 2] as const;
 }
 test("a straight line to the last folder crosses the next submenu without opening it", async ({ page }) => {
+  await page.clock.install();
   await story(page, id);
   await page.getByRole("button", { name: "More actions" }).click();
   const item = (name: string) => page.getByRole("menuitem", { name, exact: true });
   await item("Move to folder").hover();
   await expect(item("Tides")).toBeVisible();
-  await page.mouse.move(...(await center(item("Tides"))), { steps: 6 });
+  // Wait for a stable target without moving the pointer off the parent item.
+  await item("Tides").scrollIntoViewIfNeeded();
+  // The menu checks pointer speed and closes after a 40 ms pause. Give each step one frame
+  // even if the runner stalls between mouse events.
+  await page.clock.pauseAt(Date.now() + 60_000);
+  const [x, y] = await center(item("Move to folder"));
+  const [endX, endY] = await center(item("Tides"));
+  await page.mouse.move(x, y);
+  const steps = 6;
+  for (let step = 1; step <= steps; step++) {
+    await page.clock.runFor(16);
+    await page.mouse.move(x + ((endX - x) * step) / steps, y + ((endY - y) * step) / steps);
+  }
+  await page.clock.resume();
   await expect(item("Tides")).toBeVisible();
   await expect(item("Copy link")).toBeHidden();
   await page.mouse.click(...(await center(item("Tides"))));
