@@ -1,5 +1,26 @@
 # @aquarelle-ui/react
 
+## 0.2.0
+
+### Upgrading translations
+
+If you check translations with `CompleteLabels`, add `commandPalette.loading` to each translation. Partial label sets
+still work and fall back to “Loading commands” in English.
+
+### New features
+
+- **Transcript.** Set `followPaused` to keep a choice in view while a preview below it grows or shrinks. Readers can
+  still scroll or jump to the latest message. Releasing the pause preserves the position of readers who scrolled back.
+- **CommandPalette.** Pass `filter={false}` to display results in the order your search returns them. Set `pending`
+  while loading to disable commands and announce `labels.loading` for slower searches. The highlight follows the
+  command ID when results refresh. If the command disappears, Enter waits for a new selection.
+- **FileButton.** Open the native file picker from a `Button` or `ActionIcon`. The `onPick` callback receives a
+  `File`, or a `File[]` with `multiple`. Users can select the same file again. Cancelling skips the callback.
+
+  ```tsx
+  <FileButton multiple onPick={attach} renderTrigger={(props) => <Button {...props}>Attach files</Button>} />
+  ```
+
 ## 0.1.1
 
 The browser setup guide shows where to import `appearanceScript()` and how to run it before stylesheets load.
