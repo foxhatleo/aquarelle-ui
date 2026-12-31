@@ -66,7 +66,13 @@ const isShortcut = (event: KeyboardEvent) =>
   !event.altKey &&
   !event.shiftKey &&
   (event.key.toLowerCase() === "k" || (event.code === "KeyK" && event.key.length === 1 && !/^[a-z]$/i.test(event.key)));
-const writable = "input,textarea,select,[contenteditable],[role=textbox],[role=dialog]";
+function keepsShortcut(target: EventTarget | null) {
+  if (!(target instanceof Element)) return false;
+  return (
+    (target instanceof HTMLElement && target.isContentEditable) ||
+    target.closest("input,textarea,select,[role=textbox],[role=dialog],[role=alertdialog]")
+  );
+}
 /** Toggle the palette. The browser must not get a second press or a repeat, because it may have its own use for it. */
 function useShortcut(enabled: boolean, open: boolean, toggle: () => void) {
   const latest = useRef({ open, toggle });
@@ -78,7 +84,7 @@ function useShortcut(enabled: boolean, open: boolean, toggle: () => void) {
     function handle(event: KeyboardEvent) {
       if (event.defaultPrevented || event.isComposing || event.keyCode === 229 || !isShortcut(event)) return;
       // The open palette has focus in its own field and dialog.
-      if (!latest.current.open && event.target instanceof Element && event.target.closest(writable)) return;
+      if (!latest.current.open && keepsShortcut(event.target)) return;
       event.preventDefault();
       if (!event.repeat) latest.current.toggle();
     }
@@ -160,6 +166,7 @@ export function CommandPalette({
   }, [open, pending, term]);
   // A command decides where focus goes after it. Mantine would take it back to the button a moment later.
   const [ran, mark] = useState(false);
+  const id = useId();
   const opener = useRef<Element | null>(null);
   // Keep the closing dialog still. Reopening can cancel its exit animation and the reset callback with it.
   const session = useRef<"idle" | "open" | "closing">("idle");
@@ -173,12 +180,20 @@ export function CommandPalette({
       if (session.current === "open") session.current = "closing";
       return;
     }
-    if (session.current === "closing") finishExit();
-    else if (session.current === "idle") opener.current = document.activeElement;
+    const active = document.activeElement;
+    if (session.current === "closing") {
+      finishExit();
+      // The previous command may have moved focus to a new opener during the exit transition.
+      if (
+        active &&
+        active !== document.body &&
+        !active.closest('[role="dialog"]')?.contains(document.getElementById(id))
+      )
+        opener.current = active;
+    } else if (session.current === "idle") opener.current = active;
     session.current = "open";
     mark(false);
   }, [open]);
-  const id = useId();
   useEffect(() => {
     if (index >= 0) document.getElementById(id + "-" + index)?.scrollIntoView({ block: "nearest" });
   }, [id, index]);
@@ -249,6 +264,8 @@ export function CommandPalette({
           if (e.key === "Enter") e.preventDefault();
           if (!open || pending || !rows.length) return;
           if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+            // Selecting or navigating query text must not change the target of Enter.
+            if (e.shiftKey || e.metaKey || e.ctrlKey || e.altKey) return;
             e.preventDefault();
             step(e.key === "ArrowDown");
           }

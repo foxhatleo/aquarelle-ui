@@ -208,3 +208,15 @@ test("pending, failure, empty, successful retry and late failure, keyboard and s
   await userEvent.keyboard("{Enter}");
   expect(run).toHaveBeenCalledTimes(1);
 });
+
+test("selecting query text leaves the ranked command active for Enter", async () => {
+  const a = station("4"),
+    b = station("1");
+  await render(<CommandPalette defaultOpened defaultQuery="estuary" filter={false} commands={[a, b]} />);
+  await expect.element(field).toHaveFocus();
+  await userEvent.keyboard("{End}{Shift>}{ArrowUp}{/Shift}");
+  expect(active()).toBe(a.label);
+  await userEvent.keyboard("{Enter}");
+  expect(a.run).toHaveBeenCalledTimes(1);
+  expect(b.run).not.toHaveBeenCalled();
+});
