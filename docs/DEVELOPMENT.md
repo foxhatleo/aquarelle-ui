@@ -375,14 +375,14 @@ highlighter gets into the button app.
 | ------------------ | ------- | -------- | -------- | --------- |
 | Button app         | 94,084  | 110,000  | 35,845   | 36,500    |
 | Added by Aquarelle | 11,843  | 12,000   | 7,468    | 7,500     |
-| Larger fixture     | 171,312 | 172,000  | 45,684   | 46,400    |
+| Larger fixture     | 171,321 | 172,000  | 45,684   | 46,400    |
 
 Files that load on demand do not count here. The highlighter for code has limits of its own.
 
 | On demand                   | JS size | JS limit |
 | --------------------------- | ------- | -------- |
 | Highlighter, once           | 40,117  | 44,000   |
-| Largest language, with Ruby | 189,338 | 200,000  |
+| Largest language, with Ruby | 189,335 | 200,000  |
 
 The Ruby grammar can contain twelve other languages, and brings them along. Most languages are below 17,000 bytes. The
 check prints them all.
@@ -391,7 +391,7 @@ The fixture then adds each optional entry to the button app in turn, with all it
 
 | Entry          | JS size | JS limit | CSS size | CSS limit |
 | -------------- | ------- | -------- | -------- | --------- |
-| `chat`         | 21,976  | 22,000   | 1,987    | 2,000     |
+| `chat`         | 21,988  | 22,000   | 1,987    | 2,000     |
 | `code`         | 8,622   | 14,000   | 625      | 700       |
 | `data`         | 12,708  | 17,000   | 710      | 900       |
 | `editorial`    | 3,117   | 5,000    | 517      | 600       |
@@ -399,7 +399,7 @@ The fixture then adds each optional entry to the button app in turn, with all it
 | `forms`        | 22,062  | 25,000   | 862      | 900       |
 | Dates in it    |         |          | 867      | 1,000     |
 | `motion`       | 850     | 5,000    | 510      | 750       |
-| `workspace`    | 24,913  | 35,000   | 744      | 1,000     |
+| `workspace`    | 24,954  | 35,000   | 744      | 1,000     |
 | `features.css` |         |          | 7,022    | 7,300     |
 
 The JS sizes count what a page loads at first. The calendar of DateField and DateRange comes in a file of its own when a
