@@ -80,14 +80,17 @@ for (const width of [375, 960])
     );
   });
 test("manual up during pause survives release, new growth and keyboard return", async () => {
+  // Keyboard scrolling can reach the end tolerance before the browser delivers the last scroll event.
+  async function scrollWithKey(key: "{PageUp}" | "{End}") {
+    const finished = new Promise((resolve) => view().addEventListener("scrollend", resolve, { once: true }));
+    await userEvent.keyboard(key);
+    await finished;
+  }
   const { rerender } = await start();
   await rerender(show(true, 390));
   await wait();
   view().focus({ preventScroll: true });
-  // Firefox animates PageUp even with reduced motion. Record only a settled offset.
-  const finished = new Promise((resolve) => view().addEventListener("scrollend", resolve, { once: true }));
-  await userEvent.keyboard("{PageUp}");
-  await finished;
+  await scrollWithKey("{PageUp}");
   await expect.poll(() => end()).toBeGreaterThan(375);
   await wait();
   const before = view().scrollTop;
@@ -95,8 +98,9 @@ test("manual up during pause survives release, new growth and keyboard return", 
   await wait();
   expect(view().scrollTop).toBeCloseTo(before, 0);
   expect(latest()).not.toBeNull();
-  await userEvent.keyboard("{End}");
+  await scrollWithKey("{End}");
   await expect.poll(end).toBeLessThan(3);
+  await expect.poll(latest).toBeNull();
   await rerender(show(false, 540));
   await wait();
   expect(end()).toBeLessThan(3);
