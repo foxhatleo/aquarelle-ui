@@ -275,7 +275,7 @@ for (const group of ["start-here", "foundations", "patterns"]) {
       expect(guides.length).toBeGreaterThanOrEqual(4);
       const pages = guides
         .filter(({ id }) => id !== "start-here--introduction")
-        .sort((a, b) => a.id.localeCompare(b.id))
+        .toSorted((a, b) => a.id.localeCompare(b.id))
         .filter((_, index) => index % batches === batch);
       for (const { id, name } of pages) {
         await story(page, id);
