@@ -13,6 +13,8 @@ test("a straight line to the last folder crosses the next submenu without openin
   const item = (name: string) => page.getByRole("menuitem", { name, exact: true });
   await item("Move to folder").hover();
   await expect(item("Tides")).toBeVisible();
+  // Wait for a stable target without moving the pointer off the parent item.
+  await item("Tides").scrollIntoViewIfNeeded();
   await page.mouse.move(...(await center(item("Tides"))), { steps: 6 });
   await expect(item("Tides")).toBeVisible();
   await expect(item("Copy link")).toBeHidden();

@@ -269,8 +269,14 @@ test("focused fields clear adjacent text when feedback wraps", async ({ page }) 
   );
   expect(control.y - label.y - label.height).toBeGreaterThan(ring);
   expect(feedback.y - control.y - control.height).toBeGreaterThan(ring);
-  const hint = await rect(page.locator(".aq-field-help"));
+  await expect(page.locator(".aq-field-help")).toBeVisible();
   const notes = page.getByRole("textbox", { name: "Conditions" });
   await notes.focus();
-  expect((await rect(notes)).y - hint.y - hint.height).toBeGreaterThan(ring);
+  await expect(notes).toBeFocused();
+  // Focusing the field can scroll the page. Read both edges in the same frame.
+  const gap = await notes.evaluate((field) => {
+    const hint = document.querySelector(".aq-field-help")!;
+    return field.getBoundingClientRect().top - hint.getBoundingClientRect().bottom;
+  });
+  expect(gap).toBeGreaterThan(ring);
 });

@@ -42,8 +42,9 @@ test("a drag that ends outside the dialog keeps it open, and both ends of the ar
   await story(page, "components-inputs-colorinput--dialog");
   const { dialog, area, number } = parts(page);
   await expect(area).toBeFocused();
+  // Let the locator wait for the slider to settle before starting the drag.
+  await area.hover({ position: { x: 40, y: 40 } });
   const box = (await area.boundingBox())!;
-  await page.mouse.move(box.x + 40, box.y + 40);
   await page.mouse.down();
   await page.mouse.move(box.x + 60, 10, { steps: 4 });
   await page.mouse.move(20, 10, { steps: 4 });

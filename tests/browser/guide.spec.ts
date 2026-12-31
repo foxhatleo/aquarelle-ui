@@ -263,24 +263,23 @@ test("only components open with the panel for controls", async ({ page }) => {
   await expect(controls).toBeVisible();
 });
 
-// One test for each group, because opening every guide in one takes WebKit close to the time limit.
-for (const [group, least] of [
-  ["start-here", 4],
-  ["foundations", 4],
-  ["patterns", 4],
-] as const) {
-  test(`a guide in ${group} has the title that its link promises`, async ({ page }) => {
-    const { entries } = (await (await page.request.get("/index.json")).json()) as {
-      entries: Record<string, { id: string; name: string }>;
-    };
-    const guides = Object.values(entries).filter(({ id }) => id.startsWith(`${group}--`));
-    expect(guides.length).toBeGreaterThanOrEqual(least);
-    for (const { id, name } of guides) {
-      if (id === "start-here--introduction") continue;
-      await story(page, id);
-      await expect.soft(page.getByRole("heading", { level: 1 }), id).toHaveText(name);
-    }
-  });
+// Keep each batch short on WebKit. Discover all guides from the index, including new ones.
+const batches = 3;
+for (const group of ["start-here", "foundations", "patterns"]) {
+  for (let batch = 0; batch < batches; batch++) {
+    test(`a guide in ${group} has the title that its link promises (batch ${batch + 1})`, async ({ page }) => {
+      const { entries } = (await (await page.request.get("/index.json")).json()) as {
+        entries: Record<string, { id: string; name: string }>;
+      };
+      const guides = Object.values(entries).filter(({ id }) => id.startsWith(`${group}--`));
+      expect(guides.length).toBeGreaterThanOrEqual(4);
+      for (const { id, name } of guides.filter((_, index) => index % batches === batch)) {
+        if (id === "start-here--introduction") continue;
+        await story(page, id);
+        await expect.soft(page.getByRole("heading", { level: 1 }), id).toHaveText(name);
+      }
+    });
+  }
 }
 
 test("an example stands clear of the prose before it", async ({ page }) => {
