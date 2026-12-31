@@ -53,8 +53,12 @@ test("survey status follows data edits, and corrected dates clear the message be
   await submit.click();
   await expect(saved).toBeVisible();
   await page.getByRole("searchbox").fill("north");
+  // North Jetty is already in the old results and moves when the other stations disappear.
+  const stations = page.getByRole("radiogroup", { name: "Station" });
+  await expect(stations.getByRole("radio")).toHaveCount(1);
+  await expect(stations).toHaveAttribute("aria-busy", "false");
   await expect(saved).toBeVisible();
-  await page.getByRole("radio", { name: "North Jetty" }).check();
+  await stations.getByRole("radio", { name: "North Jetty" }).check();
   await expect(saved).toBeHidden();
   await submit.click();
   await expect(saved).toBeVisible();
