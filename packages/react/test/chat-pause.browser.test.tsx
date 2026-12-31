@@ -324,3 +324,50 @@ test("resizing until everything fits clears the jump action even without a scrol
   await wait();
   expect(latest()).toBeNull();
 });
+
+test("focusing a choice between a resize and its observation anchors the reader without a scroll event", async () => {
+  const { rerender } = await render(show(false, 190));
+  await wait();
+  const before = position();
+  document.querySelector<HTMLElement>("#preview")!.style.height = "390px";
+  choice().focus({ preventScroll: true });
+  await wait();
+  await rerender(show(true, 390));
+  await wait();
+  view().querySelector<HTMLElement>('[data-key="0"]')!.style.height = "160px";
+  await wait();
+  expect(Math.abs(position() - before)).toBeLessThanOrEqual(1);
+  expect(document.activeElement).toBe(choice());
+});
+
+test("a second scroll before pausing replaces the previous reading anchor", async () => {
+  const { rerender } = await start();
+  view().scrollTop = 300;
+  await wait();
+  view().scrollTop = 180;
+  await rerender(show(true, 390));
+  await wait();
+  expect(view().scrollTop).toBeCloseTo(180, 0);
+});
+
+test("a queued scroll from another conversation cannot override a fresh start", async () => {
+  const { rerender } = await render(show(true, 190));
+  await wait();
+  view().scrollTop = 100;
+  await rerender(show(true, 390, "new"));
+  await wait();
+  expect(end()).toBeLessThan(3);
+});
+
+test("a preview that shrinks exactly to the viewport end resumes following", async () => {
+  const { rerender } = await start();
+  view().scrollTop -= 90;
+  await wait();
+  await rerender(show(false, 100));
+  await wait();
+  expect(end()).toBeLessThan(3);
+  expect(latest()).toBeNull();
+  await rerender(show(false, 200));
+  await wait();
+  expect(end()).toBeLessThan(3);
+});

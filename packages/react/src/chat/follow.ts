@@ -52,9 +52,10 @@ function observe(
   track: () => void,
 ) {
   function measure() {
-    if (!region.clientHeight) return;
+    // Print expands every message temporarily. Keep the screen position for the return from preview.
+    if (!region.clientHeight || matchMedia("print").matches) return;
     // If everything fits, scrolling back to the end may not have generated an event.
-    if (!reserve && !reader.following && region.scrollHeight <= region.clientHeight) track();
+    if (!reserve && !reader.following && atEnd(region)) track();
     if (!reserve && reader.following) {
       showEnd(region, body);
       reader.last = region.scrollTop;
@@ -67,7 +68,7 @@ function observe(
     }
   }
   // A scroll event can still be queued when a pause starts. At the end a collapse may have clamped us.
-  if (reserve && !reader.anchor && !atEnd(region)) track();
+  if (reserve && (!atEnd(region) || region.scrollTop > reader.last)) track();
   measure();
   const observer = new ResizeObserver(measure);
   observer.observe(body);
@@ -90,8 +91,7 @@ export function useFollow(messages: readonly Message[], waiting: boolean, paused
   const [away, setAway] = useState<{ last: Message | undefined } | null>(null);
   const [gap, setGap] = useState(false);
 
-  // Reserve the visible bottom on a wrapper. The grid inside must keep its natural height so its rows do
-  // not stretch and the jump button only counts actual messages below the viewport.
+  // Reserve space outside the grid so its rows never stretch and Jump counts only actual messages.
   function reserve(region: HTMLElement, body: HTMLElement) {
     const bottom = position.current.last + region.clientHeight;
     body.parentElement!.style.minBlockSize = bottom + "px";
@@ -121,10 +121,12 @@ export function useFollow(messages: readonly Message[], waiting: boolean, paused
     const region = viewport.current,
       body = content.current,
       reader = position.current;
-    if (!region || !body || (paused && region.scrollTop === reader.last)) return;
+    if (!region || !body) return;
+    const delta = region.scrollTop - reader.last;
+    if (paused && !delta) return;
     // Small steps up through reserved space can each be within the end tolerance.
-    if ((!paused || region.scrollTop > reader.last) && atEnd(region)) stay();
-    else if (region.scrollTop < reader.last) leave();
+    if ((!paused || delta > 0) && atEnd(region)) stay();
+    else if (delta < 0) leave();
     reader.last = region.scrollTop;
     if (paused) reserve(region, body);
     reader.anchor = reader.following ? null : placeIn(region, body);
@@ -136,7 +138,7 @@ export function useFollow(messages: readonly Message[], waiting: boolean, paused
       reader = position.current;
     if (!region || !body) return;
     // Prepending history retains the old first message. A replacement starts at its own end, even when paused.
-    if (!messages.some((m) => m.id === reader.first || m.id === reader.anchor?.id)) resume();
+    if (!messages.some((m) => m.id === reader.first)) resume();
     reader.first = first;
     return observe(region, body, reader, paused ? reserve : undefined, track);
   }, [first, paused]);

@@ -120,7 +120,11 @@ export function History(props: HistoryProps) {
         ref={viewport}
         onScroll={track}
         onFocus={(e) => {
-          if (!rest.followPaused && e.target !== e.currentTarget && !atEnd(e.currentTarget)) leave();
+          if (!rest.followPaused && e.target !== e.currentTarget && !atEnd(e.currentTarget)) {
+            leave();
+            // Focusing a visible control can pause following without a scroll event to capture the row.
+            track();
+          }
         }}
       >
         <div>

@@ -47,7 +47,7 @@ export const MixedDirection = {
   },
 };
 
-const readings = Array.from({ length: 12 }, (_, i) => `South Pier, ${i + 8}:00 — ${16 + i} cm`);
+const readings = Array.from({ length: 12 }, (_, i) => `South Pier measured ${16 + i} cm at ${i + 8}:00.`);
 const history = readings.map((text, i): Message => ({
   author: "assistant",
   id: String(i),
