@@ -26,9 +26,9 @@ test("library components use the buttons that stay focused while loading", () =>
   expect(direct).toEqual([]);
 });
 
-test("new dependency versions wait at least a day in the workspace and the packed consumers", () => {
+test("new dependency versions wait at least fourteen days in the workspace and the packed consumers", () => {
   const age = readFileSync("pnpm-workspace.yaml", "utf8").match(/^minimumReleaseAge: (\d+)$/m)?.[1];
-  expect(Number(age)).toBeGreaterThanOrEqual(24 * 60);
+  expect(Number(age)).toBeGreaterThanOrEqual(14 * 24 * 60);
   const script = readFileSync("scripts/test-package.mjs", "utf8");
   expect(script).toContain("--min-release-age=");
   expect(script).not.toMatch(/minimumReleaseAge"?: *\d|--min-release-age=\d/);

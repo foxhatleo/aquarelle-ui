@@ -314,9 +314,11 @@ checks manifests, licenses, exports and types, and then runs the applications.
 Check the license, the install scripts and the release dates of a new version and of what it brings along. A weekly
 workflow runs `pnpm audit`. Run it after you change a dependency.
 
-New versions wait three days before pnpm or a consumer installs them. For an urgent fix, list the package and version
-under `minimumReleaseAgeExclude` in `pnpm-workspace.yaml` and explain why in the commit. The npm consumer needs npm
-11.18 or later for that. Remove the exception once the version is three days old.
+New versions wait fourteen days before the workspace or a packed consumer test installs them. External applications
+choose their own policy. Keep development and Storybook dependencies at exact, stable versions eligible under the
+waiting period. For an urgent fix, list the package and version under `minimumReleaseAgeExclude` in
+`pnpm-workspace.yaml` and explain why in the commit. The npm consumer test needs npm 11.18 or later for that.
+Remove the exception once the version is fourteen days old.
 
 | Package                                                                       | Used by           | Notes                                               |
 | ----------------------------------------------------------------------------- | ----------------- | --------------------------------------------------- |

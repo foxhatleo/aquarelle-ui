@@ -11,7 +11,7 @@ if (process.argv.slice(2).some((name) => !["vite", "next", "minimal"].includes(n
   throw new Error("Expected vite, next or minimal");
 const packages = pack(process.argv.slice(2).join("-"));
 const root = JSON.parse(readFileSync("package.json", "utf8"));
-const { devDependencies: peers, dependencies: managed } = JSON.parse(
+const { devDependencies: development, dependencies: managed, peerDependencies: peers } = JSON.parse(
   readFileSync("packages/react/package.json", "utf8"),
 );
 const checks = ["typescript", "@types/node", "@types/react", "@types/react-dom"];
@@ -50,7 +50,9 @@ for (const [framework, version] of [
     );
     // Resolve the local transitive tarball through pnpm without exposing it to the app.
     if (minimal) for (const key of Object.keys(deps)) if (key !== "@aquarelle-ui/react") delete deps[key];
-    const runtime = minimal ? { react: "19.2.9", "react-dom": "19.2.9" } : peers;
+    const runtime = minimal
+      ? { react: "19.2.9", "react-dom": "19.2.9" }
+      : Object.fromEntries(Object.keys(peers).map((key) => [key, development[key]]));
     // One consumer follows the guide for a Mantine component we do not export.
     if (framework === "next") deps["@mantine/core"] = managed["@mantine/core"];
     const manifest = {
