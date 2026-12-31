@@ -8,7 +8,7 @@ import { EditButton, ReplyActions } from "./actions.js";
 import { hasPending } from "./approvals.js";
 import type { ComposerProps } from "./composer.js";
 import { Editor } from "./edit.js";
-import { atEnd, useFollow } from "./follow.js";
+import { useFollow } from "./follow.js";
 import { describeStatus, useChatLabels } from "./labels.js";
 import { ChatMessage, type ChatMessageProps } from "./message.js";
 import type { ChatSession, ChatStatus } from "./session.js";
@@ -78,11 +78,7 @@ export function History(props: HistoryProps) {
   const { messages, status = "idle", labels: own, submitKey } = rest;
   const labels = useChatLabels(own);
   const { error, onRetry, onRegenerate, onEdit, onRestore, onToolDecision, showAuthor, renderPart, renderMeta } = rest;
-  const { viewport, content, away, more, leave, resume, track } = useFollow(
-    messages,
-    status === "sending",
-    rest.followPaused,
-  );
+  const { viewport, content, away, more, resume, track } = useFollow(messages, status === "sending", rest.followPaused);
   const { editing, open, cancel, close } = useEditing(messages, viewport);
   const newest = messages.at(-1);
   // After an approval the reply goes on, so it is unfinished before its next words arrive.
@@ -118,13 +114,10 @@ export function History(props: HistoryProps) {
         {...aria}
         {...{ tabIndex: 0 }}
         ref={viewport}
-        onScroll={track}
+        onScroll={() => track()}
         onFocus={(e) => {
-          if (!rest.followPaused && e.target !== e.currentTarget && !atEnd(e.currentTarget)) {
-            leave();
-            // Focusing a visible control can pause following without a scroll event to capture the row.
-            track();
-          }
+          // A visible control can receive focus without scrolling. Capture its reading position too.
+          if (!rest.followPaused && e.target !== e.currentTarget) track(true);
         }}
       >
         <div>

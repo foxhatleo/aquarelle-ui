@@ -9,7 +9,7 @@ interface Place {
   offset: number;
 }
 
-export const atEnd = (region: HTMLElement) => region.scrollHeight - region.scrollTop - region.clientHeight < 3;
+const atEnd = (region: HTMLElement) => region.scrollHeight - region.scrollTop - region.clientHeight < 3;
 
 /** Show the newest content, but not past the top of a question that is being edited. */
 function showEnd(region: HTMLElement, body: HTMLElement) {
@@ -21,11 +21,14 @@ function showEnd(region: HTMLElement, body: HTMLElement) {
   region.scrollTop -= Math.max(0, Math.min(top - field.top, bottom - field.bottom));
 }
 
-function placeIn(region: HTMLElement, body: HTMLElement): Place | null {
+// Read back the browser's snapped offset. Start at the end so following a long conversation
+// only measures visible rows. A later message can move when a preview opens above it.
+function remember(reader: Position, region: HTMLElement, body: HTMLElement) {
+  reader.last = region.scrollTop;
   const top = region.getBoundingClientRect().top;
-  const row = Array.from(body.children).find((node) => node.getBoundingClientRect().bottom > top);
+  const row = Array.from(body.children).findLast((node) => node.getBoundingClientRect().top <= top);
   const id = row?.getAttribute("data-key");
-  return row && id ? { id, offset: row.getBoundingClientRect().top - top } : null;
+  reader.anchor = row && id ? { id, offset: row.getBoundingClientRect().top - top } : null;
 }
 
 function anchorTop(place: Place, region: HTMLElement, body: HTMLElement) {
@@ -39,7 +42,7 @@ interface Position {
   last: number;
   following: boolean;
   anchor?: Place | null;
-  first?: string | undefined;
+  history?: readonly Message[];
   question: string | undefined;
   waiting: boolean;
 }
@@ -54,17 +57,17 @@ function observe(
   function measure() {
     // Print expands every message temporarily. Keep the screen position for the return from preview.
     if (!region.clientHeight || matchMedia("print").matches) return;
-    // If everything fits, scrolling back to the end may not have generated an event.
-    if (!reserve && !reader.following && atEnd(region)) track();
     if (!reserve && reader.following) {
       showEnd(region, body);
-      reader.last = region.scrollTop;
-    } else if (reader.anchor || reserve) {
-      // Compute the target before writing scrollTop. A simultaneous collapse can clamp the write
-      // until the wrapper is tall enough to hold the reader's place.
+      remember(reader, region, body);
+    } else {
+      // Removing a tall message can clamp scrolling to the end. Restore the row before checking intent.
       if (reader.anchor) reader.last = anchorTop(reader.anchor, region, body);
-      reserve?.(region, body);
-      region.scrollTop = reader.last;
+      if (reserve) reserve(region, body);
+      else {
+        region.scrollTop = reader.last;
+        if (atEnd(region)) track();
+      }
     }
   }
   // A scroll event can still be queued when a pause starts. At the end a collapse may have clamped us.
@@ -87,78 +90,74 @@ export function useFollow(messages: readonly Message[], waiting: boolean, paused
   const viewport = useRef<HTMLElement>(null);
   const content = useRef<HTMLDivElement>(null);
   const question = messages.findLast(({ author }) => author === "user")?.id;
-  const position = useRef<Position>({ last: 0, following: true, question, waiting });
-  const [away, setAway] = useState<{ last: Message | undefined } | null>(null);
+  const reader = useRef<Position>({ last: 0, following: true, question, waiting }).current;
+  // Null follows the end. Undefined records leaving an empty transcript.
+  const [away, setAway] = useState<Message | undefined | null>(null);
   const [gap, setGap] = useState(false);
 
-  // Reserve space outside the grid so its rows never stretch and Jump counts only actual messages.
+  // Keep fractional pixels. Rounding down can repeatedly clamp scrollTop and mimic a scroll away.
   function reserve(region: HTMLElement, body: HTMLElement) {
-    const bottom = position.current.last + region.clientHeight;
+    const bottom = reader.last + region.getBoundingClientRect().height;
     body.parentElement!.style.minBlockSize = bottom + "px";
+    if (reader.last !== region.scrollTop) {
+      region.scrollTop = reader.last;
+      remember(reader, region, body);
+    }
     setGap(body.offsetHeight - bottom >= 3);
   }
   function stay() {
-    position.current.following = true;
-    position.current.anchor = null;
+    reader.following = true;
     setAway(null);
   }
-  function leave() {
-    position.current.following = false;
-    setAway((before) => before ?? { last: newest });
-  }
   function resume() {
-    const region = viewport.current,
-      body = content.current;
+    const region = viewport.current!,
+      body = content.current!;
     stay();
-    if (!region || !body) return;
     // An explicit jump reaches the real end once, then the next resize obeys the pause again.
     body.parentElement!.style.minBlockSize = "";
     region.scrollTop = region.scrollHeight;
-    position.current.last = region.scrollTop;
+    remember(reader, region, body);
     if (paused) reserve(region, body);
   }
-  function track() {
+  function track(focused = false) {
     const region = viewport.current,
-      body = content.current,
-      reader = position.current;
+      body = content.current;
     if (!region || !body) return;
     const delta = region.scrollTop - reader.last;
     if (paused && !delta) return;
     // Small steps up through reserved space can each be within the end tolerance.
     if ((!paused || delta > 0) && atEnd(region)) stay();
-    else if (delta < 0) leave();
-    reader.last = region.scrollTop;
+    else if (delta < 0 || focused) {
+      reader.following = false;
+      setAway((before) => (before === null ? newest : before));
+    }
+    remember(reader, region, body);
     if (paused) reserve(region, body);
-    reader.anchor = reader.following ? null : placeIn(region, body);
   }
-  const first = messages[0]?.id;
   useIsomorphicEffect(() => {
-    const region = viewport.current,
-      body = content.current,
-      reader = position.current;
-    if (!region || !body) return;
-    // Prepending history retains the old first message. A replacement starts at its own end, even when paused.
-    if (!messages.some((m) => m.id === reader.first)) resume();
-    reader.first = first;
+    const region = viewport.current!,
+      body = content.current!;
+    // A capped history can drop the oldest message. Only a disjoint history starts at its own end.
+    const ids = new Set(reader.history?.map((m) => m.id));
+    if (!messages.some((m) => ids.has(m.id))) resume();
     return observe(region, body, reader, paused ? reserve : undefined, track);
-  }, [first, paused]);
+  }, [messages[0]?.id, paused]);
   // A shorter reply can reach its new end and then grow before the next scroll event arrives.
   useIsomorphicEffect(() => {
-    const region = viewport.current,
-      reader = position.current;
+    const region = viewport.current;
     if (!paused && region && reader.following && atEnd(region)) reader.last = region.scrollTop;
     // A retry can keep the question ID. Count the start of a new wait as well, including across Activity reveals.
     if (!paused && ((question && question !== reader.question) || (waiting && !reader.waiting))) resume();
+    reader.history = messages;
     reader.question = question;
     reader.waiting = waiting;
   });
   return {
     viewport,
     content,
-    leave,
     resume,
     track,
     away: paused ? gap : away !== null,
-    more: away !== null && newest !== away.last && newest?.author === "assistant",
+    more: away !== null && newest !== away && newest?.author === "assistant",
   };
 }

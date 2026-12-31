@@ -371,3 +371,88 @@ test("a preview that shrinks exactly to the viewport end resumes following", asy
   await wait();
   expect(end()).toBeLessThan(3);
 });
+
+for (const paused of [false, true]) {
+  test("trimming a capped history keeps the visible message, paused=" + paused, async () => {
+    const history = (offset: number) => <Transcript messages={rows.slice(offset, offset + 22)} followPaused={paused} />;
+    const { rerender } = await render(history(0));
+    await wait();
+    view().scrollTop = 150;
+    await wait();
+    const top = () => view().querySelector('[data-key="5"]')!.getBoundingClientRect().top;
+    const before = top();
+    for (const offset of [1, 2]) {
+      await rerender(history(offset));
+      await wait();
+      expect(Math.abs(top() - before)).toBeLessThanOrEqual(1);
+      expect(latest()).not.toBeNull();
+    }
+  });
+}
+
+test("a request during a pause leaves a reader who scrolled back in place", async () => {
+  const { rerender } = await render(show(true, 190));
+  await wait();
+  view().scrollTop = 150;
+  await wait();
+  await rerender(show(true, 190, "", "sending"));
+  await wait();
+  await rerender(show(false, 190, "", "sending"));
+  await wait();
+  expect(view().scrollTop).toBeCloseTo(150, 0);
+  expect(latest()).not.toBeNull();
+});
+
+for (const mode of ["reading", "paused", "pausing"]) {
+  test("trimming a tall, fractional row keeps the visible message while " + mode, async () => {
+    const history = (messages: Message[], paused: boolean) => (
+      <Transcript
+        messages={messages}
+        followPaused={paused}
+        renderPart={(_, message) => (message.id === "0" ? <div style={{ height: 300.625 }} /> : undefined)}
+      />
+    );
+    const { rerender } = await render(history(rows.slice(0, 23), mode === "paused"));
+    await wait();
+    if (mode === "reading") {
+      view().scrollTop -= 100;
+      await wait();
+    }
+    const top = () => view().querySelector('[data-key="20"]')!.getBoundingClientRect().top;
+    const before = top();
+    await rerender(history(rows.slice(1), mode !== "reading"));
+    await wait();
+    expect(Math.abs(top() - before)).toBeLessThanOrEqual(1);
+    expect(latest()).not.toBeNull();
+    await rerender(<Transcript messages={rows.slice(1)} />);
+    await wait();
+    expect(end() < 3).toBe(mode !== "reading");
+  });
+}
+
+test("growth below a choice keeps it still even when another message follows", async () => {
+  const history = (height: number) => (
+    <Transcript
+      messages={rows}
+      followPaused
+      renderPart={(_, message) =>
+        message.id === "22" ? (
+          <>
+            <button id="choice">Choose</button>
+            <Preview height={height} />
+          </>
+        ) : undefined
+      }
+    />
+  );
+  const { rerender } = await render(history(20));
+  await wait();
+  choice().focus({ preventScroll: true });
+  const before = position();
+  for (const height of [320, 10]) {
+    await rerender(history(height));
+    await wait();
+    expect(Math.abs(position() - before)).toBeLessThanOrEqual(1);
+    expect(document.activeElement).toBe(choice());
+  }
+});

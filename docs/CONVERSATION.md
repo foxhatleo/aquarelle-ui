@@ -291,6 +291,7 @@ there, control `draft` and `attachments`, so that you can keep them during an ed
 ### Keep a choice in view
 
 When a preview below a choice can grow or collapse, pause following for the duration of the decision.
+A capped transcript can drop old messages without losing the reader’s place while their message remains.
 Use a stable React key for each conversation, especially if different conversations reuse message IDs.
 
 ```tsx
@@ -300,8 +301,8 @@ Use a stable React key for each conversation, especially if different conversati
 The transcript can leave temporary space below the last message when the preview shrinks. Keep the choice
 itself and the content above it stable. Readers can still scroll freely. **Jump to latest** goes to the end
 once and keeps the pause in effect for further updates. Set `followPaused` back to `false` to release the space
-and resume following. If a reader scrolled back, their place is preserved until they return to the end or start
-a new request. The pause itself never moves focus.
+and resume following. If a reader scrolled back, a request started during the pause keeps their place. Following
+resumes when they return to the end or start a new request after the pause. The pause itself never moves focus.
 
 ## Labels
 
