@@ -1,4 +1,7 @@
+import { Button, Group, Stack } from "@aquarelle-ui/react";
+import { Transcript, type Message } from "@aquarelle-ui/react/chat";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { useState } from "react";
 
 import { story } from "../catalog/playground";
 import { Example, defaults } from "./transcript";
@@ -12,7 +15,7 @@ export default {
       Example,
       description: "Read messages in chronological order without a composer.",
       guidance:
-        "Give each message a stable ID. Assistive technology hears the name of each speaker. Set `showAuthor` to show it as well. Use `renderMeta` for per-turn details. Pass the `status` of the session to show progress, and `onRetry` to offer Retry after a failure. Readers can copy each reply. Pass `onRegenerate` to offer another one, `onEdit` to let readers change a question, and `onToolDecision` to let them approve a waiting tool. Scrolling up pauses automatic following until you return to the end or send a question.",
+        "Give each message a stable ID. Assistive technology hears the name of each speaker. Set `showAuthor` to show it as well. Use `renderMeta` for per-turn details. Pass the `status` of the session to show progress, and `onRetry` to offer Retry after a failure. Readers can copy each reply. Pass `onRegenerate` to offer another one, `onEdit` to let readers change a question, and `onToolDecision` to let them approve a waiting tool. Scrolling up pauses automatic following until you return to the end or send a question. Set `followPaused` while a preview below an action changes size.",
       alternatives: { Chat: "readers can also write", ChatMessage: "you lay out the messages yourself" },
       related: ["ChatMessage", "Chat", "Composer"],
     },
@@ -43,3 +46,48 @@ export const MixedDirection = {
     ],
   },
 };
+
+const readings = Array.from({ length: 12 }, (_, i) => `South Pier measured ${16 + i} cm at ${i + 8}:00.`);
+const history = readings.map((text, i): Message => ({
+  author: "assistant",
+  id: String(i),
+  parts: [{ type: "text", text }],
+}));
+const report = [...history, { ...defaults.messages[1], id: "report" }];
+
+function PreviewDecision() {
+  const [paused, pause] = useState(true);
+  const [expanded, expand] = useState(false);
+  return (
+    <Transcript
+      messages={report}
+      followPaused={paused}
+      renderPart={(_, message) =>
+        message.id === "report" ? (
+          <Stack>
+            <Group>
+              <Button variant="default" onClick={() => expand(!expanded)} aria-expanded={expanded}>
+                {expanded ? "Hide preview" : "Show preview"}
+              </Button>
+              <Button onClick={() => pause(!paused)}>{paused ? "Finish review" : "Review again"}</Button>
+            </Group>
+            {/* Leave room for the jump button when the list appears below the summary. */}
+            <p dir="auto" style={{ marginBlock: 0, paddingBlockEnd: "var(--aq-control-lg)" }}>
+              12 readings ready for review.
+            </p>
+            {expanded && (
+              <ol dir="auto">
+                {readings.map((text) => (
+                  <li key={text}>{text}</li>
+                ))}
+              </ol>
+            )}
+          </Stack>
+        ) : undefined
+      }
+    />
+  );
+}
+
+/** Toggle the preview while reviewing, then finish with the preview open to follow its last row. */
+export const Decision = { render: () => <PreviewDecision /> } satisfies StoryObj;

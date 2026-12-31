@@ -118,6 +118,22 @@ Frame an application. Import `AppShell`, `PageHeader`, `SplitView` and `CommandP
 - A narrow SplitView stacks its panes. To show one at a time, set `compactPane` and move focus into the pane that appears.
 - Set `shortcut` on one CommandPalette only.
 
+### Search for a command
+
+By default, CommandPalette checks every word you type against the label and `keywords` of each command. To search
+other content, control `query` with `onQueryChange` and pass `filter={false}`. The palette shows every command in the
+order you supply. The [field notes example](../apps/storybook/src/components/command-palette-ranked.tsx) searches
+the text of each note, so typing “estuary” can turn up “Open Station 4”.
+
+Set `pending` as soon as the query changes and pass an empty list until the new results arrive. The field stays
+editable. A slower search announces `labels.loading` once. The example uses `useLatestQuery` from
+`@aquarelle-ui/react/data` to ignore late answers. If a request fails, clear `pending`, keep the list empty and set
+`labels.noMatches` to explain how to retry, all in the same render. Restore the usual message on the next search.
+
+When refreshing the same query, you can keep showing the previous commands. They are disabled while pending. Keep
+each command’s `id` stable so the highlight follows it if the order changes. If it disappears, Enter waits until you
+choose another command with the arrow keys, change the query or reopen the palette.
+
 ## Data and forms
 
 ### Station records
@@ -189,6 +205,15 @@ in a calendar.
   `error`.
 
 #### Files
+
+FileButton opens the system picker for an action such as attaching files to a message. Spread the props from
+`renderTrigger` onto a Button or an ActionIcon with an accessible name. The button never submits a form. Disabling
+FileButton also disables its hidden input and discards a choice that arrives while disabled.
+
+- `onPick` receives a File, or a File array with `multiple`. Show the result beside the button.
+- The input clears before the callback, so the same file can be chosen again. Cancelling or choosing nothing leaves the
+  result alone. The picker stops the input’s cancel event from bubbling to a surrounding dialog.
+- `accept` guides the picker. Check the files in your application.
 
 FileInput sends its files with the form. UploadQueue uploads them right away and holds them only in memory. People can
 also drop files on both.

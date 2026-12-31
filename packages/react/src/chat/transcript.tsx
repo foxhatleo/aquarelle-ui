@@ -8,7 +8,7 @@ import { EditButton, ReplyActions } from "./actions.js";
 import { hasPending } from "./approvals.js";
 import type { ComposerProps } from "./composer.js";
 import { Editor } from "./edit.js";
-import { atEnd, useFollow } from "./follow.js";
+import { useFollow } from "./follow.js";
 import { describeStatus, useChatLabels } from "./labels.js";
 import { ChatMessage, type ChatMessageProps } from "./message.js";
 import type { ChatSession, ChatStatus } from "./session.js";
@@ -16,6 +16,12 @@ import type { ChatSession, ChatStatus } from "./session.js";
 type ForMessages = "labels" | "showAuthor" | "renderPart" | "renderMeta" | "onToolDecision";
 /** Root attributes go to the outer element, and ARIA attributes to the scrolling region in it. */
 export type TranscriptProps = Pick<ChatMessageProps, ForMessages> & {
+  /**
+   * Hold the reading position while content below a choice changes. Readers can still scroll or jump to the
+   * latest message. Following resumes on release unless the reader scrolled away.
+   * @default false
+   */
+  followPaused?: boolean;
   /** The conversation in order. Give each message an ID of its own, and keep finished ones the same object. */
   messages: ChatSession["messages"];
   /**
@@ -72,7 +78,7 @@ export function History(props: HistoryProps) {
   const { messages, status = "idle", labels: own, submitKey } = rest;
   const labels = useChatLabels(own);
   const { error, onRetry, onRegenerate, onEdit, onRestore, onToolDecision, showAuthor, renderPart, renderMeta } = rest;
-  const { viewport, content, away, more, leave, resume, track } = useFollow(messages, status === "sending");
+  const { viewport, content, away, more, resume, track } = useFollow(messages, status === "sending", rest.followPaused);
   const { editing, open, cancel, close } = useEditing(messages, viewport);
   const newest = messages.at(-1);
   // After an approval the reply goes on, so it is unfinished before its next words arrive.
@@ -108,88 +114,91 @@ export function History(props: HistoryProps) {
         {...aria}
         {...{ tabIndex: 0 }}
         ref={viewport}
-        onScroll={track}
+        onScroll={() => track()}
         onFocus={(e) => {
-          if (e.target !== e.currentTarget && !atEnd(e.currentTarget)) leave();
+          // A visible control can receive focus without scrolling. Capture its reading position too.
+          if (!rest.followPaused && e.target !== e.currentTarget) track(true);
         }}
       >
-        <div ref={content}>
-          {messages.length === 0 && <p className="aq-begin">{labels.empty}</p>}
-          {messages.map((message, i) => (
-            <div data-key={message.id} key={message.id}>
-              {message.id === editing ? (
-                <Editor
-                  message={message}
-                  replaces={i < messages.length - 1}
-                  submitKey={submitKey}
-                  labels={labels}
-                  onCancel={cancel}
-                  onSend={
-                    canEdit
-                      ? (text) => {
-                          close();
-                          onEdit(message.id, text);
-                        }
-                      : undefined
-                  }
-                />
-              ) : (
-                <ChatMessage
-                  message={message}
-                  labels={own}
-                  showAuthor={showAuthor}
-                  renderPart={renderPart}
-                  onToolDecision={
-                    status === "awaiting" && editing === undefined && i === messages.length - 1
-                      ? onToolDecision
-                      : undefined
-                  }
-                  renderMeta={message === arriving && message.author === "assistant" ? undefined : renderMeta}
-                />
-              )}
-              {canEdit && editing === undefined && message.author === "user" && (
-                <EditButton label={labels.edit} onClick={() => open(message.id)} />
-              )}
-              {first >= 0 && i > first && message.author === "assistant" && message !== arriving && (
-                <ReplyActions
-                  message={message}
-                  onRegenerate={
-                    message === answered && onRegenerate && editing === undefined
-                      ? (id) => start(() => onRegenerate(id))
-                      : undefined
-                  }
-                  copy={labels.copy}
-                  copied={labels.copied}
-                  copyFailed={labels.copyFailed}
-                  regenerate={labels.regenerate}
-                />
-              )}
-            </div>
-          ))}
-          {busy && (
-            <p className="aq-pending">
-              <bdi>{describeStatus(status, labels)}</bdi>
-            </p>
-          )}
-          {(settled || (canAct && onRestore)) && (
-            <div className="aq-outcome" data-status={settled ? status : undefined}>
-              {settled && <bdi>{describeStatus(status, labels, error)}</bdi>}
-              {canAct &&
-                (
-                  [
-                    [settled ? onRetry : undefined, labels.retry],
-                    [onRestore, labels.restore],
-                  ] as const
-                ).map(
-                  ([action, label]) =>
-                    action && (
-                      <Button key={label} variant="default" size="xs" onClick={() => start(action)}>
-                        {label}
-                      </Button>
-                    ),
+        <div>
+          <div className="aq-turns" ref={content}>
+            {messages.length === 0 && <p className="aq-begin">{labels.empty}</p>}
+            {messages.map((message, i) => (
+              <div data-key={message.id} key={message.id}>
+                {message.id === editing ? (
+                  <Editor
+                    message={message}
+                    replaces={i < messages.length - 1}
+                    submitKey={submitKey}
+                    labels={labels}
+                    onCancel={cancel}
+                    onSend={
+                      canEdit
+                        ? (text) => {
+                            close();
+                            onEdit(message.id, text);
+                          }
+                        : undefined
+                    }
+                  />
+                ) : (
+                  <ChatMessage
+                    message={message}
+                    labels={own}
+                    showAuthor={showAuthor}
+                    renderPart={renderPart}
+                    onToolDecision={
+                      status === "awaiting" && editing === undefined && i === messages.length - 1
+                        ? onToolDecision
+                        : undefined
+                    }
+                    renderMeta={message === arriving && message.author === "assistant" ? undefined : renderMeta}
+                  />
                 )}
-            </div>
-          )}
+                {canEdit && editing === undefined && message.author === "user" && (
+                  <EditButton label={labels.edit} onClick={() => open(message.id)} />
+                )}
+                {first >= 0 && i > first && message.author === "assistant" && message !== arriving && (
+                  <ReplyActions
+                    message={message}
+                    onRegenerate={
+                      message === answered && onRegenerate && editing === undefined
+                        ? (id) => start(() => onRegenerate(id))
+                        : undefined
+                    }
+                    copy={labels.copy}
+                    copied={labels.copied}
+                    copyFailed={labels.copyFailed}
+                    regenerate={labels.regenerate}
+                  />
+                )}
+              </div>
+            ))}
+            {busy && (
+              <p className="aq-pending">
+                <bdi>{describeStatus(status, labels)}</bdi>
+              </p>
+            )}
+            {(settled || (canAct && onRestore)) && (
+              <div className="aq-outcome" data-status={settled ? status : undefined}>
+                {settled && <bdi>{describeStatus(status, labels, error)}</bdi>}
+                {canAct &&
+                  (
+                    [
+                      [settled ? onRetry : undefined, labels.retry],
+                      [onRestore, labels.restore],
+                    ] as const
+                  ).map(
+                    ([action, label]) =>
+                      action && (
+                        <Button key={label} variant="default" size="xs" onClick={() => start(action)}>
+                          {label}
+                        </Button>
+                      ),
+                  )}
+              </div>
+            )}
+          </div>
         </div>
       </section>
       {away && (

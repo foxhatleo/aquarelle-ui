@@ -98,11 +98,18 @@ language, task and outcome. File an issue for each barrier with the smallest exa
 ## Testing complete workflows
 
 - **Chat.** Read backwards during a reply, stop and retry, without fragments that interrupt. With a Japanese IME, Enter
-  confirms the candidate.
+  confirms the candidate. In the Transcript decision example, toggle the preview. Check that the focused button
+  stays still and that jumping to the latest reading works during review.
+- **Command palette.** In the field notes example, search for “offline”, then “estuary”. Listen for the delayed
+  loading message and the error. Check for a single announcement of the selected command on recovery. Enter should
+  open Station 4 and return focus to the trigger.
 - **Code.** Block clipboard access and select a line by hand without its number. Check that a second attempt to copy is
   announced, then source links and the browser history.
 - **Data.** Move the splitter both ways, filter a remote table, select some rows and archive a page. Focus stays
   available, and the count and scope of the selection are clear.
+- **File picker.** In a dialog, open FileButton with Enter and Space. Cancel in the system picker. Check that the dialog
+  stays open, focus returns to the named button and the previous result stays visible. Select the same file twice and
+  check that the action runs both times.
 - **Forms.** Follow the error summary to both dates, cancel and retry an upload, and reset. The feedback names the file.
   Drag files from the desktop onto a field and an upload queue, then add the same ones with the keyboard.
 - **Motion.** Turn on reduced motion during a transition. Hidden panels are unavailable at once.

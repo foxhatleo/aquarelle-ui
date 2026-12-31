@@ -125,6 +125,17 @@ const save = () => notices.current?.push({ id: "note", message: "Note saved", to
   DateField: '<DateField label="Observation date" />',
   DateRange: '<DateRange label="Survey window" />',
   Fieldset: '<Fieldset legend="Site"><TextInput label="Station" /></Fieldset>',
+  FileButton: {
+    setup: 'const [name, setName] = useState("");',
+    jsx: `<Group gap="sm">
+  <FileButton
+    accept=".csv"
+    onPick={(file) => setName(file.name)}
+    renderTrigger={(props) => <Button {...props}>Import notes</Button>}
+  />
+  <output>{name}</output>
+</Group>`,
+  },
   FileInput: '<FileInput label="Field notes" accept=".csv" />',
   Input:
     '<InputWrapper label="Station">\n  <Input component="button" type="button" pointer>North Jetty</Input>\n</InputWrapper>',
@@ -225,7 +236,7 @@ const save = () => notices.current?.push({ id: "note", message: "Note saved", to
   Text: "<Text>Water clarity improved after the storm.</Text>",
   Title: "<Title order={2}>Field observations</Title>",
 };
-const hooks = ["useRef"];
+const hooks = ["useRef", "useState"];
 const icons = ["CheckIcon", "CopyIcon", "MinusIcon", "PlusIcon"];
 export function usageFor(name, modules) {
   const snippet = snippets[name];

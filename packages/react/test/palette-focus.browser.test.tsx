@@ -150,3 +150,22 @@ test("an owner that keeps the palette open still gets focus back from Escape", a
   await expect.element(dialog("Commands")).not.toBeInTheDocument();
   await expect.element(trigger()).toHaveFocus();
 });
+
+for (const unavailable of ["disabled", "removed"]) {
+  test("a command leaves the closing field when the opener was " + unavailable, async () => {
+    const runCommand = vi.fn(() => document.activeElement);
+    const show = (ready: boolean) => (
+      <>
+        {(ready || unavailable !== "removed") && <button disabled={!ready}>Save</button>}
+        <CommandPalette shortcut commands={[{ id: "view", label: "Open readings", run: runCommand }]} />
+      </>
+    );
+    const { rerender } = await render(show(true));
+    (page.getByRole("button", { name: "Save" }).element() as HTMLElement).focus();
+    await userEvent.keyboard("{Control>}k{/Control}");
+    await expect.element(field()).toHaveFocus();
+    await rerender(show(false));
+    await userEvent.keyboard("{Enter}");
+    expect(runCommand).toHaveReturnedWith(document.body);
+  });
+}

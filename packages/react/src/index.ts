@@ -272,6 +272,7 @@ export {
   type TextInputProps,
 } from "./state/inputs.js";
 export { ColorInput, type ColorInputProps } from "./state/color-input.js";
+export { FileButton, type FileButtonProps } from "./state/file-button.js";
 export { FileInput, type FileInputProps } from "./state/file-input.js";
 export { NavLink, type NavLinkProps } from "./state/nav-link.js";
 export { Tabs, type TabsProps, TabsList, type TabsListProps } from "./state/tabs.js";

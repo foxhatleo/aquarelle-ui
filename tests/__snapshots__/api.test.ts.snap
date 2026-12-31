@@ -138,6 +138,7 @@ exports[`public names and CSS paths change deliberately 1`] = `
     "DrawerTitle",
     "EmptyState",
     "Fieldset",
+    "FileButton",
     "FileInput",
     "Flex",
     "FocusTrap",

@@ -137,6 +137,10 @@
     overflow-wrap: anywhere;
     border-radius: var(--aq-radius-control);
   }
+  .aq-commands [aria-disabled="true"] {
+    color: var(--aq-text-muted);
+    cursor: progress;
+  }
   .aq-commands [aria-selected="true"] {
     background: var(--aq-accent-subtle);
     color: var(--aq-on-accent-subtle);

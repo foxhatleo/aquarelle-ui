@@ -1,4 +1,4 @@
-import { ActionIcon, Button, Checkbox, NativeSelect, Popover, Stack } from "@aquarelle-ui/react";
+import { ActionIcon, Button, Checkbox, FileButton, NativeSelect, Popover, Stack } from "@aquarelle-ui/react";
 import {
   Chat,
   useChatSession,
@@ -10,7 +10,7 @@ import {
 } from "@aquarelle-ui/react/chat";
 import { CodeBlock } from "@aquarelle-ui/react/code";
 import { PlusIcon, SlidersHorizontalIcon } from "@phosphor-icons/react";
-import { useRef, useState } from "react";
+import { useState } from "react";
 
 // The recipe is the source of Workflows / Formatted replies.
 import { renderMarkdown, steady } from "./markdown";
@@ -131,35 +131,6 @@ const initial: Message[] = [
   },
 ];
 
-function Attach({ onPick }: { onPick: (files: File[]) => void }) {
-  const input = useRef<HTMLInputElement>(null);
-  return (
-    <>
-      <ActionIcon
-        onClick={() => input.current?.click()}
-        aria-label="Attach files"
-        title="Attach files"
-        variant="subtle"
-        color="neutral"
-        size="xs"
-      >
-        <PlusIcon weight="bold" />
-      </ActionIcon>
-      <input
-        ref={input}
-        type="file"
-        multiple
-        hidden
-        onChange={({ currentTarget }) => {
-          onPick(Array.from(currentTarget.files ?? []));
-          // Choosing the same file again counts as a change.
-          currentTarget.value = "";
-        }}
-      />
-    </>
-  );
-}
-
 const defaults = { model: "Atlas", effort: "High", fahrenheit: false, source: true, code: true };
 // No visible label names these choices, so the words of the option say what it sets.
 const efforts = ["Low", "Medium", "High"].map((value) => ({ value, label: value + " effort" }));
@@ -261,7 +232,22 @@ export function Example() {
       onAttach={attach}
       controls={
         <>
-          <Attach onPick={attach} />
+          <FileButton
+            multiple
+            onPick={attach}
+            renderTrigger={(props) => (
+              <ActionIcon
+                {...props}
+                aria-label="Attach files"
+                title="Attach files"
+                variant="subtle"
+                color="neutral"
+                size="xs"
+              >
+                <PlusIcon weight="bold" aria-hidden />
+              </ActionIcon>
+            )}
+          />
           <Options value={settings} change={change} />
         </>
       }

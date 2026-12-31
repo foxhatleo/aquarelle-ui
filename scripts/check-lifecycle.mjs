@@ -31,6 +31,30 @@ async function open(page, url) {
   await page.waitForFunction(() => performance.getEntriesByName("hydrated").length > 0);
 }
 
+async function checkDecision(page) {
+  const region = page.getByRole("region", { name: "Earlier answers" });
+  const choice = region.getByRole("button", { name: "Preview readings" });
+  await choice.focus();
+  const offset = () => region.evaluate((node) => node.scrollTop);
+  const before = await offset();
+  assert.ok(before > 0);
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("button", { name: "Jump to latest" })).toBeVisible();
+  await expect(choice).toBeFocused();
+  assert.equal(await offset(), before);
+}
+
+async function checkRankedCommand(page) {
+  const trigger = page.getByRole("button", { name: "Commands", exact: true });
+  await trigger.click();
+  const search = page.getByRole("dialog").getByRole("combobox");
+  await expect(search).toHaveValue("estuary");
+  await expect(page.getByRole("option", { name: "Archive" })).toHaveAttribute("aria-selected", "true");
+  await search.press("Enter");
+  await expect(trigger).toBeFocused();
+  assert.equal(await page.evaluate(() => performance.getEntriesByName("archived").length), 1);
+}
+
 /** A page whose owner chose light stays light, although the system and an earlier choice are dark. */
 async function checkControlledPaint(browser, url) {
   const page = await browser.newPage({ colorScheme: "dark" });
@@ -56,6 +80,9 @@ async function checkControlledPaint(browser, url) {
   // The inline script and Mantine each write the scheme, so an empty list would mean that nothing was recorded.
   assert.ok(replaced.length > 1);
   assert.deepEqual([...new Set(replaced)], ["light"]);
+  await checkDecision(page);
+  await checkRankedCommand(page);
+  assert.deepEqual(errors, []);
   await page.close();
 }
 

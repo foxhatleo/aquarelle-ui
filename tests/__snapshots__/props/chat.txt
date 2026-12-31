@@ -180,6 +180,7 @@ StreamRequest
 
 TranscriptProps
   error?: unknown
+  followPaused?: boolean
   labels?: ChatLabels
   messages: readonly Message[]
   onEdit?: ((messageId: string, text: string) => void)

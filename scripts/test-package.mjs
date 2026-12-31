@@ -87,7 +87,10 @@ for (const [framework, version] of [
       const config = JSON.parse(readFileSync(configFile, "utf8"));
       writeFileSync(
         join(dir, "tsconfig.api.json"),
-        JSON.stringify({ ...config, include: ["api.tsx", "article.tsx", "originals.tsx", "props.tsx", "screen.tsx"] }),
+        JSON.stringify({
+          ...config,
+          include: ["api.tsx", "article.tsx", "file-button.tsx", "originals.tsx", "props.tsx", "screen.tsx"],
+        }),
       );
       execFileSync("./node_modules/.bin/tsc", ["-p", "tsconfig.api.json"], options);
       config.compilerOptions.skipLibCheck = true;

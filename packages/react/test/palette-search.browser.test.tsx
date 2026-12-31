@@ -1,4 +1,4 @@
-import { beforeEach, expect, test, vi } from "vitest";
+import { beforeEach, expect, onTestFinished, test, vi } from "vitest";
 import { commands, page, userEvent } from "vitest/browser";
 
 import "../src/workspace/styles.css";
@@ -124,4 +124,76 @@ test("only the option that Enter runs looks active", async () => {
   };
   expect(look(hovered)).toEqual(look(other));
   expect(look(first)).not.toEqual(look(other));
+});
+
+test("a composition keeps the shortcut and Escape", async () => {
+  const onClose = vi.fn();
+  await render(palette({ defaultOpened: true, onClose }));
+  await expect.element(page.getByRole("combobox")).toHaveFocus();
+  for (const init of [{ isComposing: true }, { keyCode: 229 }]) {
+    expect(press({ key: "Escape", ctrlKey: false, ...init })).toBe(false);
+    expect(press({ key: "k", code: "KeyK", ...init })).toBe(false);
+  }
+  expect(press({ key: "Process", code: "KeyK" })).toBe(false);
+  expect(onClose).not.toHaveBeenCalled();
+});
+
+test("reopening before exit finishes resets the local query once", async () => {
+  await commands.motion("no-preference");
+  onTestFinished(() => commands.motion("reduce"));
+  const onQueryChange = vi.fn();
+  const show = (opened: boolean) => palette({ opened, defaultQuery: "print", onQueryChange });
+  const { rerender } = await render(show(true));
+  const field = page.getByRole("combobox");
+  await expect.element(field).toHaveFocus();
+  await expect.element(field).toHaveValue("print");
+  await rerender(show(false));
+  await rerender(show(true));
+  expect(field.element()).toHaveValue("");
+  await field.fill("search");
+  expect(onQueryChange.mock.calls).toEqual([[""], ["search"]]);
+});
+
+test("the shortcut respects an alert dialog and the effective editable state", async () => {
+  await render(
+    <>
+      <div role="alertdialog" aria-label="Discard?">
+        <button>Keep</button>
+      </div>
+      <div contentEditable suppressContentEditableWarning>
+        <span>Notes</span>
+        <button contentEditable={false}>Insert</button>
+      </div>
+      {palette()}
+    </>,
+  );
+  const shortcut = { key: "k", code: "KeyK" };
+  expect(press(shortcut, page.getByText("Keep").element())).toBe(false);
+  expect(press(shortcut, page.getByText("Notes").element())).toBe(false);
+  expect(press(shortcut, page.getByText("Insert").element())).toBe(true);
+  await expect.element(page.getByRole("combobox")).toHaveFocus();
+});
+
+test("a rapid reopen returns focus to the new opener", async () => {
+  await commands.motion("no-preference");
+  onTestFinished(() => commands.motion("reduce"));
+  const run = vi.fn(() => document.activeElement);
+  const show = (opened: boolean) => (
+    <>
+      <button>First</button>
+      <button>Second</button>
+      {palette({ opened, commands: [{ id: "a", label: "A", run }] })}
+    </>
+  );
+  const { rerender } = await render(show(false));
+  const focus = (name: string) => (page.getByRole("button", { name }).element() as HTMLElement).focus();
+  focus("First");
+  await rerender(show(true));
+  await expect.element(page.getByRole("combobox")).toHaveFocus();
+  await rerender(show(false));
+  focus("Second");
+  await rerender(show(true));
+  await expect.element(page.getByRole("combobox")).toHaveFocus();
+  await userEvent.keyboard("{Enter}");
+  expect(run).toHaveReturnedWith(page.getByRole("button", { name: "Second", includeHidden: true }).element());
 });
