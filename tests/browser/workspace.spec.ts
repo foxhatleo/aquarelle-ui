@@ -20,14 +20,17 @@ test("Field inbox layout adapts to the viewport", async ({ page }) => {
 });
 
 test("Field inbox supports keyboard selection and resizing in both directions", async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 760 });
+  await page.setViewportSize({ width: 320, height: 760 });
   await story(page, "workflows-field-inbox--overview");
+  const bar = page.getByRole("separator", { name: "Notes width" });
+  await expect(bar).toBeHidden();
+  await page.setViewportSize({ width: 1280, height: 760 });
+  await expect(bar).toBeVisible();
   const note = page.getByRole("button", { name: "Salt Marsh" });
   await note.focus();
   await page.keyboard.press("Enter");
   await expect(page.getByRole("button", { name: "Back to list" })).toBeHidden();
   await expect(note).toBeFocused();
-  const bar = page.getByRole("separator", { name: "Notes width" });
   await bar.focus();
   await page.keyboard.press("ArrowRight");
   await expect(bar).toHaveAttribute("aria-valuenow", "44");

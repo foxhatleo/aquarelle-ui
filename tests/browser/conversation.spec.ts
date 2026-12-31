@@ -427,6 +427,8 @@ test("the example takes a file, asks before a change and edits a question, by ke
   await button("Approve Exclude 2 stations").press("Enter");
   await expect(row("In progress")).toBeFocused();
   await button("Stop").press("Enter");
+  // The original operation can finish in the background without changing the stopped row.
+  await page.clock.runFor(700);
   await page.clock.resume();
   await expect(row("Stopped")).toBeVisible();
   await button("Retry").press("Enter");

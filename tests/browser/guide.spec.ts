@@ -273,8 +273,11 @@ for (const group of ["start-here", "foundations", "patterns"]) {
       };
       const guides = Object.values(entries).filter(({ id }) => id.startsWith(`${group}--`));
       expect(guides.length).toBeGreaterThanOrEqual(4);
-      for (const { id, name } of guides.filter((_, index) => index % batches === batch)) {
-        if (id === "start-here--introduction") continue;
+      const pages = guides
+        .filter(({ id }) => id !== "start-here--introduction")
+        .sort((a, b) => a.id.localeCompare(b.id))
+        .filter((_, index) => index % batches === batch);
+      for (const { id, name } of pages) {
         await story(page, id);
         await expect.soft(page.getByRole("heading", { level: 1 }), id).toHaveText(name);
       }
