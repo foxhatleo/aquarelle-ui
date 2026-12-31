@@ -10,8 +10,6 @@ type Report = (percent: number) => void;
 const width = 1600;
 const divider = () => page.getByRole("separator", { name: "List width" }).element() as HTMLElement;
 const edge = () => divider().getBoundingClientRect().left;
-const frame = () => new Promise(requestAnimationFrame);
-const settle = () => frame().then(frame);
 const view = (props: Partial<SplitViewProps>, direction = "ltr") => (
   <div dir={direction} style={{ inlineSize: width }}>
     <SplitView {...({ label: "List width", primary: "Stations", children: "Readings", ...props } as SplitViewProps)} />
@@ -100,8 +98,7 @@ for (const owner of ["the component", "a controlled owner"]) {
     const last = onSizeChange.mock.lastCall!;
     expect(onSizeChange.mock.calls[0]).toEqual(last);
     expect(onSizeChangeEnd.mock.calls).toEqual([last]);
-    await settle();
-    expect(edge()).toBeCloseTo(x - 2 + 30, 0);
+    await expect.poll(edge).toBeCloseTo(x - 2 + 30, 0);
   });
 }
 
