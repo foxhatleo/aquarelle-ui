@@ -196,11 +196,12 @@ test("Menu position changes and the keyboard interaction can replay", async ({ p
   await expect(position.locator("option:checked")).toHaveText("Choose option...");
   // The sidebar leaves this replay out. Its address still opens it.
   await page.goto("/?path=/story/components-overlays-menu--interaction");
-  await page.getByRole("tab", { name: /Interactions/ }).click();
+  // Clicking the manager tab during playback can steal focus from the menu trigger before Enter.
   await expect(frame.locator("#storybook-root")).toHaveAttribute(
     "data-completed",
     "components-overlays-menu--interaction",
   );
+  await page.getByRole("tab", { name: /Interactions/ }).click();
   await expect(page.getByRole("tab", { name: /Interactions/ })).toHaveAttribute("aria-selected", "true");
   await expect(page.getByText("toHaveFocus", { exact: false }).last()).toBeVisible();
 });
